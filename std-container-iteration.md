@@ -7,9 +7,9 @@ for (std::container<Type>::iterator it = container.begin(), end = container.end(
 
 Where `end` is defined at the beginning to avoid call `container.end()` for every iteration.
 
-If the iteration may remove elements of the container, the loop will be:
+If the iteration may remove elements of the container and the container is an **std::map**, the loop will be:
 ```
-for (std::container<Type>::iterator it = container.begin(); it != end;) {
+for (std::container<Type>::iterator it = container.begin(), end = container.end(); it != end;) {
     if (conditionToRemove) {
         container.erase(it++);
     else {
@@ -17,4 +17,18 @@ for (std::container<Type>::iterator it = container.begin(); it != end;) {
     }
 }
 ```
+
+If the container is an **std::vector** or an **std::vector** (or any derived types), the loop is:
+```
+for (std::container<Type>::iterator it = container.begin(); it != container.end();) {
+    if (conditionToRemove) {
+        it = container.erase(it);
+    else {
+        ++it;
+    }
+}
+```
+
 Contrary to before `end` **MUST** be not defined at the beginning then constant, because some container can be reallocated when erasing an element.
+
+Assigning `it` with the returned value of `erase` is to prevent the reallocation of the container when removing a element.
