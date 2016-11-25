@@ -2,15 +2,15 @@
 
 The embedded and standalone viewport are managed quite differently. The major difference is that embedded player allow to set a camera zoom which reduce or increase the render area. It causes that the viewport management is shared only in this area for the embedded player and in all the window for the standalone player.
 
-# Viewport
+To adjust the camera viewport to the render area, framing is used. Three framing modes are possible.
 
-The particularity of the embedded player is that its render area match the camera viewport which avoid create any colored bar contrary to the standalone player.
 
-The camera viewport (including bar for standalone player) is computed in the function `KX_KetsjiEngine::GetSceneViewport`. In this function three ways are possible to compute the viewport:
-- camera user viewport. The user set a viewport in the camera to use stereo cameras. We only compute the viewport of the camera without bars.
-- no camera user viewport. We only compute the viewport of the camera including the bars.
-- no camera. In this case there's no bras, this can happen only in embedded player.
+**Letter box**
+This framing adjust to the render area by adding colored bars. In embedded player the render area match the camera viewport so the bars is draft only by the `LA_BlenderLauncher`.
+Whereas, the standalone player lets the camera viewport different from the render area and the bars are computed in `RAS_FramingManager::ComputeViewport`
 
-# Mouse coordinates
+**Extend**
+This framing mode deform the camera viewport to match the render area, all the compute for both standalone and embedded player is done in `RAS_FramingManager::ComputeViewport`
 
-The mouse coordinates is depending of the render area, for embedded player is all the part rendered because of the non-existence of the bars, but for standalone player the bars are possible here so the mouse coordinates doesn't looks the same as the embedded player. This is not a bug as bars are included in the render area.
+**Scaling**
+This framing mode scale the camera viewport to match the render area, all the compute for both standalone and embedded player is done in `RAS_FramingManager::ComputeViewport`
