@@ -1,1 +1,1 @@
-Welcome to the blender wiki!
+Welcome to the UPBGE wiki!
