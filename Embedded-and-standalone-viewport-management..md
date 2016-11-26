@@ -1,16 +1,18 @@
 # Introduction
 
-The embedded and standalone viewport are managed quite differently. The major difference is that embedded player allow to set a camera zoom which reduce or increase the render area. It causes that the viewport management is shared only in this area for the embedded player and in all the window for the standalone player.
+The embedded and standalone viewport are managed quite differently. The major difference is that embedded player allow to set a camera zoom which reduce or increase the render area.
 
 To adjust the camera viewport to the render area, framing is used. Three framing modes are possible.
 
-
 **Letter box**
-This framing adjust to the render area by adding colored bars. In embedded player the render area match the camera viewport so the bars is draft only by the `LA_BlenderLauncher`.
-Whereas, the standalone player lets the camera viewport different from the render area and the bars are computed in `RAS_FramingManager::ComputeViewport`
+This framing adjust to the render area by adding colored bars, all the compute for both standalone and embedded player is done in `RAS_FramingManager::ComputeViewport`.
 
 **Extend**
-This framing mode deform the camera viewport to match the render area, all the compute for both standalone and embedded player is done in `RAS_FramingManager::ComputeViewport`
+This framing mode deform the camera viewport to match the render area, all the compute for both standalone and embedded player is done in `RAS_FramingManager::ComputeViewport`.
 
 **Scaling**
-This framing mode scale the camera viewport to match the render area, all the compute for both standalone and embedded player is done in `RAS_FramingManager::ComputeViewport`
+This framing mode scale the camera viewport to match the render area, all the compute for both standalone and embedded player is done in `RAS_FramingManager::ComputeViewport`.
+
+Standalone player allow to use all the framing modes contrary to the embedded player which always use the extend framing management with a camera zoom. The zoom is to 1 when the framing mode set by the user is `Letter Box`, else the zoom is to match the render area. This workaround simulated a `Letter Box` by only restrict the render area and clear the zone outside.
+
+Because embedded player is simulating a `Letter Box` framing with a `Extend`framing in a restricted area, the mouse coordinate is different than the real `Letter Box` framing in the standalone player.
