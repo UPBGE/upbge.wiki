@@ -235,3 +235,11 @@ PyErr_Format(PyExc_KeyError, "value = gameOb[key]: KX_GameObject, key \"%s\" doe
 
 If the exception is raise in a function, it need to return NULL just after setting the message, and for attributes return PY_SET_ATTR_FAIL after the exception message.
 
+
+# Initialization
+
+The python proxy class need to be initialized to be usable by python. To do this, KX_PythonInitTypes.cpp is written for the initialization. When a new class using a python proxy is added, you must add in the loop of the function `initGameTypesPythonBinding`:
+
+```cpp
+PyType_Ready_Attr(dict, NewClass, init_getset);
+```
