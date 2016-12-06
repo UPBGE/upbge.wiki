@@ -1,5 +1,5 @@
 All std container iteration which not modify the container and doesn't request the index should be write:
-```
+```cpp
 for (std::container<Type>::iterator it = container.begin(), end = container.end(); it != end; ++it) {
 
 }
@@ -8,7 +8,7 @@ for (std::container<Type>::iterator it = container.begin(), end = container.end(
 Where `end` is defined at the beginning to avoid call `container.end()` for every iteration.
 
 If the iteration may remove elements of the container and the container is an **std::map**, the loop will be:
-```
+```cpp
 for (std::container<Type>::iterator it = container.begin(), end = container.end(); it != end;) {
     if (conditionToRemove) {
         container.erase(it++);
@@ -19,7 +19,7 @@ for (std::container<Type>::iterator it = container.begin(), end = container.end(
 ```
 
 If the container is an **std::vector** or an **std::vector** (or any derived types), the loop is:
-```
+```cpp
 for (std::container<Type>::iterator it = container.begin(); it != container.end();) {
     if (conditionToRemove) {
         it = container.erase(it);
