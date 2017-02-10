@@ -1,8 +1,9 @@
 The new Game controller system is though this way:
 
-* If you have a game in Steam it uses the joystick mapping from Steam Big Mode
+* If you have a game in Steam it uses the joystick mapping from Steam Big Mode.
 * If you don't have the game in Steam it uses by defect the joystick mapping passed through environment variable SDL_GAMECONTROLLERCONFIG. (i.e export SDL_GAMECONTROLLERCONFIG="[the string you received from controllermap]"
-* If you don't use the SDL_GAMECONTROLLERCONFIG it uses the internal controller database (updated very often from https://github.com/gabomdq/SDL_GameControllerDB)
+* If you don't use the SDL_GAMECONTROLLERCONFIG it tries to load the file "gamecontrollerdb.txt" (if it exists) from the blenderplayer directory. **Not implemented yet**
+* If no "gamecontrollerdb.txt" file is found then it uses the internal controller database (updated very often from https://github.com/gabomdq/SDL_GameControllerDB)
 * If your controller is not recognized by any of those previous methods then through an error asking for mapping pointing where you can obtain the apps for this task.
 
 The tools for generating the mapping for the joystick (in the case that is not supported yet) are:
