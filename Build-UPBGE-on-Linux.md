@@ -2,7 +2,7 @@
 
 https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Linux/Ubuntu/CMake (For Ubuntu or Linux Mint)
 
-**To Get the source, execute the following commands:**
+**To Get the sources, execute the following commands:**
 
 mkdir ~/blender-git  
 cd ~/blender-git  
