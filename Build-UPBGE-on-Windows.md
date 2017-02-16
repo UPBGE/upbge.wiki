@@ -25,7 +25,7 @@ These commands can be automated in a .bat (executable) file.
 
 ## **To Build:**  
 
-For now, the better is to build UPBGE with MSVC 2013 update 5.  
+For now, the best is to build UPBGE with MSVC 2013 update 5.  
 
 Once you created the cmake files to build UPBGE, go into build folder, open blender.sln  
 
