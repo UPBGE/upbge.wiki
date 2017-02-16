@@ -22,6 +22,8 @@ cd build_files/build_environment
 cd ..  
 cd ..  
 
+These commands can be automated in a .sh (executable) file.
+
 **To Build:**
 
 In Cmake, advanced options, check with CXX11. Once you have configured and generate your cmake files,
