@@ -1,6 +1,6 @@
 ## **The procedure is almost the same as for building blender:**
 
-https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Linux/Ubuntu/CMake (For Ubuntu or Linux Mint)  
+https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Windows/msvc/CMake    
 
 ## **To Get the sources, execute the following commands:**  
 
