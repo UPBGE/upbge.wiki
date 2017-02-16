@@ -37,3 +37,4 @@ In the solution explorer, right click on INSTALL, then build.
 Always ensure your libraries are up to date.  
 Always ensure that your sources are up to date.  
 Sometimes, you have to run Cmake again (configure, configure, then generate) before you build.  
+Some AntiVirus programs can prevent compilation. Add an exception in you AntiVirus in the folder where you build UPBGE
