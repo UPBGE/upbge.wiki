@@ -1,8 +1,8 @@
-## **The procedure is almost the same as for building blender:** 
+## **The procedure is almost the same as for building blender:** ##
 
 https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Linux/Ubuntu/CMake (For Ubuntu or Linux Mint)
 
-## **To Get the source, execute the following commands:**
+## **To Get the source, execute the following commands:** ##
 
 > mkdir ~/blender-git
 > cd ~/blender-git
@@ -13,7 +13,7 @@ https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Linux/Ubuntu/CMake (
 > git submodule foreach git checkout master
 > git submodule foreach git pull --rebase origin master
 
-## **To Update the sources:**
+## **To Update the sources:** ##
 
 > git pull --rebase
 > git submodule foreach git pull --rebase origin master
@@ -22,7 +22,7 @@ https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Linux/Ubuntu/CMake (
 > cd ..
 > cd ..
 
-## **To Build:**
+## **To Build:** ##
 
 In Cmake, advanced options, check with CXX11. Once you have configured and generate your cmake files,
 go into the build folder, open a terminal and type the following commands:
