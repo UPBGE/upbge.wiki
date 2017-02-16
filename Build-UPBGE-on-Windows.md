@@ -17,7 +17,7 @@ For Windows 32 bits:
 
 cd lib\windows_vc12  
 svn update  
-cd ..\..\blender  
+cd ..\\..\blender  
 git pull --rebase  
 git submodule foreach git pull --rebase origin master  
 
