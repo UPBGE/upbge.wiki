@@ -1,8 +1,8 @@
-## **The procedure is almost the same as for building blender:**
+**The procedure is almost the same as for building blender:**
 
 https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Windows/msvc/CMake    
 
-## **To Get the sources, execute the following commands:**  
+**To Get the sources, execute the following commands:**  
 
 cd C:\blender-git  
 git clone https://github.com/UPBGE/blender.git  
@@ -11,7 +11,7 @@ git submodule update --init --recursive
 git submodule foreach git checkout master  
 git submodule foreach git pull --rebase origin master  
 
-## **To Update the sources and the librairies:**  
+**To Update the sources and the librairies:**  
 
 For Windows 32 bits:  
 
@@ -23,7 +23,7 @@ git submodule foreach git pull --rebase origin master
 
 These commands can be automated in a .bat (executable) file.
 
-## **To Build:**  
+**To Build:**  
 
 For now, the best is to build UPBGE with MSVC 2013 update 5.  
 
@@ -32,7 +32,7 @@ Once you created the cmake files to build UPBGE, go into build folder, open blen
 Configure Visual Studio in Release mode (instead of Debug mode - default mode)  
 In the solution explorer, right click on INSTALL, then build.  
 
-## **Troubleshooting:**
+**Troubleshooting:**
 
 Always ensure your libraries are up to date.  
 Always ensure that your sources are up to date.  
