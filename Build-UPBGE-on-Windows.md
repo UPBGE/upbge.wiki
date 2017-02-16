@@ -11,7 +11,7 @@ git submodule update --init --recursive
 git submodule foreach git checkout master  
 git submodule foreach git pull --rebase origin master  
 
-## **To Update the sources:**  
+## **To Update the sources and the librairies:**  
 
 For Windows 32 bits:  
 
