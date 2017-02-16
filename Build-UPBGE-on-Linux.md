@@ -29,3 +29,13 @@ go into the build folder, open a terminal and type the following commands:
 
 make -j5 (5 if you have a quad cores CPU, 9 for 8 cores, 3 for 2 cores)  
 make install  
+
+**Troubleshooting:**
+
+When running install_deps script, some issues were already reported related to Open Image IO and Open Shading Language.  
+
+To skip installation of these librairies run install_deps with options:  
+
+./install_deps --skip-osl --skip-oiio  
+
+To know what options can be skipped, open install_deps script with a text editor. All the options are listed.  
