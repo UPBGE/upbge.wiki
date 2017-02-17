@@ -38,6 +38,6 @@ When running install_deps script, some issues were already reported related to O
 
 To skip installation of these librairies run install_deps with options:  
 
-./install_deps --skip-osl --skip-oiio  
+./install_deps.sh --skip-osl --skip-oiio  
 
 To know what options can be skipped, open install_deps script with a text editor. All the options are listed.  
