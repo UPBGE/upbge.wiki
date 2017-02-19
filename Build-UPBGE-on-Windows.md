@@ -7,6 +7,7 @@ https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Windows/msvc/CMake
 cd C:\blender-git  
 git clone https://github.com/UPBGE/blender.git  
 cd blender  
+git submodule sync  
 git submodule update --init --recursive  
 git submodule foreach git checkout master  
 git submodule foreach git pull --rebase origin master  
