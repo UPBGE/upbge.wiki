@@ -10,6 +10,7 @@ for (const auto& pair : map) {
 ```
 
 Instead of:
+```
 std::map<int, int> map;
 …
 for (std::map<int, int>::const_iterator it = map.begin(), end = map.end(); it != end; ++it) {
