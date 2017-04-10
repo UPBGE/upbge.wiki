@@ -10,11 +10,13 @@ We might be extremely careful about UPBGE relationship with commercial/advertisi
 
 **2. Potential problems:**  
 - Promotional practices:  
-a. Advertising for a commercial thing (game...) without having any benefit:  
-We should avoid because UPBGE can be suspected to make money even if it doesn't. This can generate criticism against us.
-b. Advertising for a commercial thing (game...) with money benefit:  
+**a.** Advertising for a commercial thing (game...) without having any benefit:  
+We should avoid because UPBGE can be suspected to make money even if it doesn't. This can generate criticism against us.  
+
+**b.** Advertising for a commercial thing (game...) with money benefit:  
 We can't as UPBGE have no "money management policy".
-If a member does advertising using UPBGE as support for a commercial thing, this can lead to internal tensions/criticism against us.
+If a member does advertising using UPBGE as support for a commercial thing, this can lead to internal tensions/criticism against us.  
+
 - Donations:  
 UPBGE can't accept donations until we have a money management policy because this can lead to internal tensions/problems (what can we do with money? the money is for who?).  
 
