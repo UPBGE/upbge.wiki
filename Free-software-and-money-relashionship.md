@@ -25,9 +25,13 @@ UPBGE can't accept donations until we have a money management policy because thi
 - Conflicts with Blender Foundation or BF devs.
 
 **II) Rules/Guideline proposals:**  
+
 **1.** GPL.  
+
 **2.** When there is a question of money, ask all the members opinion.  
+
 **3.** Unanimity for all decisions where money is involved. (But who are the team members :P).  
+
 **4.** I'd (youle) personaly recommend that we avoid any kind of relationship
 with all forms of commercial/advertising practices because money almost always generates
 problems (suspicion, jealousy, tensions...), and in any case this generates "potential" future
