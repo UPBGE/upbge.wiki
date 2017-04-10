@@ -11,7 +11,7 @@ We might be extremely careful about UPBGE relationship with commercial/advertisi
 **2. Potential problems:**  
 - Promotional practices:  
 **a.** Advertising for a commercial thing (game...) without having any benefit:  
-We should avoid because UPBGE can be suspected to make money even if it doesn't. This can generate criticism against us.  
+We should avoid because UPBGE can be suspected to make money even if it doesn't. This can generate criticism against us.
 
 **b.** Advertising for a commercial thing (game...) with money benefit:  
 We can't as UPBGE have no "money management policy".
