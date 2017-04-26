@@ -37,6 +37,7 @@ Bug fix commits:
 - explain the consequences of the bug
 - explain the causes of the bug
 - explain the fix and the side effects possible
+- number of the github issue fixed #XXX (if exists)
 
 Cleanup commits:
 - Explain what operation was made on the code
