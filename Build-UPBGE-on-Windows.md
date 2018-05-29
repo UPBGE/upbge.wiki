@@ -12,7 +12,7 @@ git submodule update --init --recursive
 git submodule foreach git checkout master  
 git submodule foreach git pull --rebase origin master  
 
-**To Update the sources and the librairies:**  
+**To Update the sources and the libraries:**  
 
 For Windows 32 bits:  
 
@@ -21,6 +21,8 @@ svn update
 cd ..\\..\blender  
 git pull --rebase  
 git submodule foreach git pull --rebase origin master  
+
+NOTE: SDL libraries should be replaced by ones from libsdl.org (http://libsdl.org/release/SDL2-devel-2.0.8-VC.zip)
 
 These commands can be automated in a .bat (executable) file.
 
