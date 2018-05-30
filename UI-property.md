@@ -1,7 +1,7 @@
-Adding an UI property need to modify 4 places, DNA, RNA, python UI and converter. The branch wiki_property_ui show a light example.
-This example shows how to add a int variable named `my_var` in `Scene`.
+Adding an UI property needs to modify 4 places, DNA, RNA, python UI and converter. The branch wiki_property_ui (https://github.com/UPBGE/blender/commit/05a01981fc0316373a3e46a976010cca9a273232) shows a light example.
+This example explains how to add a int variable named `my_var` in `Scene`.
 
-The first step is to add a variable in DNA structures located in `blender/makesdna`. Also variable need to follow a strict memory alignment https://wiki.blender.org/index.php/Dev:Source/Architecture/SDNA_Notes.
+The first step is to add a variable in DNA structures located in `blender/makesdna`. Also the variable needs to follow a strict memory alignment https://wiki.blender.org/index.php/Dev:Source/Architecture/SDNA_Notes.
 
 This variable is declared for python in `blender/makesrna` like:
 ```C
