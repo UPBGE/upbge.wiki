@@ -22,7 +22,7 @@ This variable is declared for python in `blender/makesrna` like:
 Function prefixed by RNA_def_property are often followed by the type name.
 
 Next the new python variable is used in python and put in a UI panel in release/scripts/startup/bl_ui:
-```
+```python
 class SCENE_PT_my_var(SceneButtonsPanel, Panel):
     bl_label = "My Var Panel"
     COMPAT_ENGINES = {'BLENDER_GAME'}
