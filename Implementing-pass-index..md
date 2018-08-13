@@ -108,12 +108,12 @@ This setter is used in `BL_GameObjectFromBlenderObject`:
 		gameobj->SetPassIndex(ob->index);
 ```
 
-At this modification stage we have complete user interface to initialize the values from blender and modify them from python. The next step is passing these value to the rendering process.
+At this modification stage we have complete user interface to initialize the values from blender and modify them from python. The next step is passing these values to the rendering process.
 
 Before typing anything, we have to understand how the rendering is basically working. The render is proceeded per materials, then per meshes part using this material, then per objects using this meshes part.
-So the material is bind at the first level, then all meshes part are bind and unbind and between, each object using this mesh part is updating material uniforms such as the object color and transform before a rendering of the geometry.
+So the material is bind at the first level, then all meshes part are bind and unbind and between, each object using this mesh part is updating material uniforms such as the object color and transform before a rendering of the mesh geometry.
 What we want is to update similarly to object color the object index. One class is used to store all the data relative to the object and shared by the meshes parts: `RAS_MeshUser`. This is holding the transformation, color, layer, front face setting etc… This is the correct place to add the object pass index.
-The `short` variable `m_passIndex` is added such as the trivial getter and setter:
+The `short` variable `m_passIndex` is added same for the trivial getter and setter:
 ```cpp
 class RAS_MeshUser : …
 {
@@ -130,6 +130,35 @@ public:
 };
 ```
 
-After this we have to pass the object index from the mesh user to uniforms. The function `GPU_material_bind_uniforms` is updating the uniforms object dependent of a material and is called into `BL_BlenderShader::Update` for every object mesh parts. In consideration this function has access to the mesh user and object data.
+After this we have to forward the object pass index from the mesh user to uniforms. The function `GPU_material_bind_uniforms` is updating the uniforms depending on objects of a material and is called into `BL_BlenderShader::Update` for every object mesh parts. In consideration this function has access to the mesh user and so object data.
 
 Last argument of `GPU_material_bind_uniforms` is an optional array of three floats: [objects pass index, material pass index, random].
+The first float is the value returned by `RAS_MeshUser::GetPassIndex()`. The second float is an argument passed to `BL_BlenderShader::Update`, as the caller is `KX_BlenderMaterial::ActivateMeshSlot` it's possible to pass `m_passIndex` to new argument `short matPassIndex` of `BL_BlenderShader::Update`.
+
+Finally the random value is handled in way that mimic blender, blender is using the hash of the object name hash. As names are unique per object (most of the time) we can assume that a random unique per object can be used (but not equivalent at each game run as the only way to achieve it is by using the object name and replicated object can keep the same name, breaking the per object random) base on the hash of the client object pointer using the mesh user. This client object is get from `RAS_MeshUser::GetClientObject()` and warranted to be unique for each game object.
+
+The function updating uniforms is:
+```cpp
+void BL_BlenderShader::Update(RAS_MeshSlot *ms, short matPassIndex, RAS_Rasterizer *rasty)
+{
+…
+	RAS_MeshUser *meshUser = ms->m_meshUser;
+	const float (&obcol)[4] = meshUser->GetColor().Data();
+
+	float objectInfo[3];
+	if (GPU_get_material_builtins(m_gpuMat) & GPU_OBJECT_INFO) {
+		objectInfo[0] = meshUser->GetPassIndex();
+		objectInfo[1] = matPassIndex;
+		objectInfo[2] = BLI_hash_int_2d((uintptr_t)meshUser->GetClientObject(), 0) / ((float)0xFFFFFFFF);
+	}
+
+	GPU_material_bind_uniforms(m_gpuMat, meshUser->GetMatrix().Data(), rasty->GetViewMatrix().Data(),
+			obcol, meshUser->GetLayer(), 1.0f, nullptr, objectInfo);
+
+…
+}
+```
+
+To optimize the process, materials not using object info have bit `GPU_OBJECT_INFO` of `GPU_get_material_builtins(m_gpuMat)` to zero and they skip the object info update.
+
+After doing all these modifications, we must check them by the accessing ways : UI and python API, leave a good commit message, open a pull request and have a nice day !
