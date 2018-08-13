@@ -53,9 +53,32 @@ All the python script in bl_ui/ are using a common syntax to expose properties:
 widget.prop(obj, "name")
 ```
 
-The widget can be either a column, a row a sub panel, depending on the placement desired. `obj`is the object used to take the property from and `"name"` the property name, in consideration `obj.name`must exist.
+The widget can be either a column, a row, a sub panel etc…, depending on the placement desired. `obj`is the object used to take the property from and `"name"` the property name, in consideration `obj.name`must exist.
 
-Our property is `Material.pass_index` and we want is under `Geometry Instancing`property aligned with the same column. Then the line `col.prop(mat, "pass_index")`is added and the panel looks:
+Our property is `Material.pass_index` and we want it under `Geometry Instancing`property aligned with the same column. Then the line `col.prop(mat, "pass_index")`is added at the end of the `draw` function and the panel looks:
 
 ![material_ui](https://user-images.githubusercontent.com/8046004/44043364-fb3f1a22-9f22-11e8-9fb7-16e4641831b8.png)
+
+Next we have to expose these variables to python game API, it's sometimes not needed or useful, but here the user can use the pass indices to dynamically change the property of a material. First of all we identify the classes concerned by these indices: `KX_GameObject` and `KX_BlenderMaterial`.
+These both class have a .h and .cpp file of the same name into the directory source/gameengine/Ketsji. In the two classes the variable `m_passIndex`is implemented:
+
+```cpp
+class KX_BlenderMaterial/KX_GameObject
+{
+…
+private:
+…
+    short m_passIndex;
+…
+};
+```
+
+Next the python API declaration for `KX_BlenderMaterial.passIndex`and `KX_GameObject.passIndex` follows the guide https://github.com/UPBGE/blender/wiki/Python-Proxy. The line:
+```cpp
+	EXP_PYATTRIBUTE_SHORT_RW("passIndex", 0, SHRT_MAX, false, KX_GameObject, m_passIndex),
+or
+
+	EXP_PYATTRIBUTE_SHORT_RW("passIndex", 0, SHRT_MAX, false, KX_BlenderMaterial, m_passIndex),
+```
+is added into `PyAttributeDef KX_GameObject::Attributes[]` and `PyAttributeDef KX_BlenderMaterial::Attributes[]` attributes arrays. This line register and attributes of type `short` using the variable `passIndex` in class `KX_GameObject` or `KX_BlenderMaterial` with a range of 0 to SHRT_MAX (maximum value for a `short`) without clamping but error throw.
 
