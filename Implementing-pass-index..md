@@ -115,7 +115,7 @@ So the material is bind at the first level, then all meshes part are bind and un
 What we want is to update similarly to object color the object index. One class is used to store all the data relative to the object and shared by the meshes parts: `RAS_MeshUser`. This is holding the transformation, color, layer, front face setting etc… This is the correct place to add the object pass index.
 The `short` variable `m_passIndex` is added such as the trivial getter and setter:
 ```cpp
-class RAS_MeshUser
+class RAS_MeshUser : …
 {
 private:
 …
@@ -129,3 +129,7 @@ public:
 …
 };
 ```
+
+After this we have to pass the object index from the mesh user to uniforms. The function `GPU_material_bind_uniforms` is updating the uniforms object dependent of a material and is called into `BL_BlenderShader::Update` for every object mesh parts. In consideration this function has access to the mesh user and object data.
+
+Last argument of `GPU_material_bind_uniforms` is an optional array of three floats: [objects pass index, material pass index, random].
