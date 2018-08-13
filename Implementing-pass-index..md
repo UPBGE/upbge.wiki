@@ -63,7 +63,7 @@ Next we have to expose these variables to python game API, it's sometimes not ne
 These both class have a .h and .cpp file of the same name into the directory source/gameengine/Ketsji. In the two classes the variable `m_passIndex`is implemented:
 
 ```cpp
-class KX_BlenderMaterial/KX_GameObject
+class KX_BlenderMaterial/KX_GameObject : …
 {
 …
 private:
@@ -75,10 +75,35 @@ private:
 
 Next the python API declaration for `KX_BlenderMaterial.passIndex`and `KX_GameObject.passIndex` follows the guide https://github.com/UPBGE/blender/wiki/Python-Proxy. The line:
 ```cpp
-	EXP_PYATTRIBUTE_SHORT_RW("passIndex", 0, SHRT_MAX, false, KX_GameObject, m_passIndex),
-or
-
-	EXP_PYATTRIBUTE_SHORT_RW("passIndex", 0, SHRT_MAX, false, KX_BlenderMaterial, m_passIndex),
+	EXP_PYATTRIBUTE_SHORT_RW("passIndex", 0, SHRT_MAX, false, KX_GameObject/KX_BlenderMaterial, m_passIndex),
 ```
 is added into `PyAttributeDef KX_GameObject::Attributes[]` and `PyAttributeDef KX_BlenderMaterial::Attributes[]` attributes arrays. This line register and attributes of type `short` using the variable `passIndex` in class `KX_GameObject` or `KX_BlenderMaterial` with a range of 0 to SHRT_MAX (maximum value for a `short`) without clamping but error throw.
 
+These value should be initialized at game start based on blender data, for the materials the conversion is proceeded inside `KX_BlenderMaterial` constructor for object the function `BL_GameObjectFromBlenderObject` in `BL_BLenderDataConversion.cpp` is responsible.
+
+As said the material constructor copy the value from blender data, this one is the struct `Material` and the variable `index`. The line 
+```cpp
+KX_BlenderMaterial::KX_BlenderMaterial(Material *mat, const std::string& name)
+	:…,
+       m_passIndex(mat->index)
+{
+…
+}
+```
+is added into the men-initializer of `KX_BlenderMaterial`.
+Concerning `KX_GameObject`, the class supports trivial getter and setter for pass index:
+```
+class KX_GameObject : …
+{
+…
+public:
+…
+  	void SetPassIndex(short index);
+	short GetPassIndex() const;
+…
+};
+```
+This setter is used in `BL_GameObjectFromBlenderObject`:
+```cpp
+		gameobj->SetPassIndex(ob->index);
+```
