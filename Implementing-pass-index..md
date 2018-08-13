@@ -92,7 +92,7 @@ KX_BlenderMaterial::KX_BlenderMaterial(Material *mat, const std::string& name)
 ```
 is added into the men-initializer of `KX_BlenderMaterial`.
 Concerning `KX_GameObject`, the class supports trivial getter and setter for pass index:
-```
+```cpp
 class KX_GameObject : …
 {
 …
@@ -106,4 +106,26 @@ public:
 This setter is used in `BL_GameObjectFromBlenderObject`:
 ```cpp
 		gameobj->SetPassIndex(ob->index);
+```
+
+At this modification stage we have complete user interface to initialize the values from blender and modify them from python. The next step is passing these value to the rendering process.
+
+Before typing anything, we have to understand how the rendering is basically working. The render is proceeded per materials, then per meshes part using this material, then per objects using this meshes part.
+So the material is bind at the first level, then all meshes part are bind and unbind and between, each object using this mesh part is updating material uniforms such as the object color and transform before a rendering of the geometry.
+What we want is to update similarly to object color the object index. One class is used to store all the data relative to the object and shared by the meshes parts: `RAS_MeshUser`. This is holding the transformation, color, layer, front face setting etc… This is the correct place to add the object pass index.
+The `short` variable `m_passIndex` is added such as the trivial getter and setter:
+```cpp
+class RAS_MeshUser
+{
+private:
+…
+    short m_passIndex;
+…
+public:
+…
+	short GetPassIndex() const;
+…
+	void SetPassIndex(short index);
+…
+};
 ```
