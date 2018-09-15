@@ -1,5 +1,7 @@
-The UPBGE wiki contains documentation for coding style and template codes.
+The UPBGE wiki contains the following 4 themes:
 
-|Release notes | Development docs  |
+<center>
+|Release notes <br> blalalallalalalalalalalla<br>blblblbllblblblblb | Development docs <br> blalalallalalalalalalalla<br>blblblbllblblblblb |
 |--|--|
-|**User notes**  |**Others**  |
+|**User notes** <br> blalalallalalalalalalalla<br>blblblbllblblblblb |**Others** <br> blalalallalalalalalalalla<br>blblblbllblblblblb |
+</center>
