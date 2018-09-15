@@ -45,3 +45,4 @@
 ## Version 0.0.2
 
 ## Version 0.0.1
+[Release notes version 0.0.1](https://github.com/UPBGE/blender/wiki/Release-notes-version-001)
