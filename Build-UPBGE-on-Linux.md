@@ -24,8 +24,6 @@ cd ..
 
 These commands can be automated in a .sh (executable) file.
 
-NOTE: SDL libraries version should be >= 2.0.6 to get working correctly the game controller.
-
 **To Build:**
 
 In Cmake, advanced options, check with CXX11. Once you have configured and generate your cmake files,
