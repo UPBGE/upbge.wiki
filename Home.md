@@ -1,3 +1,5 @@
+![](https://github.com/UPBGE/blender/blob/master/doc/readme/GitHub_Readme1.png)
+
 The UPBGE wiki contains the following 4 themes:
 
 | [Release notes](https://github.com/UPBGE/blender/wiki/Release-notes) | [Development docs](https://github.com/UPBGE/blender/wiki/Development-docs) |
