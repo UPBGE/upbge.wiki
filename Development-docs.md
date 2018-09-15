@@ -5,11 +5,15 @@
 
 [Embedded and standalone viewport management](https://github.com/UPBGE/blender/wiki/Embedded-and-standalone-viewport-management)
 
+[Implementing pass index](https://github.com/UPBGE/blender/wiki/Implementing-pass-index)
+
 ### Style
 
 ### Others
 [Commit message rules](https://github.com/UPBGE/blender/wiki/Commit-message-rules)
 
 [Common message format](https://github.com/UPBGE/blender/wiki/Common-message-format)
+
+[GPL license block](https://github.com/UPBGE/blender/wiki/GPL-license-block)
 
 [Free software and money relashionship](https://github.com/UPBGE/blender/wiki/Free-software-and-money-relashionship)
