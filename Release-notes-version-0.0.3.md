@@ -3,8 +3,14 @@
 ![](https://i.imgur.com/YI509sW.jpg)
 
 Support for parallax in the UPBGE (only in perspective view (not in orthographic view))
-Tuto to create normal maps for parallax: https://www.youtube.com/watch?v=CCUeJbKz-Xc
-Tuto to show how to use parallax in UPBGE: https://youtu.be/ZDIYRslNHCw
+
+Tuto to create normal maps for parallax:
+
+[![](http://img.youtube.com/vi/CCUeJbKz-Xc/0.jpg)](http://www.youtube.com/watch?v=CCUeJbKz-Xc "")
+
+Tuto to show how to use parallax in UPBGE: 
+
+[![](http://img.youtube.com/vi/ZDIYRslNHCw/0.jpg)](http://www.youtube.com/watch?v=ZDIYRslNHCw "")
 
 ### Movement sensor
 ![](https://i.imgur.com/haGWQ7C.jpg)
