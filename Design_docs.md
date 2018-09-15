@@ -3,4 +3,4 @@
 ### Style
 
 ### Others
-[Auto usage][https://github.com/UPBGE/blender/wiki/Auto-usage]
+[Auto usage](https://github.com/UPBGE/blender/wiki/Auto-usage)
