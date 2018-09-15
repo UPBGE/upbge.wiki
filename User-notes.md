@@ -1,0 +1,13 @@
+## Build instructions
+### Windows
+[Build UPBGE on Windows](https://github.com/UPBGE/blender/wiki/Build-UPBGE-on-Windows)
+
+### Linux
+[Build UPBGE on Linux](https://github.com/UPBGE/blender/wiki/Build-UPBGE-on-Linux)
+
+### Mac OS X
+In progress
+
+## Bugs, Issues and new features
+[Rules for new Issues and Feature requests](https://github.com/UPBGE/blender/wiki/Rules-For-New-Issues-And-Feature-Requests)
+[Reporting Bugs](https://github.com/UPBGE/blender/wiki/Report-a-bug-guide)
