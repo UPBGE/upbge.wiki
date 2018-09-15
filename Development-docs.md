@@ -7,7 +7,12 @@
 
 [Implementing pass index](https://github.com/UPBGE/blender/wiki/Implementing-pass-index)
 
+[New Game controller system](https://github.com/UPBGE/blender/wiki/New-Game-controller-system)
+
+[Python proxy](https://github.com/UPBGE/blender/wiki/Python-Proxy)
+
 ### Style
+[Naming convention](https://github.com/UPBGE/blender/wiki/Naming-convention)
 
 ### Others
 [Commit message rules](https://github.com/UPBGE/blender/wiki/Commit-message-rules)
