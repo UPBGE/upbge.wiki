@@ -20,6 +20,7 @@ VBO render code is reenable even if is still slower than Vertex Array combined w
 
 ### Ray sensor mask
 Ray cast mask is exposed in the ray sensor logic brick. The user get 16 layers to choose what category of object he want to hit.
+[[https://github.com/UPBGE/Images/blob/master/Release001-1.png|alt=Ray sensor mask]]
 
 # Compatibility issues
 - Because of using only triangles the wire render is different, for wire materials a better mode should be used.
