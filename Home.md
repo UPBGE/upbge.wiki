@@ -6,5 +6,5 @@ The UPBGE wiki contains the following 4 themes:
 |:---:|:---:|
 |This part contains information about the different new features, refactors and bug fixes that were included in each new UPBGE release | This part contains information about the design, programming and styles that affects to the development of UPBGE|
 | **[User notes](https://github.com/UPBGE/blender/wiki/User-notes)** | **[Others](https://github.com/UPBGE/blender/wiki/Others)** |
-|blalallalalalla<br>bldlasdbsadbsdsd | asdasdasdsadsa<br>sadsadsadsadd|
+|This part contains information about how to build UPBGE and the rules to open new issues, report the bugs that the user can find and to ask for new features | In this last part will go the rest of things, currently there is only information about the UPBGE icon|
 
