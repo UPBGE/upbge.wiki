@@ -16,19 +16,17 @@ git submodule foreach git pull --rebase origin master
 
 For Windows 32 bits:  
 
-cd lib\windows_vc12  
+cd lib\windows_vc14  
 svn update  
 cd ..\\..\blender  
 git pull --rebase  
 git submodule foreach git pull --rebase origin master  
 
-NOTE: SDL libraries should be replaced by ones from libsdl.org (http://libsdl.org/release/SDL2-devel-2.0.8-VC.zip)
-
 These commands can be automated in a .bat (executable) file.
 
 **To Build:**  
 
-For now, the best is to build UPBGE with MSVC 2013 update 5.  
+For now, the best is to build UPBGE with MSVC 2017.  
 
 Once you created the cmake files to build UPBGE, go into build folder, open blender.sln  
 
