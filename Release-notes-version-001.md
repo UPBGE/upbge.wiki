@@ -1,4 +1,4 @@
-## New features
+# New features
 ### CListValue for scenes list
 
 `bge.logic.getSceneList()` returns a `CListValue` contrary to classic python list before. It allows the user to search scene by name like `scene = bge.logic.getSceneList()["SceneName"]`.
@@ -12,20 +12,20 @@ Shadow can be set as static which means "render the shadow Z buffer only one tim
 ### Debug bounding box
 An option "Show Bounding Box" enable to render object's culling bounding box (AABB) to debug what object is considerate under visible or not. The boxes are rendered only for mesh objects in purple and depends on the object position, scale and orientation. (see 94d111)
 
-Bounding box settings
+### Bounding box settings
 The user can access to some object's bounding box (AABB) settings like the choice of updating the bounding box each time the mesh is deformed or replaced, or choose to use a default bounding box based on a mesh to don't care about deformations. More info in https://developer.blender.org/D1475 (see d62442)
 
-Vertex Buffer Object
+### Vertex Buffer Object
 VBO render code is reenable even if is still slower than Vertex Array combined with Display Array. Future optimizations to make VBO faster than other render mode are coming. (see 64ad15)
 
-Ray sensor mask
+### Ray sensor mask
 Ray cast mask is exposed in the ray sensor logic brick. The user get 16 layers to choose what category of object he want to hit.
 
-Compatibility issues
+# Compatibility issues
 - Because of using only triangles the wire render is different, for wire materials a better mode should be used.
 - KX_BlenderMaterial.[material_index/getMaterialIndex] are deprecated because the value they return can be wrong if the material is used by more than one mesh. These function will be definitively removed in 2 versions (2 month). 
 
-Bugs fixed
+# Bugs fixed
 - Fix position/rotation not updated when using KX_GameObject.apply[Movement/Rotation] (see 7c8cd2)
 - BGE: fix animation waking up for suspended scenes. (see https://developer.blender.org/D1569 and 4dfecb)
 - Hidden light are now not set during render. (see 78a159)
