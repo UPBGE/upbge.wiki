@@ -1,59 +1,54 @@
 # New Features
 ### Physics shape replacement and duplication
 
-It's now possible for the user to simply replace the physics shape of an object by the one contained in an other object, thanks to:
-obj1.replacePhysicsShape(obj2)
+It's now possible for the user to simply replace the physics shape of an object by the one contained in an other object with:
+```obj1.replacePhysicsShape(obj2)```
 
-The physics shape from obj2 will be set to obj1
+The physics shape from `obj2` will be set to `obj1`
 
-Also as the bge.logic.LibNew python function allow the user to duplicate a mesh, it's now possible to duplicate the physics mesh shape for this new mesh, thanks to:
-obj2.reinstancePhysicsMesh(obj, mesh, dupli)
+Also as the `bge.logic.LibNew` python function allow the user to duplicate a mesh, it's now possible to duplicate the physics mesh shape for this new mesh with:
+```obj2.reinstancePhysicsMesh(obj, mesh, dupli)```
 
 The dupli argument allow the user to duplicate the physics shape and then update it with the first and second argument.
-
-See also: KX_GameObject.replacePhysicsShape and KX_GameObject.reinstancePhysicsMesh
+See also: `KX_GameObject.replacePhysicsShape` and `KX_GameObject.reinstancePhysicsMesh`
 
 
 ### Material specular alpha and ambient factor
 
-The user can now alterate the material ambient factor, thanks to:
+The user can now modify the material ambient factor and the material specular alpha with:
+```
 material.ambient = float
-
-And the material specular alpha with:
-material.sepcularAlpha = float
-
-See also: KX_BlenderMaterial.ambient and KX_BlenderMaterial.specularAlpha
-
+material.specularAlpha = float
+```
+See also: `KX_BlenderMaterial.ambient` and `KX_BlenderMaterial.specularAlpha`
 
 ### Steering actuator path
 
 The steering actuator path computed for this frame (or every X frame with pathUpdatePeriod) is now accesible with:
-KX_SteeringActuator.path
+```KX_SteeringActuator.path```
 
-The path is a list of Vector of each point.
-See also: KX_SteeringActuator.path
-
+The path is a list of Vector of each point. See also: `KX_SteeringActuator.path`
 
 ### Inactive scenes list
 
 To check if a scene exists and then can be added with bge.logic.addScene, the following list is used:
-bge.logic.getInactiveSceneNames()
+```bge.logic.getInactiveSceneNames()```
 
-This function return a list of name of all scenes not added (equivalent to not found in bge.logic.getSceneList()).
-See also: getInactiveSceneNames
+This function return a list of name of all scenes not added (equivalent to not found in `bge.logic.getSceneList()`).
+See also: `getInactiveSceneNames`
 
 
 ### Rename game objects
 
 The game object can now be renamed, the user have to simply set the name:
-object.name = "NewName"
+```object.name = "NewName"```
 
 The object will be renamed to "NewName", also objects that was not added in game can be used with theirs new names:
-scene.addObject("NewName")
+```scene.addObject("NewName")```
 
 ### Collision contact points
 
-The collision contact points are now accesible in the form of a list in the python collision callback KX_GameObject.collisionCallbacks. The point list is passed to the fourth argument because of compatibility.
+The collision contact points are now accesible in the form of a list in the python collision callback `KX_GameObject.collisionCallbacks`. The point list is passed to the fourth argument because of compatibility.
 Each item of the list provide the following attributs:
 ```
 point.localPointA
@@ -64,7 +59,7 @@ point.combinedFriction
 point.combinedRestitution
 point.appliedImpulse
 ```
-See also: KX_CollisionContactPoint
+See also: `KX_CollisionContactPoint`
 
 ### Vertex UV list
 
@@ -93,7 +88,7 @@ texture.lodBias
 texture.bindCode
 ```
 
-These textures are alvailable in KX_BlenderMaterialin a list by index and name:
+These textures are available in `KX_BlenderMaterial` in a list by index and name:
 ```
 materials.textures
 materials.textures[0]
@@ -104,22 +99,22 @@ See also: BL_Texture
 ### Material texture lod bias
 
 The lod bias is now moved from texture to per material texture. The option is displayed in texture panel:
-http://i.imgur.com/FaaGvg1.png
 
-Same as before with a negative value the texture will look like there's no mipmapping and a positive value will blured the texture.
+![](http://i.imgur.com/FaaGvg1.png)
 
-See also: BL_Texture.lodBias
+Same as before with a negative value the texture will look like there's no mipmapping and a positive value will blured the texture. See also: `BL_Texture.lodBias`
 
 ### Constant material values
 
 The user can now optimize some material values by making them not updated every frame. The categories are: Material, Texture, Lamp, World and Mist. The user can choose what group of value to make constant in material UI:
-http://i.imgur.com/XQcOF80.png
+
+![](http://i.imgur.com/XQcOF80.png)
 
 The constants value can optimize of 25% the rendering time.
 
 ### Python component
 
-The @Moguri feature about python component is now updated and refactored for the UPBGE. It allow the user to make itself kind of logic bricks from python. He just have to defines the properties with a dictionary args and two callbacks functions : start(args) and update().
+The @Moguri's feature about python component is now updated and refactored for the UPBGE. It allow the user to make itself kind of logic bricks from python. He just have to defines the properties with a dictionary args and two callbacks functions : `start(args) and update()`.
 
 All the components are accesible from the game object with:
 ```
@@ -172,12 +167,14 @@ class ThirdPerson(bge.types.KX_PythonComponent):
 ```
 
 ThirdPerson component from UI:
-http://i.imgur.com/cbXfbBp.png
+
+![](http://i.imgur.com/cbXfbBp.png)
 
 The property types supported are showed in:
-http://i.imgur.com/Df7VnQ4.png
 
-See also: KX_PythonComponent
+![](http://i.imgur.com/Df7VnQ4.png)
+
+See also: `KX_PythonComponent`
 
 
 # Refactors and cleanups
