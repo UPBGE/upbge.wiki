@@ -1,7 +1,11 @@
+<center>
+
 The UPBGE wiki contains the following 4 themes:
 
-<center>
-|Release notes <br> blalalallalalalalalalalla<br>blblblbllblblblblb | Development docs <br> blalalallalalalalalalalla<br>blblblbllblblblblb |
-|--|--|
-|**User notes** <br> blalalallalalalalalalalla<br>blblblbllblblblblb |**Others** <br> blalalallalalalalalalalla<br>blblblbllblblblblb |
+| **Release notes** | **Development docs** |
+|:---:|:---:|
+|blalallalalalla<br>bldlasdbsadbsdsd | asdasdasdsadsa<br>sadsadsadsadd|
+| **User notes** | **Others** |
+|blalallalalalla<br>bldlasdbsadbsdsd | asdasdasdsadsa<br>sadsadsadsadd|
+
 </center>
