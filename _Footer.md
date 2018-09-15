@@ -1,1 +1,1 @@
-![](doc/readme/GitHub_Readme1.png)
+![](https://github.com/UPBGE/blender/blob/master/doc/readme/GitHub_Readme1.png)
