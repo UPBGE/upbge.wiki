@@ -39,11 +39,10 @@ an option to make optional diffuse.
 
 ![](https://i.imgur.com/X77dybC.png)
 
-Logic bricks move
-
+### Logic bricks move
 Now you can move logic bricks up and down even if they are expanded.
 
-Bugs Fixed
+# Bugs Fixed
 - VBO not updated for meshes with deformers. (see e7770c)
 - Deformed mesh not updated get wrong AABB. (see c5b0bf)
 - Scene replacement and deletion. (see 7b8e9c)
