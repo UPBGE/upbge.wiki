@@ -5,6 +5,7 @@ More the lodbias is an hight value more the texture is blurred. Useful to "unblu
 Mpimapping per texture with lodbias option (UV Image Editor, N > mipmapping)
 
 ![](https://i.imgur.com/Dt3vaC0.png)
+
 With a lobbias of 1.0:
 
 ![](https://i.imgur.com/UZ42gHB.png)
