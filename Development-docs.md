@@ -11,6 +11,12 @@
 
 [Python proxy](https://github.com/UPBGE/blender/wiki/Python-Proxy)
 
+[Std container iteration](https://github.com/UPBGE/blender/wiki/Std-container-iteration)
+
+[Uftrace timing profiler](https://github.com/UPBGE/blender/wiki/Uftrace-timing-profiler)
+
+[UI property](https://github.com/UPBGE/blender/wiki/UI-property)
+
 ### Style
 [Naming convention](https://github.com/UPBGE/blender/wiki/Naming-convention)
 
