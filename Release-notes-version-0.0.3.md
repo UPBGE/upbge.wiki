@@ -1,6 +1,6 @@
 # New Features
 ### Parallax mapping
-![](https://i.imgur.com/YI509sW.jpg)
+[[https://github.com/UPBGE/Images/blob/master/0.0.3/parallax.png|alt=Parallax]]
 
 Support for parallax in the UPBGE (only in perspective view (not in orthographic view))
 
@@ -13,7 +13,7 @@ Tuto to show how to use parallax in UPBGE:
 [![](http://img.youtube.com/vi/ZDIYRslNHCw/0.jpg)](http://www.youtube.com/watch?v=ZDIYRslNHCw "")
 
 ### Movement sensor
-![](https://i.imgur.com/haGWQ7C.jpg)
+[[https://github.com/UPBGE/Images/blob/master/0.0.3/movement_sensor_ui.png|alt=Movement sensor UI]]
 
 Add a movement sensor that detects if an object is moving. Below a certain threshold, the movement is not detected.
 The movement can be detected with local or global axis.
