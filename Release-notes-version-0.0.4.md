@@ -42,12 +42,14 @@ As we can access to blender version, the bge.app module now exposes the UPBGE ve
 The python API is:
 ```python
 bge.app.upbge_version
-bge.app.upbge_version_string```
+bge.app.upbge_version_string
+```
 
 Which for the moment gives:
 ```
 (0, 0, 4)
-0.0 (sub 4)```
+0.0 (sub 4)
+```
 
 See df5c9b.
 
@@ -57,6 +59,7 @@ When the parallax transition was implemented we forgot to use it to discard edge
 [[https://github.com/UPBGE/Images/blob/master/0.0.4/parallax_edge_0.png|alt=]]
 
 Previous without transition.
+
 [[https://github.com/UPBGE/Images/blob/master/0.0.4/parallax_edge_1.png|alt=]]
 
 Current with transition.
@@ -66,19 +69,21 @@ See 6cfac1.
 # Refactors
 ### Remove multitexturing render
 The multitexturing was old and not too useful. The time to remove it comes. By removing this rendering mode it removed a lot of UI options, the viewport shading mode is removed. Other than than no more UI changement. For the python API, some function are now deprecated:
-``python
+```python
 bge.render.setMaterialMode(mode)
 bge.render.getMaterialMode()
 bge.render.KX_TEXFACE_MATERIAL
 bge.render.KX_BLENDER_MULTITEX_MATERIAL
-bge.render.KX_BLENDER_GLSL_MATERIAL```
+bge.render.KX_BLENDER_GLSL_MATERIAL
+```
 
 Even if multitexturing is removed, builtin OpenGL shader variables are still updated for custom shaders. e.g:
 ```glsl
 gl_Color
 gl_FrontMaterial
 gl_BackMaterial
-gl_LightSource```
+gl_LightSource
+```
 
 See 4ee917, 92b16d, 452ad5, aa0cf9, bed723, 1f42ea, 74072c.
 
