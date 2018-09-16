@@ -1,3 +1,6 @@
+## Version 0.2.4
+[Release notes version 0.2.4](https://github.com/UPBGE/blender/wiki/Release-notes-version-0.2.4)
+
 ## Version 0.2.3
 [Release notes version 0.2.3](https://github.com/UPBGE/blender/wiki/Release-notes-version-0.2.3)
 
