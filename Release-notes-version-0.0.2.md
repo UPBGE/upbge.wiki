@@ -4,22 +4,22 @@ Mipmapping settings can be controlled, you can control if a texture has mipmap a
 More the lodbias is an hight value more the texture is blurred. Useful to "unblur" foliages/fence textures.
 Mpimapping per texture with lodbias option (UV Image Editor, N > mipmapping)
 
-![](https://i.imgur.com/Dt3vaC0.png)
+[[https://github.com/UPBGE/Images/blob/master/0.0.2/mipmap_ui.png|alt=Mipmap UI]]
 
 With a lobbias of 1.0:
 
-![](https://i.imgur.com/UZ42gHB.png)
+[[https://github.com/UPBGE/Images/blob/master/0.0.2/lodbias_1.png|alt=Lodbias 1]]
 
 With a lodbias of -1.0:
 
-![](https://i.imgur.com/KR6ccPt.png)
+[[https://github.com/UPBGE/Images/blob/master/0.0.2/lodbias_-1.png|alt=Lodbias -1]]
 
 ### Subsurface Scattering
 Subsurface scattering was implemented from original patch of Martinsh/Mokazon in the Candy branch.
 
-![](https://i.imgur.com/fcGeej5.png)
+[[https://github.com/UPBGE/Images/blob/master/0.0.2/sss.png|alt=SSS]]
 
-![](https://i.imgur.com/4DqsS5T.png)
+[[https://github.com/UPBGE/Images/blob/master/0.0.2/sss_ui.png|alt=SSS UI]]
 
 ### GLSL text highlighting
 Scripts with the following extensions: .glsl, .frag, .fs, .vs, .vert, .fx are highlighted
@@ -30,15 +30,15 @@ according to GLSL syntax.
 It draw debug lines that represent armature's bones, enabled in the UI via "Show Armatures", or in python by using:
 BL_ArmatureObject.draw()
 
-![](https://i.imgur.com/SP38Um2.png)
+[[https://github.com/UPBGE/Images/blob/master/0.0.2/debug_ui.png|alt=Debug menu]]
 
-![](https://i.imgur.com/8eCqyUD.png)
+[[https://github.com/UPBGE/Images/blob/master/0.0.2/debug.png|alt=Armature debug]]
 
 ### GLSL Cubemap template
 A template is added in text editor templates to make cubemap reflections easier. It has
 an option to make optional diffuse.
 
-![](https://i.imgur.com/X77dybC.png)
+[[https://github.com/UPBGE/Images/blob/master/0.0.2/text_editor.png|alt=Cube map template]]
 
 ### Logic bricks move
 Now you can move logic bricks up and down even if they are expanded.
