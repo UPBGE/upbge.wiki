@@ -1,7 +1,10 @@
 # New features
 ### CListValue for scenes list
 
-`bge.logic.getSceneList()` returns a `CListValue` contrary to classic python list before. It allows the user to search scene by name like `scene = bge.logic.getSceneList()["SceneName"]`.
+`bge.logic.getSceneList()` returns a `CListValue` contrary to classic python list before. It allows the user to search scene by name like
+```python
+scene = bge.logic.getSceneList()["SceneName"]
+```
 
 ### Triangle rendering
 All meshes are rendered with triangles contrary to the mix of quads and triangles done before. A lot of code was simplified and optimized by using only triangles, it's 5% faster than our old mix. There's no compatibility issue in the python API, `KX_PolyProxy` can still be a quad or a triangle, KX_MeshProxy's vertex array had the same size and vertexes in it are in the same place. (see [04dcd7](https://github.com/UPBGE/blender/commit/04dcd7))
