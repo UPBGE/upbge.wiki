@@ -5,6 +5,7 @@
 
 The servo control motion actuator now have an option to control either linear or angular velocity via force or torque.
 The option in UI looks as follow:
+
 ![angular_servo_ui](https://github.com/UPBGE/Images/blob/master/0.2.2/angular_servo_ui.png)
 
 See also: [3ca1d2d](https://github.com/UPBGE/blender/commit/3ca1d2d).
