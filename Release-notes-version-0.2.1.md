@@ -3,7 +3,7 @@
 # New Features
 ### Profile render queries
 
-An option named `Show Render Queries` is implemented to display three render query: samples passed query, primitives passed and time passed.
+A new option named `Show Render Queries` is implemented to display three render query: samples passed query, primitives passed and time passed.
 The UI is near to profiler option:
 
 ![render_queries_ui](https://github.com/UPBGE/Images/blob/master/0.2.1/render_queries_ui.png)
@@ -43,6 +43,7 @@ See also: [5fde4ed](https://github.com/UPBGE/blender/commit/5fde4ed)
 
 ### Python functions keywords
 Python functions in `KX_GameObject` using more than two optional arguments are now converted to use keyword arguments. In example the user can type:
+
 `obj.rayCast(objto="Target", dist=100, mask=0xFF00)`
 
 Instead typing all the arguments until the last used.
