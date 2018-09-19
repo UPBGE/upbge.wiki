@@ -42,7 +42,7 @@ The UI option looks as follow:
 See also: [5fde4ed](https://github.com/UPBGE/blender/commit/5fde4ed)
 
 ### Python functions keywords
-Python functions in `KX_GameObject` using more than two optional arguments are now converted to use keyword arguments. In example the user can type:
+Python functions in `KX_GameObject` using more than two optional arguments are converted to use keyword arguments now. For example the user can type:
 
 `obj.rayCast(objto="Target", dist=100, mask=0xFF00)`
 
