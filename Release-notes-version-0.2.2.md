@@ -10,7 +10,7 @@ The option in UI looks as follow:
 
 See also: [3ca1d2d](https://github.com/UPBGE/blender/commit/3ca1d2d).
 
-### Refactor and Clean ups
+# Refactor and Clean ups
 - Use C++11 range loop. (see [e817e15](https://github.com/UPBGE/blender/commit/e817e15))
 - Cleanup `BL_BlenderDataConversion.[cpp/h]`. (see [f6114dc](https://github.com/UPBGE/blender/commit/f6114dc))
 - Implement `RAS_MeshObject::GetMeshMaterialList` for loop. (see [4c205f7](https://github.com/UPBGE/blender/commit/4c205f7))
@@ -29,7 +29,7 @@ See also: [3ca1d2d](https://github.com/UPBGE/blender/commit/3ca1d2d).
 - Simplify `EXP_Value` properties and error flag. (see [80a07ec](https://github.com/UPBGE/blender/commit/80a07ec))
 - Implement `std::vector` remove and add utilities. (see [c2319e3](https://github.com/UPBGE/blender/commit/c2319e3))
 
-### Bugs fixed
+# Bugs fixed
 - Fix image tile animation. (see [6f8e987](https://github.com/UPBGE/blender/commit/6f8e987))
 - Fix group object duplication. (see [edeaad6](https://github.com/UPBGE/blender/commit/edeaad6))
 - Don't make mist enable uniform constant. (see [9a77819](https://github.com/UPBGE/blender/commit/9a77819))
