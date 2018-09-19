@@ -4,6 +4,9 @@ Photo release
 ### Feature 1
 ### Feature 2
 
+# Compatibility issues
+- Rename `async` parameter from `LibLoad` as is a reserved word in Python 3.7. Now is named `asynchronous`.
+
 # Refactor and Clean ups
 
 # Bug Fixes
