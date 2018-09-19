@@ -1,1 +1,0 @@
-The release 0.1.0a is a kind of LTS. The branch is based on a 0.1.0 release with all the bug fixed between the 0.1.0 and the 0.1.3.

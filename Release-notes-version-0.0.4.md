@@ -14,7 +14,7 @@ Without geometry instancing and shadows.
 With geometry instancing and shadows.
 The difference is about 75% faster here.
 
-See c166ae.
+See [c166ae](https://github.com/UPBGE/blender/commit/c166ae).
 
 ### Wire materials
 Wire materials are now drawed with edge respect. Previosuly it was broken when the draw mode swithed to triangles instead of quads. It gives us a nice wire draw of a cone or sphere without split faces.
@@ -25,7 +25,7 @@ Wire materials are now drawed with edge respect. Previosuly it was broken when t
 
 There you can see the difference between BF BGE (first), early UPBGE (second) and current UPBGE (third).
 
-See 372760.
+See [372760](https://github.com/UPBGE/blender/commit/372760).
 
 ### Sky background render
 The sky render as viewport is now implemented in the game engine. Everything is supported as it reuses the viewport code. The overlay/background scene's background are treated draw the sky only for the first scene. The user can also disable the sky background render by uncheck the option "World Background" in Render panel, subpanel "Shading". This option is disabled for old files (to respect old render), but enabled as default for new files.
@@ -35,7 +35,7 @@ The sky render as viewport is now implemented in the game engine. Everything is 
 
 Sky render with cube map texture.
 
-See b89ff6, da69af, e3b9e8 and be7d36.
+See [b89ff6](https://github.com/UPBGE/blender/commit/b89ff6), [da69af](https://github.com/UPBGE/blender/commit/da69af), [e3b9e8](https://github.com/UPBGE/blender/commit/e3b9e8) and [be7d36](https://github.com/UPBGE/blender/commit/be7d36).
 
 ### UPBGE version in bge.app
 As we can access to blender version, the bge.app module now exposes the UPBGE version and subversion.
@@ -51,7 +51,7 @@ Which for the moment gives:
 0.0 (sub 4)
 ```
 
-See df5c9b.
+See [df5c9b](https://github.com/UPBGE/blender/commit/df5c9b).
 
 ### Use parallax transition for edge discarding
 When the parallax transition was implemented we forgot to use it to discard edge too. This is now fixed.
@@ -64,7 +64,7 @@ Previous without transition.
 
 Current with transition.
 
-See 6cfac1.
+See [6cfac1](https://github.com/UPBGE/blender/commit/6cfac1).
 
 # Refactors
 ### Remove multitexturing render
@@ -85,11 +85,11 @@ gl_BackMaterial
 gl_LightSource
 ```
 
-See 4ee917, 92b16d, 452ad5, aa0cf9, bed723, 1f42ea, 74072c.
+See [4ee917](https://github.com/UPBGE/blender/commit/4ee917), [92b16d](https://github.com/UPBGE/blender/commit/92b16d), [452ad5](https://github.com/UPBGE/blender/commit/452ad5), [aa0cf9](https://github.com/UPBGE/blender/commit/aa0cf9), [bed723](https://github.com/UPBGE/blender/commit/bed723), [1f42ea](https://github.com/UPBGE/blender/commit/1f42ea), [74072c](https://github.com/UPBGE/blender/commit/74072c).
 
 # Bugs fixed
-- Fix zombie object for parented group object in hidden layer. (see c6faae)
-- Fix color in wireframe render. (see 6f1c59)
-- Fix texture size for parallax mapping. (see a54ab8, 95d6e4)
-- Fix python representation of BL_Shader when vertProg or fragProg are NULL. (see d23d66)
-- Dissalow shadow buffer render when the lamp is hidden. (see c7b6e0)
+- Fix zombie object for parented group object in hidden layer. (see [c6faae](https://github.com/UPBGE/blender/commit/c6faae))
+- Fix color in wireframe render. (see [6f1c59](https://github.com/UPBGE/blender/commit/6f1c59))
+- Fix texture size for parallax mapping. (see [a54ab8](https://github.com/UPBGE/blender/commit/a54ab8), [95d6e4](https://github.com/UPBGE/blender/commit/95d6e4))
+- Fix python representation of BL_Shader when vertProg or fragProg are NULL. (see [d23d66](https://github.com/UPBGE/blender/commit/d23d66))
+- Dissalow shadow buffer render when the lamp is hidden. (see [c7b6e0](https://github.com/UPBGE/blender/commit/c7b6e0))

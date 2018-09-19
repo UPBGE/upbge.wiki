@@ -9,9 +9,11 @@ Photo release
 # Compatibility issues
 - Rename `async` parameter from `LibLoad` as is a reserved word in Python 3.7. Now is named `asynchronous`. For example, you can use it this way now:
 
-`bge.logic.LibLoad(path, 'Scene', asynchronous=True)`
+```python
+bge.logic.LibLoad(path, 'Scene', asynchronous=True)
+```
 
-See also:  [1959ed2](https://github.com/UPBGE/blender/commit/1959ed2)
+See also: [1959ed2](https://github.com/UPBGE/blender/commit/1959ed2)
 
 # Refactor and Clean ups
 - Cleanup `KX_NavMeshObject.[h/cpp]`. (see [b2293e9](https://github.com/UPBGE/blender/commit/b2293e9))
@@ -24,7 +26,6 @@ See also:  [1959ed2](https://github.com/UPBGE/blender/commit/1959ed2)
 - Remove Hungarian notation. (see [555e650](https://github.com/UPBGE/blender/commit/555e650))
 - Remove unused `m_rootnode` member in `KX_Scene`. (see [a82e220](https://github.com/UPBGE/blender/commit/a82e220))
 - Remove `m_blenderGroupObject` in `KX_GameObject`. (see [71dcfe6](https://github.com/UPBGE/blender/commit/71dcfe6))
-
 
 # Bug Fixes
 - Fix channel update of duplicated armatures. (see [eb0374a](https://github.com/UPBGE/blender/commit/eb0374a))

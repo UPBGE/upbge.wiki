@@ -33,9 +33,9 @@ Ray cast mask is exposed in the ray sensor logic brick. The user get 16 layers t
 # Bugs fixed
 - Fix position/rotation not updated when using `KX_GameObject.apply[Movement/Rotation]` (see [7c8cd2](https://github.com/UPBGE/blender/commit/7c8cd2))
 - BGE: fix animation waking up for suspended scenes. (see [https://developer.blender.org/D1569](https://developer.blender.org/D1569) and [4dfecb](https://github.com/UPBGE/blender/commit/4dfecb))
-- Hidden light are now not set during render. (see [78a159](https://github.com/UPBGE/blender/commit/78a159))
-- Debug draw viewport setting was fixed. (see [823851](https://github.com/UPBGE/blender/commit/823851))
-- Objects with modifier now get a proper bounding box. (see [f73ed3](https://github.com/UPBGE/blender/commit/f73ed3))
+- Hidden light are now not set during render. (see [78a159](https://github.com/UPBGE/blender/commit/78a159)))
+- Debug draw viewport setting was fixed. (see [823851](https://github.com/UPBGE/blender/commit/823851)))
+- Objects with modifier now get a proper bounding box. (see [f73ed3](https://github.com/UPBGE/blender/commit/f73ed3)))
 - Fix [T41677](https://developer.blender.org/T41677): Derived mesh not rendered with no face original mesh. (see [46c039](https://github.com/UPBGE/blender/commit/46c039))
 - Fix [T24948](https://developer.blender.org/T24948): Material not fully converted with modifiers. (see [22723f](https://github.com/UPBGE/blender/commit/22723f), [378123](https://github.com/UPBGE/blender/commit/378123), [b8e95d](https://github.com/UPBGE/blender/commit/b8e95d), [71a557](https://github.com/UPBGE/blender/commit/71a557))
 - Fix [T40475](https://developer.blender.org/T40475): children list owned by python and not freed. (see [faf31c](https://github.com/UPBGE/blender/commit/faf31c))
