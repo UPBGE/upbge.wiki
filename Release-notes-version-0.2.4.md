@@ -4,43 +4,102 @@ Photo release
 
 # New Features
 
-# Improved furstum culling
+# Improved frustum culling
+
+Frustum culling is parallelized per chunk and the bounding box update process is simplified. It gives about 2x times faster scenegraph stage for scene with thousands of objects.
 
 See also: [20e9ff0](https://github.com/UPBGE/blender/commit/20e9ff0).
 
 # Optimized mesh memory model
 
+Mesh memory model is changed into SoA (Structure of Array) which improve the ability for the user to change one type of data (like position, color, uv) without paying the reupdate of all the vertices data, but only the pay for one category.
+It speedups by 2x the mesh update due to armature update and by 4x the update of vertices through python.
+
 See also: [b6123cc](https://github.com/UPBGE/blender/commit/b6123cc).
 
 # Bullet multithreading
+
+Bullet library is update to its latest version which provides a multithreading support over 4 units used for collisions and constraints. The user point of view doesn't change excepted for `KX_CharacterWrapper` which use a vector for member `gravity` instead of a float before.
+The multithreading is automatically enabled and decreases physics time by about 2.
 
 See also: [96148a6](https://github.com/UPBGE/blender/commit/96148a6).
 
 # Dynamic object lighting layer
 
+Before if the object layer was changed the lighting was impacted, this is not anymore the case as the object layer is now dynamic in the material and mutable as before through `KX_GameObject.layer`. This layer mimic the same viewport behaviour concerning lights with `This Layer Only` option checked.
+
 See also: [c024480](https://github.com/UPBGE/blender/commit/c024480).
 
-# Light falloff
+# Light inverse square cutoff falloff
 
 See also: [b87fe29](https://github.com/UPBGE/blender/commit/b87fe29).
 
 # Color management
 
+The user have the ability to select the color management applied after the rendering. Before sRGB was always enabled and applied before filters, now selecting sRGB will apply color space conversion only after filters leaving linear values for filters input.
+
+The UI is as follow:
+
+[[https://github.com/UPBGE/Images/blob/master/0.2.4/color_management_ui.png|alt=]]
+
+Linear space:
+
+[[https://github.com/UPBGE/Images/blob/master/0.2.4/color_management_linear.png|alt=]]
+
+sRGB space:
+
+[[https://github.com/UPBGE/Images/blob/master/0.2.4/color_management_srgb.png|alt=]]
+
 See also: [552bf8e](https://github.com/UPBGE/blender/commit/552bf8e).
 
 # Mesh duplication in python
+
+LibNew can be used to duplicate a mesh, but it does the duplication in a deeper level which can make the process slow. An other duplication method is proposed:
+```python
+KX_Mesh.copy()
+```
+
+This function returns a new `KX_Mesh` with same vertices and materials that lives as long as the scene. The user can replace material and move vertices in this mesh independently of the original mesh.
+
+To use this mesh, it must be replaced in a object:
+```python
+mesh = orig_mesh.copy()
+obj.replaceMesh(mesh)
+```
 
 See also: [1df87c0](https://github.com/UPBGE/blender/commit/1df87c0).
 
 # Mesh BVH in python
 
+BVH can be constructed from a mesh with a transformation where indices are mesh polygons indices. The following function aim it:
+```python
+bvh = mesh.constructBvh(transform=mat)
+```
+
+Were `transform` is a 4x4 matrix, defaulted to identity.
+
 See also: [59d33db](https://github.com/UPBGE/blender/commit/59d33db), [b7105d0](https://github.com/UPBGE/blender/commit/b7105d0).
 
 # Scene on remove callback
 
+The new callback `KX_Scene.onRemove` is called when a scene is removed or replaced. `KX_Scene.onRemove` hold a list of functions with one optional argument for scene.
+Example:
+```python
+def example(controller):
+	scene = controller.owner.scene
+
+	@scene.onRemove.append
+	def callback(scene):
+		print('removing scene "%s"' % scene.name)
+```
+
 See also: [f62dca6](https://github.com/UPBGE/blender/commit/f62dca6).
 
 # Soft body UI settings
+
+Almost all soft body settings are now exposed in the physics panel:
+
+[[https://github.com/UPBGE/Images/blob/master/0.2.4/soft_body_ui.png|alt=]]
 
 See also: [491ed27](https://github.com/UPBGE/blender/commit/491ed27), [ef6c5b4](https://github.com/UPBGE/blender/commit/ef6c5b4), [b4b0e4c](https://github.com/UPBGE/blender/commit/b4b0e4c), [65ab238](https://github.com/UPBGE/blender/commit/65ab238), [2bb2675](https://github.com/UPBGE/blender/commit/2bb2675), [45f9385](https://github.com/UPBGE/blender/commit/45f9385).
 
@@ -51,6 +110,8 @@ Curve objects are now converted as empty objects `KX_EmptyObject`.
 See also: [cd9fa2b](https://github.com/UPBGE/blender/commit/cd9fa2b).
 
 # Invisible occluders
+
+Invisible objects are now the ability to occlude other objects if they are configured as occluders.
 
 See also: [fa68fed](https://github.com/UPBGE/blender/commit/fa68fed).
 
@@ -64,36 +125,84 @@ See also: [08b0874](https://github.com/UPBGE/blender/commit/08b0874).
 
 # Application directory
 
+Configuration directory for UPBGE is changed to not conflict with blender directory. For linux the path is now `.config/upbge` and for windows `AppData\Roaming\UPBGE`.
+
 See also: [155b83a](https://github.com/UPBGE/blender/commit/155b83a).
 
 # Application logo
 
-As is indicated in the Blender web (https://www.blender.org/about/    logo/), the logo and the brand name `Blender` are not part of the GNU    GPL, and can only be used commercially by the Blender Foundation on products, websites, and publications.
-Due to this the blender logo in applications is replaced by UPBGE logo.
+As is indicated in the Blender web (https://www.blender.org/about/logo/), the logo and the brand name `Blender` are not part of the GNU GPL, and can only be used commercially by the Blender Foundation on products, websites, and publications. Due to this the blender logo in applications is replaced by UPBGE logo.
 
 See also: [1e5c590](https://github.com/UPBGE/blender/commit/1e5c590).
 
 # Bpy upbge version
 
+`bpy.app` module exposes values `upbge_version` and `upbge_version_string` which return the same values as module `bge.app`.
+
 See also [1450832](https://github.com/UPBGE/blender/commit/1450832).
 
 # Python component script template generation
+
+The bottom `Create Component` in component tab, will ask a name like `module.Component` and create a file named `module.py` with a template class `Component`.
+
+[[https://github.com/UPBGE/Images/blob/master/0.2.4/component_create.png|alt=]]
+
+```python
+import bge
+from collections import OrderedDict
+
+if not hasattr(bge, "__component__"):
+    # Put shared definitions here executed only in game engine.
+    # e.g:
+    # scene = bge.logic.getCurrentScene()
+    pass
+
+class Component(bge.types.KX_PythonComponent):
+    # Put your arguments here of the format ("key", default_value).
+    # These values are exposed to the UI.
+    args = OrderedDict([
+    ])
+
+    def start(self, args):
+        # Put your initialization code here, args stores the values from the UI.
+        # self.object is the owner object of this component.
+        pass
+
+    def update(self):
+        # Put your code executed every logic step here.
+        # self.object is the owner object of this component.
+        pass
+```
 
 See also: [fba7bd3](https://github.com/UPBGE/blender/commit/fba7bd3).
 
 # Python component UI improvements
 
+A component can be expanded or reduce with a similar button than logic bricks:
+
+[[https://github.com/UPBGE/Images/blob/master/0.2.4/component_expand.png|alt=]]
+
+`PythonComponent` `bpy` type has member `module` to retrieve the module name and so the full name of the component. This can be used by addons.
+
 See also: [af46b84](https://github.com/UPBGE/blender/commit/af46b84).
 
 # Python component security
 
-See also: [a98a2bd](https://github.com/UPBGE/blender/commit/a98a2bd), b0e3a39, c80501f.
+User pref option `Auto Run Python Scripts` is renamed `Auto Run Python Scripts and Component` and can disable the execution of components when trying to reload a component.
+
+[[https://github.com/UPBGE/Images/blob/master/0.2.4/component_security.png|alt=]]
+
+
+See also: [a98a2bd](https://github.com/UPBGE/blender/commit/a98a2bd), [b0e3a39](https://github.com/UPBGE/blender/commit/b0e3a39), [c80501f](https://github.com/UPBGE/blender/commit/c80501f).
 
 # Blender addons
 
 See also: [7188624](https://github.com/UPBGE/blender/commit/7188624).
 
 # GLSL versions
+
+Custom shaders now use automatically the higher compatible shader version capable, from `#version 120` to `#version 450 compatibility`.
+The user still have to not put `#version` directive in any shader script.
 
 See also: [bf69125](https://github.com/UPBGE/blender/commit/bf69125).
 
@@ -107,6 +216,9 @@ See also: [1acbbf7](https://github.com/UPBGE/blender/commit/1acbbf7), [8765a15](
 ```python
 bge.logic.LibLoad(path, 'Scene', asynchronous=True)
 ```
+
+- `KX_CharacterWrapper.gravity` is now vector instead of a float.
+- Color management moved the conversion after filters, some filters could be influenced by this modification and updated to use linear values.
 
 See also: [1959ed2](https://github.com/UPBGE/blender/commit/1959ed2).
 
