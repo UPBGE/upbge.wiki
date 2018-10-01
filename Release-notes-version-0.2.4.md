@@ -1,36 +1,34 @@
-WORK IN PROGRESS
-
-Photo release
+[[https://github.com/UPBGE/Images/blob/master/0.2.4/release.png|alt=]]
 
 # New Features
 
-# Improved frustum culling
+## Improved frustum culling
 
 Frustum culling is parallelized per chunk and the bounding box update process is simplified. It gives about 2x times faster scenegraph stage for scene with thousands of objects.
 
 See also: [20e9ff0](https://github.com/UPBGE/blender/commit/20e9ff0).
 
-# Optimized mesh memory model
+## Optimized mesh memory model
 
 Mesh memory model is changed into SoA (Structure of Array) which improve the ability for the user to change one type of data (like position, color, uv) without paying the reupdate of all the vertices data, but only the pay for one category.
 It speedups by 2x the mesh update due to armature update and by 4x the update of vertices through python.
 
 See also: [b6123cc](https://github.com/UPBGE/blender/commit/b6123cc).
 
-# Bullet multithreading
+## Bullet multithreading
 
 Bullet library is update to its latest version which provides a multithreading support over 4 units used for collisions and constraints. The user point of view doesn't change excepted for `KX_CharacterWrapper` which use a vector for member `gravity` instead of a float before.
 The multithreading is automatically enabled and decreases physics time by about 2.
 
 See also: [96148a6](https://github.com/UPBGE/blender/commit/96148a6).
 
-# Dynamic object lighting layer
+## Dynamic object lighting layer
 
 Before if the object layer was changed the lighting was impacted, this is not anymore the case as the object layer is now dynamic in the material and mutable as before through `KX_GameObject.layer`. This layer mimic the same viewport behaviour concerning lights with `This Layer Only` option checked.
 
 See also: [c024480](https://github.com/UPBGE/blender/commit/c024480).
 
-# Light inverse square cutoff falloff
+## Light inverse square cutoff falloff
 
 A new lamp attenuation method was implemented for point and spot lamps. This "Inverse Square Cutoff" method gives you the possibility to define the radius and the cutoff threshold increasing the realism of the images.
 
@@ -39,9 +37,11 @@ A new lamp attenuation method was implemented for point and spot lamps. This "In
 
 More technical info can be found [here](https://imdoingitwrong.wordpress.com/2011/01/31/light-attenuation/)
 
+[[https://github.com/UPBGE/Images/blob/master/0.2.4/lamp_cutoff.png|alt=]]
+
 See also: [b87fe29](https://github.com/UPBGE/blender/commit/b87fe29).
 
-# Color management
+## Color management
 
 The user have the ability to select the color management applied after the rendering. Before sRGB was always enabled and applied before filters, now selecting sRGB will apply color space conversion only after filters leaving linear values for filters input.
 
@@ -59,7 +59,7 @@ sRGB space:
 
 See also: [552bf8e](https://github.com/UPBGE/blender/commit/552bf8e).
 
-# Mesh duplication in python
+## Mesh duplication in python
 
 LibNew can be used to duplicate a mesh, but it does the duplication in a deeper level which can make the process slow. An other duplication method is proposed:
 ```python
@@ -79,7 +79,7 @@ obj.replaceMesh(mesh)
 
 See also: [1df87c0](https://github.com/UPBGE/blender/commit/1df87c0).
 
-# Mesh BVH in python
+## Mesh BVH in python
 
 BVH can be constructed from a mesh with a transformation where indices are mesh polygons indices. The following function aim it:
 ```python
@@ -90,7 +90,7 @@ Were `transform` is a 4x4 matrix, defaulted to identity. BVH are used for fast i
 
 See also: [59d33db](https://github.com/UPBGE/blender/commit/59d33db), [b7105d0](https://github.com/UPBGE/blender/commit/b7105d0).
 
-# Scene on remove callback
+## Scene on remove callback
 
 The new callback `KX_Scene.onRemove` is called when a scene is removed or replaced. `KX_Scene.onRemove` hold a list of functions with one optional argument for scene.
 Example:
@@ -105,7 +105,7 @@ def example(controller):
 
 See also: [f62dca6](https://github.com/UPBGE/blender/commit/f62dca6).
 
-# Soft body UI settings
+## Soft body UI settings
 
 Almost all soft body settings are now exposed in the physics panel:
 
@@ -150,19 +150,19 @@ All these settings came from bullet and are partially documented by this [file](
 
 See also: [491ed27](https://github.com/UPBGE/blender/commit/491ed27), [ef6c5b4](https://github.com/UPBGE/blender/commit/ef6c5b4), [b4b0e4c](https://github.com/UPBGE/blender/commit/b4b0e4c), [65ab238](https://github.com/UPBGE/blender/commit/65ab238), [2bb2675](https://github.com/UPBGE/blender/commit/2bb2675), [45f9385](https://github.com/UPBGE/blender/commit/45f9385).
 
-# Curve objects
+## Curve objects
 
 Curve objects are now converted as empty objects `KX_EmptyObject`.
 
 See also: [cd9fa2b](https://github.com/UPBGE/blender/commit/cd9fa2b).
 
-# Invisible occluders
+## Invisible occluders
 
 Invisible objects are now the ability to occlude other objects if they are configured as occluders.
 
 See also: [fa68fed](https://github.com/UPBGE/blender/commit/fa68fed).
 
-# UI cleanups
+## UI cleanups
 
 The UI concerning the game engine is simplified to hide settings not effective in game. These settings are scene keying set, speaker and fore field object in add object menu, and audio settings other than `Distance Model`, `Speed` and `Doppler`, are removed.
 
@@ -174,7 +174,7 @@ The sound panel is now:
 
 See also: [6065fbd](https://github.com/UPBGE/blender/commit/6065fbd).
 
-# Default theme and startup file
+## Default theme and startup file
 
 Since its beginning UPBGE startup was the one pulled from blender, but this application target game engine more than rendering with other blender engines. In consideration the startup is reworked to ease new user creating contents.
 
@@ -188,25 +188,25 @@ In the same time the theme is changed to a darker theme.
 
 See also: [08b0874](https://github.com/UPBGE/blender/commit/08b0874).
 
-# Application directory
+## Application directory
 
 Configuration directory for UPBGE is changed to not conflict with blender directory. For linux the path is now `.config/upbge` and for windows `AppData\Roaming\UPBGE`.
 
 See also: [155b83a](https://github.com/UPBGE/blender/commit/155b83a).
 
-# Application logo
+## Application logo
 
 As is indicated in the Blender web (https://www.blender.org/about/logo/), the logo and the brand name `Blender` are not part of the GNU GPL, and can only be used commercially by the Blender Foundation on products, websites, and publications. Due to this the blender logo in applications is replaced by UPBGE logo.
 
 See also: [1e5c590](https://github.com/UPBGE/blender/commit/1e5c590).
 
-# Bpy upbge version
+## Bpy upbge version
 
 `bpy.app` module exposes values `upbge_version` and `upbge_version_string` which return the same values as module `bge.app`.
 
 See also [1450832](https://github.com/UPBGE/blender/commit/1450832).
 
-# Python component script template generation
+## Python component script template generation
 
 The bottom `Create Component` in component tab, will ask a name like `module.Component` and create a file named `module.py` with a template class `Component`.
 
@@ -241,7 +241,7 @@ class Component(bge.types.KX_PythonComponent):
 
 See also: [fba7bd3](https://github.com/UPBGE/blender/commit/fba7bd3).
 
-# Python component UI improvements
+## Python component UI improvements
 
 A component can be expanded or reduce with a similar button than logic bricks:
 
@@ -251,7 +251,7 @@ A component can be expanded or reduce with a similar button than logic bricks:
 
 See also: [af46b84](https://github.com/UPBGE/blender/commit/af46b84).
 
-# Python component security
+## Python component security
 
 User pref option `Auto Run Python Scripts` is renamed `Auto Run Python Scripts and Component` and can disable the execution of components when trying to reload a component.
 
@@ -259,7 +259,7 @@ User pref option `Auto Run Python Scripts` is renamed `Auto Run Python Scripts a
 
 See also: [a98a2bd](https://github.com/UPBGE/blender/commit/a98a2bd), [b0e3a39](https://github.com/UPBGE/blender/commit/b0e3a39), [c80501f](https://github.com/UPBGE/blender/commit/c80501f).
 
-# Python component templates
+## Python component templates
 
 Thanks to Guilherme Teres, a list of component is available for users helping to create top down games, character controller, setting minimap of playing sound. They are the following:
 - [https://github.com/UnidayStudio/UPBGE-TopDownTemplate](https://github.com/UnidayStudio/UPBGE-TopDownTemplate)
@@ -269,7 +269,7 @@ Thanks to Guilherme Teres, a list of component is available for users helping to
 
 Each of these repository has a directory `Source` containing the python script of the components and example blend files, the documentation of each component is contained in the repository README.
 
-# Blender addons
+## Blender addons
 
 Default addons is targeting a fork repository including new addons such as parallax bake, character creator.
 
@@ -279,18 +279,18 @@ The repository is [https://github.com/UPBGE/blender-addons](https://github.com/U
 
 See also: [7188624](https://github.com/UPBGE/blender/commit/7188624).
 
-# GLSL versions
+## GLSL versions
 
 Custom shaders now use automatically the higher compatible shader version capable, from `#version 120` to `#version 450 compatibility`.
 The user still have to not put `#version` directive in any shader script.
 
 See also: [bf69125](https://github.com/UPBGE/blender/commit/bf69125).
 
-# Libload fixes
+## Libload fixes
 
 See also: [1acbbf7](https://github.com/UPBGE/blender/commit/1acbbf7), [8765a15](https://github.com/UPBGE/blender/commit/8765a15), [7f35889](https://github.com/UPBGE/blender/commit/7f35889).
 
-# Compatibility issues
+## Compatibility issues
 - Rename `async` parameter from `LibLoad` as is a reserved word in Python 3.7. Now is named `asynchronous`. For example, you can use it this way now:
 
 ```python
