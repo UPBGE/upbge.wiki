@@ -17,7 +17,7 @@ See also: [b6123cc](https://github.com/UPBGE/blender/commit/b6123cc).
 
 ## Bullet multithreading
 
-Bullet library is update to its latest version which provides a multithreading support over 4 units used for collisions and constraints. The user point of view doesn't change excepted for `KX_CharacterWrapper` which use a vector for member `gravity` instead of a float before.
+Bullet library is update to its latest release version (2.87) which provides a multithreading support over 4 units used for collisions and constraints. The user point of view doesn't change excepted for `KX_CharacterWrapper` which use a vector for member `gravity` instead of a float before.
 The multithreading is automatically enabled and decreases physics time by about 2.
 
 See also: [96148a6](https://github.com/UPBGE/blender/commit/96148a6).
@@ -89,6 +89,18 @@ bvh = mesh.constructBvh(transform=mat)
 Were `transform` is a 4x4 matrix, defaulted to identity. BVH are used for fast intersection and ray tests.
 
 See also: [59d33db](https://github.com/UPBGE/blender/commit/59d33db), [b7105d0](https://github.com/UPBGE/blender/commit/b7105d0).
+
+# Batch group reference object
+
+Merged meshes created by a btach group are used by multiple objects but are rendered with a single set of settings. Previously the setting passed to material in case of batch group wasn't properly managed, this is now done by using a reference object form the list of objects merged. From this reference object the color and lighting layer are taken from an updated to the shader.
+
+For default batching group the default reference if the first object in the merged list, updated when removing an object.
+Else the user can explicitly specify the reference object using attribute:
+```python
+batch.referencObject
+```
+
+See also: [263b6a8](https://github.com/UPBGE/blender/commit/263b6a8).
 
 ## Scene on remove callback
 
@@ -287,6 +299,9 @@ The user still have to not put `#version` directive in any shader script.
 See also: [bf69125](https://github.com/UPBGE/blender/commit/bf69125).
 
 ## Libload fixes
+
+Many issues related to libloading were fixed including management of lighthing. Currently when a light is added to a scene after a libload, all materials in the scene are regenerate to take in consideration this new ligth.
+The same happen when removing a light.
 
 See also: [1acbbf7](https://github.com/UPBGE/blender/commit/1acbbf7), [8765a15](https://github.com/UPBGE/blender/commit/8765a15), [7f35889](https://github.com/UPBGE/blender/commit/7f35889).
 
