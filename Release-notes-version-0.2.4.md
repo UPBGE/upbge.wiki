@@ -49,6 +49,8 @@ The UI is as follow:
 
 [[https://github.com/UPBGE/Images/blob/master/0.2.4/color_management_ui.png|alt=]]
 
+This panel exists in Render tab and Texture tab, the first is the color space of the image on screen, the second the color space of the textures used by materials or worlds.
+
 Linear space:
 
 [[https://github.com/UPBGE/Images/blob/master/0.2.4/color_management_linear.png|alt=]]
