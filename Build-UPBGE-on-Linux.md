@@ -52,7 +52,7 @@ make -j5
 make install
 ```
 
-Using `cmake-gui`, in advanced options, check with CXX11. Once you have configured and generated your build system files, go into the build folder and use `make` like mentioned above to build.
+> If you are using `cmake-gui`, go in advanced options and check with CXX11. Once you have configured and generated your build system files, go into the build folder and use `make` like mentioned above to build.
 
 CMake magic explained:
 > `cmake` is a tool to generate the files for your build system. Basically, when you want to make a build, you would write a `Makefile` and then use `make` to follow the instructions. CMake is a tool that uses configuration files from the sources (`CMakeLists.txt` or others) and allow you to configure extra parameters in order to automatically write a `Makefile` in your build folder, taking into account all the parameters that you used to set it up.
