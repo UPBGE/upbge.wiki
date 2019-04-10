@@ -47,8 +47,6 @@ cmake -DCMAKE_CXX_STANDARD=11 ~/sources/upbge
 # -j controls the number of max jobs to run in parallel.
 # (5 if you have a quad cores CPU, 9 for 8 cores, 3 for 2 cores)
 make -j5
-
-# optionally, to install the build on your system:
 make install
 ```
 
