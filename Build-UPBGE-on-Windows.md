@@ -18,10 +18,10 @@ git submodule foreach git pull --rebase origin master
 
 ### Update Sources and Libraries
 
-For Windows 32 bits:  
+For Windows 64 bits:  
 
 ```bat
-cd lib\windows_vc14  
+cd lib\windows_vc15  
 svn update  
 cd ..\\..\blender  
 git pull --rebase  
@@ -32,7 +32,7 @@ These commands can be automated in a .bat (executable) file.
 
 ### Building
 
-For now, the best is to build UPBGE with MSVC 2017.  
+For now, the best is to build UPBGE with MSVC 2019.  
 
 Once you created the cmake files to build UPBGE, go into build folder, open blender.sln  
 
