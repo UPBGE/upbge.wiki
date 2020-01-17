@@ -14,7 +14,7 @@ cd ~/sources/
 git clone https://github.com/UPBGE/blender.git upbge
 cd upbge
 git submodule sync
-git submodule update --init --recursive
+git submodule update --init --recursive --remote
 git submodule foreach git checkout master
 git submodule foreach git pull --rebase origin master
 ```
