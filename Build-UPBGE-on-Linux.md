@@ -22,6 +22,7 @@ git submodule foreach git pull --rebase origin master
 
 ```sh
 git pull --rebase
+git submodule update --recursive --remote
 git submodule foreach git pull --rebase origin master
 (
     cd build_files/build_environment
