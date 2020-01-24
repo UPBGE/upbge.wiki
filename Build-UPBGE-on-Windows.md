@@ -24,7 +24,8 @@ For Windows 64 bits:
 cd lib\windows_vc15  
 svn update  
 cd ..\\..\blender  
-git pull --rebase  
+git pull --rebase
+git submodule update --recursive --remote
 git submodule foreach git pull --rebase origin master  
 ```
 
