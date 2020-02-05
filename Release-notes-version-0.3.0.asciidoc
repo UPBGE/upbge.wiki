@@ -1,14 +1,17 @@
 [[https://github.com/UPBGE/Images/blob/master/0.3.0/xxxxxxx.png|alt=]]
 
-### Features
+# New Features
 
+## Feature A
 
-## Clean up and refactors
+## Feature B
+
+# Clean up and refactors
 - Improve
 - Use 
 
 
-## Bugs fixed
+# Bugs fixed
 - Fix 
 - Fix 
 
