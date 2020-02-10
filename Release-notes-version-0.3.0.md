@@ -1,4 +1,4 @@
-[[https://github.com/UPBGE/Images/blob/master/0.3.0/xxxxxxx.png|alt=]]
+[[https://github.com/UPBGE/upbge/blob/master/release/datafiles/splash_2x.png|alt=]]
 
 # New Features
 
