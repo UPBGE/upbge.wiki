@@ -48,6 +48,34 @@ quick tuto i did this morning:
 
 https://user-images.githubusercontent.com/10052509/73925644-a9f3a000-48ce-11ea-9613-b6321571e8a1.gif
 
+# New Tips
+
+## Using bpy
+Actually, I strongly recommend to use Python Tooltips in User Preferences > Interface:
+
+https://user-images.githubusercontent.com/10052509/74312824-b8303900-4d72-11ea-81e8-cdc40ce042ea.jpg
+
+If you do changes only with bpy, but that nothing is moving in the scene, you need to validate the changes with:
+
+#IMPORTANT
+bge.logic.getCurrentScene().resetTaaSamples = True #to call each time you do something with bpy only
+
+#IMPORTANT TOO
+In 2.8 bge, KX_GameObject is just a "container for a Blender Object.
+you can access this Object like that:
+
+kxscene = bge.logic.getCurrentScene()
+kxob = bge.logic.getCurrentController().owner
+ob = kxob.blenderObject
+
+From there you can extrapolate:
+kxLight = bge.logic.getCurrentScene().objects["Point"]
+obLight = kxLight.blenderObject
+def increaseLightPower():
+obLight.energy += 0.1
+kxscene.resetTaaSamples = True
+
+
 # Clean up and refactors
 - Improve
 - Use 
