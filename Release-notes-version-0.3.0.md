@@ -62,19 +62,21 @@ bge.logic.getCurrentScene().resetTaaSamples = True #to call each time you do som
 
 #IMPORTANT TOO
 In 2.8 bge, KX_GameObject is just a "container for a Blender Object.
-you can access this Object like that:
-
+You can access this Object like that:
+<pre><code>
 kxscene = bge.logic.getCurrentScene()
 kxob = bge.logic.getCurrentController().owner
 ob = kxob.blenderObject
+</code></pre>
 
 From there you can extrapolate:
+<pre><code>
 kxLight = bge.logic.getCurrentScene().objects["Point"]
 obLight = kxLight.blenderObject
 def increaseLightPower():
 obLight.energy += 0.1
 kxscene.resetTaaSamples = True
-
+</code></pre>
 
 # Clean up and refactors
 - Improve
