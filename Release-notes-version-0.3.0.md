@@ -54,7 +54,10 @@ quick tuto i did this morning:
 
 # New Tips
 
-## Using bpy
+## Using bpy library
+
+Now it is possible to use bpy in embedded and player!!!!
+
 Actually, I strongly recommend to use Python Tooltips in User Preferences > Interface:
 
 [[https://user-images.githubusercontent.com/10052509/74312824-b8303900-4d72-11ea-81e8-cdc40ce042ea.jpg|alt=]]
