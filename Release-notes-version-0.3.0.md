@@ -82,6 +82,11 @@ obLight.energy += 0.1
 kxscene.resetTaaSamples = True
 </code></pre>
 
+## Using audaspace python library
+
+The API changed a bit. Check this updated tutorial:
+[[https://audaspace.github.io/bindings/tutorials.html]]
+
 # Clean up and refactors
 - Improve
 - Use 
