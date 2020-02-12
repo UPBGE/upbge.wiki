@@ -46,14 +46,14 @@ When we Render Overlay Camera, we disable background rendering and we choose a s
 
 quick tuto i did this morning:
 
-https://user-images.githubusercontent.com/10052509/73925644-a9f3a000-48ce-11ea-9613-b6321571e8a1.gif
+[[https://user-images.githubusercontent.com/10052509/73925644-a9f3a000-48ce-11ea-9613-b6321571e8a1.gif|alt=]]
 
 # New Tips
 
 ## Using bpy
 Actually, I strongly recommend to use Python Tooltips in User Preferences > Interface:
 
-https://user-images.githubusercontent.com/10052509/74312824-b8303900-4d72-11ea-81e8-cdc40ce042ea.jpg
+[[https://user-images.githubusercontent.com/10052509/74312824-b8303900-4d72-11ea-81e8-cdc40ce042ea.jpg|alt=]]
 
 If you do changes only with bpy, but that nothing is moving in the scene, you need to validate the changes with:
 
