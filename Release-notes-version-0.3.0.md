@@ -101,7 +101,7 @@ The former feature to play animated textures was removed during the eevee refact
 </code></pre>
 
 Below, if you click on the image, you can see a video tutorial on how to implement it:
-[![Spreadsheet video](https://img.youtube.com/vi/B-firZvKgCA/0.jpg)](https://www.youtube.com/watch?v=B-firZvKgCA)
+[![Spreadsheet video](https://img.youtube.com/vi/B-firZvKgCA/hqdefault.jpg)](https://www.youtube.com/watch?v=B-firZvKgCA)
 
 Example archive: [fire_sprite.zip](https://github.com/UPBGE/upbge/files/4200519/fire_sprite.zip)
 
