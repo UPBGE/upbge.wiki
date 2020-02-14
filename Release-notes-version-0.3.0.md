@@ -100,7 +100,8 @@ The former feature to play animated textures was removed during the eevee refact
 5. Connect math node to texture node vector input
 </code></pre>
 [![Spreadsheet video](https://img.youtube.com/vi/B-firZvKgCA/0.jpg)](https://www.youtube.com/watch?v=B-firZvKgCA)
-[[https://www.youtube.com/watch?v=B-firZvKgCA]]
+(click in the image to see the video)
+
 [fire_sprite.zip](https://github.com/UPBGE/upbge/files/4200519/fire_sprite.zip)
 
 The object color is in object property tab in render viewport display and you can change these values, and keyframe them.
