@@ -50,7 +50,7 @@ When we Render Overlay Camera, we disable background rendering and we choose a s
 
 quick tuto i did this morning:
 
-[[https://user-images.githubusercontent.com/10052509/73925644-a9f3a000-48ce-11ea-9613-b6321571e8a1.gif|alt=]]
+https://user-images.githubusercontent.com/10052509/73925644-a9f3a000-48ce-11ea-9613-b6321571e8a1.gif
 
 # New Tips
 
@@ -101,7 +101,8 @@ The former feature to play animated textures was removed during the eevee refact
 </code></pre>
 
 Below, if you click on the image, you can see a video tutorial on how to implement it:
-[![Spreadsheet video](https://img.youtube.com/vi/B-firZvKgCA/hqdefault.jpg)](https://www.youtube.com/watch?v=B-firZvKgCA)
+[![Spreadsheet video](https://i.ytimg.com/vi/B-firZvKgCA/mqdefault.jpg)](https://www.youtube.com/watch?v=B-firZvKgCA)
+https://img.youtube.com/vi/B-firZvKgCA/hqdefault.jpg
 
 Example archive: [fire_sprite.zip](https://github.com/UPBGE/upbge/files/4200519/fire_sprite.zip)
 
