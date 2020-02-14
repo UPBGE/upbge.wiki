@@ -99,11 +99,11 @@ The former feature to play animated textures was removed during the eevee refact
 4. Add object info node - connect object color to math node input 2
 5. Connect math node to texture node vector input
 </code></pre>
+
+Below, if you click on the image, you can see a video tutorial on how to implement it:
 [![Spreadsheet video](https://img.youtube.com/vi/B-firZvKgCA/0.jpg)](https://www.youtube.com/watch?v=B-firZvKgCA)
 
-(click in the image to see the video)
-
-[fire_sprite.zip](https://github.com/UPBGE/upbge/files/4200519/fire_sprite.zip)
+Example archive: [fire_sprite.zip](https://github.com/UPBGE/upbge/files/4200519/fire_sprite.zip)
 
 The object color is in object property tab in render viewport display and you can change these values, and keyframe them.
 
