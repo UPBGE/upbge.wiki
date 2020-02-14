@@ -90,6 +90,20 @@ kxscene.resetTaaSamples = True
 The API changed a bit. Check this updated tutorial:
 [[https://audaspace.github.io/bindings/tutorials.html]]
 
+## Animated textures (Spreadsheets)
+The former feature to play animated textures was removed during the eevee refactor. Now it is possible to replicate the same functionality using nodes and object color. You can see an example here below (Thanks to Jacob Merrill (BluePrintRandom)):
+<pre><code>
+1. Add an uv input node
+2. Add a vector math node
+3. Connect UV node to top input of vector math node
+4. Add object info node - connect object color to math node input 2
+5. Connect math node to texture node vector input
+</code></pre>
+[[https://www.youtube.com/watch?v=B-firZvKgCA]]
+[[https://github.com/UPBGE/upbge/files/4200519/fire_sprite.zip|alt=fire_sprite.zip]]
+The object color is in object property tab in render viewport display and you can change these values, and keyframe them.
+
+
 # Clean up and refactors
 - Improve
 - Use 
