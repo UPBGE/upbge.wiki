@@ -4,6 +4,7 @@
 
 ### Linux
 [Build UPBGE on Linux](https://github.com/UPBGE/blender/wiki/Build-UPBGE-on-Linux)
+
 [VMWare virtual Machine with Linux CentOS7 and UPBGE enviroment configured](https://github.com/UPBGE/blender/wiki/Build-UPBGE-on-Linux-VMWare)
 
 ### Mac OS X
