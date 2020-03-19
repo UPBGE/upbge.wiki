@@ -79,10 +79,10 @@ ob = kxob.blenderObject
 From there you can extrapolate:
 <pre><code>
 kxLight = bge.logic.getCurrentScene().objects["Point"]
-obLight = kxLight.blenderObject
+obLight = kxLight.blenderObject.data
 def increaseLightPower():
-obLight.energy += 0.1
-kxscene.resetTaaSamples = True
+    obLight.energy += 0.1
+    kxscene.resetTaaSamples = True
 </code></pre>
 
 ## Using audaspace python library
@@ -106,6 +106,20 @@ Below, if you click on the image, you can see a video tutorial on how to impleme
 Example archive: [fire_sprite.zip](https://github.com/UPBGE/upbge/files/4200519/fire_sprite.zip)
 
 The object color is in object property tab in render viewport display and you can change these values, and keyframe them.
+
+## Artifacts
+
+Viewport denoising can cause some glitches/artifacts when camera is moving.
+
+You can try to disable it in render tab > sampling.
+
+Then you can add the fxaa glsl filter:
+1. In text editor > templates > openGL shading langage, click on fxaa.glsl to open the filter in the text editor.
+2. On the main camera, add an always sensor (without pulse mode), add a custom 2D filter actuator and select fxaa.glsl. Link sensor and actuaor.
+
+Start game to see if it improves the rendering.
+
+Note: Disabling viewport denoising can impact other eevee's post processing effects (AO for example), then if you disable viewport denoising, some eevee's post processing effects won't work properly.
 
 # Clean up and refactors
 - Improve
