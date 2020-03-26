@@ -123,7 +123,7 @@ Start game to see if it improves the rendering.
 
 Note: Disabling viewport denoising can impact other eevee's post processing effects (AO for example), then if you disable viewport denoising, some eevee's post processing effects won't work properly.
 
-## Vehicle wrapper python component template (by Nestanquiero)
+## Vehicle wrapper python component template (by Nestanqueiro)
 import car object geometry - apply modifiers and join everything...
 
 Rotate vehicle so that front of vehicle faces -Y, or downwards viewing from top.
