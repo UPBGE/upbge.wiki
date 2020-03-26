@@ -2,7 +2,7 @@
 
 # New Features
 
-## Blender viewport integration (Eevee, Grease pencil or Workbench)
+## Blender viewport integration (Eevee, Grease pencil or Workbench (only in viewport render mode))
 
 The new and famous Blender viewport engine is now used by UPBGE. Additionally, we can use the other engines availables, as grease pencil or workbench.
 
@@ -113,13 +113,44 @@ Viewport denoising can cause some glitches/artifacts when camera is moving.
 
 You can try to disable it in render tab > sampling.
 
-Then you can add the fxaa glsl filter:
+A. You can add either the fxaa glsl filter:
 1. In text editor > templates > openGL shading langage, click on fxaa.glsl to open the filter in the text editor.
 2. On the main camera, add an always sensor (without pulse mode), add a custom 2D filter actuator and select fxaa.glsl. Link sensor and actuaor.
+
+B. You can use either builtin SMAA filter in render tab > sampling.
 
 Start game to see if it improves the rendering.
 
 Note: Disabling viewport denoising can impact other eevee's post processing effects (AO for example), then if you disable viewport denoising, some eevee's post processing effects won't work properly.
+
+## Vehicle wrapper python component template (by Nestanquiero)
+import car object geometry - apply modifiers and join everything...
+
+Rotate vehicle so that front of vehicle faces -Y, or downwards viewing from top.
+Apply rotation and scale and make physics "no colision".
+
+If single geometry, separate each wheel and reset origin to centre of geometry,
+optionally rename each wheel accordingly, to easily identify later.
+
+Add subdivided cube with Shrinkwrap Modifier to envelop car body.
+Set physics to Rigid Body, collision bounds to triangle mesh.
+Parent car's body to cube and set drawmode to wireframe.
+
+Select cube, add **vehicle.setup** component.
+Set Mass, Stability, and set each wheel by name.
+Set other settings in component.
+
+Simplest way to manipulate the vehicle:
+Add a float "force" property and a float "steer" property.
+Add keyboard sensors with TRUEPULSE to add to steer and force property.
+Add negative numbers to reverse directions.
+to read the speed add a "speed" property and read it.
+
+<a href="https://ibb.co/L8vg0Yx"><img src="https://i.ibb.co/JKCpcmv/Capture.jpg" alt="Capture" border="0"></a>
+
+Demo .blend:
+https://drive.google.com/file/d/1_ij16K5lFQXfQhD40vGsYLLBpF0wTLnB/view?usp=sharing
+
 
 # Clean up and refactors
 - Improve
