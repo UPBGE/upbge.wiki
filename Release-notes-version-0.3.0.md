@@ -93,35 +93,41 @@ The API changed a bit. Check this updated tutorial:
 ## Using external python libraries
 
 <pre><code>
-import bpy,pip,subprocess,bge
+"""
+Copyright <2020> <Jacob Merrll / BluePrintRandom1@gmail.com>
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+"""
 
+import bpy, pip, subprocess, bge, aud
 
-if bge.logic.getCurrentController().sensors['Always'].positive:
+try:
+    from gtts import gTTS
+except ImportError:
     pybin = bpy.app.binary_path_python
     subprocess.check_call([pybin, "-m", "pip", "install", "--upgrade", "pip"])
     subprocess.check_call([pybin, '-m', 'pip', 'install', 'gTTS'])    
-    print('installed gTTS')
+    from gtts import gTTS
 
-    from gtts import gTTS   
-    from io import BytesIO
-     
+own = bge.logic.getCurrentController().owner
+if bge.logic.getCurrentController().sensors['Always'].positive or bge.logic.getCurrentController().sensors['Play'].positive:    
     # Controls all audio that plays during game
 
-    mp3_fp = BytesIO()
-    tts = gTTS('hello there G-T-T-S is working',lang='en')
-
+    if not bge.logic.getCurrentController().sensors['Play'].positive:
+        tts = gTTS('Good morning.', lang='en-au', slow=True)
+    else:
+        tts = gTTS(own['input'], lang='en-uk', slow=True)
+        
     tts.save('hello.mp3')
-
-    from bge import logic
-    import aud
-    print(dir(aud))
-    # The device which plays all sounds
-    device = aud.Device()
-    print(dir( aud.Sound))
+    if 'device' not in own:
+        device = aud.Device()
+        own['device'] = device
+    else:
+        device = own['device']  
     factory = aud.Sound.file('hello.mp3')
-
-    #sound = aud.Sound.
     handle = device.play(factory)
+    handle.pitch =1.25
 </code></pre>
 
 ## Animated textures (Spreadsheets)
