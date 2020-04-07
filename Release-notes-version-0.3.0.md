@@ -98,6 +98,7 @@ import bpy,pip,subprocess,bge
 
 if bge.logic.getCurrentController().sensors['Always'].positive:
     pybin = bpy.app.binary_path_python
+    subprocess.check_call([pybin, "-m", "pip", "install", "--upgrade", "pip"])
     subprocess.check_call([pybin, '-m', 'pip', 'install', 'gTTS'])    
     print('installed gTTS')
 
