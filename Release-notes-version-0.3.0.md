@@ -90,6 +90,39 @@ def increaseLightPower():
 The API changed a bit. Check this updated tutorial:
 [[https://audaspace.github.io/bindings/tutorials.html]]
 
+## Using external python libraries
+
+<pre><code>
+import bpy,pip,subprocess,bge
+
+
+if bge.logic.getCurrentController().sensors['Always'].positive:
+    pybin = bpy.app.binary_path_python
+    subprocess.check_call([pybin, '-m', 'pip', 'install', 'gTTS'])    
+    print('installed gTTS')
+
+    from gtts import gTTS   
+    from io import BytesIO
+     
+    # Controls all audio that plays during game
+
+    mp3_fp = BytesIO()
+    tts = gTTS('hello there G-T-T-S is working',lang='en')
+
+    tts.save('hello.mp3')
+
+    from bge import logic
+    import aud
+    print(dir(aud))
+    # The device which plays all sounds
+    device = aud.Device()
+    print(dir( aud.Sound))
+    factory = aud.Sound.file('hello.mp3')
+
+    #sound = aud.Sound.
+    handle = device.play(factory)
+</code></pre>
+
 ## Animated textures (Spreadsheets)
 The former feature to play animated textures was removed during the eevee refactor. Now it is possible to replicate the same functionality using nodes and object color. You can see an example here below (Thanks to Jacob Merrill (BluePrintRandom)):
 <pre><code>
