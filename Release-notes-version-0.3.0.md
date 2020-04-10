@@ -191,6 +191,8 @@ to read the speed add a "speed" property and read it.
 Demo .blend:
 https://drive.google.com/file/d/1_ij16K5lFQXfQhD40vGsYLLBpF0wTLnB/view?usp=sharing
 
+## Ambient occlusion HBAO
+![HBAO vs GTAO](https://user-images.githubusercontent.com/1015605/79004845-d8535d00-7b55-11ea-8a57-22e45bd0010e.png)
 
 # Clean up and refactors
 - Improve
