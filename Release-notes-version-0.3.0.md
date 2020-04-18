@@ -1,3 +1,5 @@
+# Draft version yet. Currently we recover information about all changes done until now.
+
 [[https://github.com/UPBGE/upbge/blob/master/release/datafiles/splash_2x.png|alt=]]
 
 # New Features
