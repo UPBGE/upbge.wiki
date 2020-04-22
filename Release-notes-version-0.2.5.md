@@ -68,7 +68,7 @@ Example: [ge_pass_index.zip](https://github.com/UPBGE/blender/files/2284431/ge_p
 
 ## Revert Bullet multithreading
 
-Due to the unstable result of multithreaded bullet this change introduced in the previous version 0.2.4 has been reversed.
+Due to the unstable result of multithreaded bullet this change introduced in the previous version 0.2.4 has been reversed. We save the code to add it in future releases when it is more polished.
 
 
 ## Various
