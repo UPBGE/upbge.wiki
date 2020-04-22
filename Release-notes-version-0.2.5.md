@@ -2,7 +2,31 @@
 
 # New Features
 
-## XXXXXXXX
+## Render Attachments
+
+In the purpose of complex filter, data from the rendering other than the final color or the depth could be needed in filter like space reflection or ambient occlusion. The obvious one is the view normal, but any kind of data could be interesting passing from the albedo or diffuse to a debug color for screen ray cast.
+
+To expose such feature to the user, first a list of attachment need to be defined and secondly a way to output to these from simple material or node material.
+
+The attachments are to the number of 7, because the 8th is the first one dedicated to the final color. The UI is defiend in "Render" panel under "Attachments" sub panel. A list of 7 items is exposed and the user can add an attachment or remove one from any item, the items have four properties, the name (only for debug), the type : either custom, normal or albedo, in case of custom
+the properties size and hdr are exposed, they both select the size of data into the attachment texture and it's precision type.
+
+Each GPU material is now tracking 8 out links, the first one is the same as the previous only out link and the other match the extra attachment. They are all iterated in codegen_call_functions to generate the GLSL lines for "gl_FragData[i] = ", a out link is registered using the function
+GPU_material_output_link.
+
+The attachment type "custom" is dedicated only for node materials where any kind of data could be output to a special node. This node is named "Output Attachment" and has only one input and a property for the index of the attachment, this node is responsible of registering the output link.
+The other attachment types "normal" and "albedo" are detected in GPU_shaderesult_set and generate link for the view normal and the material diffuse (including vertex color and textures) multiplied by the object color.
+
+From the game engine side, the attachment info are converted into LA_Launcher and put inside RAS_ICanvas, this same class is now responsible of owning and creating the offscreens, by doing this the canvas can also detect properly a resize and recreate the offscreens. Other than that the function are equivalent, GetOffScreen is now called from RAS_ICanvas instead of RAS_Rasterizer.
+
+The attachments are readable form any filters defining the sampler uniform "bgl_DataTextures[7]", this uniform is bind as well as other uniforms in RAS_2DFilter::BindUniforms and the attachments textures in BindTextures/UnbindTextures.
+
+Because GPUOffScreen is not anymore used and is less flexible than hand configuration of a frame buffer, their sources are restored to the blender ones.
+
+Example file:
+[ge_render_attachment.zip](https://github.com/UPBGE/blender/files/2257463/ge_render_attachment.zip)
+
+Press key 1 or 2 to select the albedo attachment or the custom attachment, the default one if view normals.
 
 ## XXXXXXXX
 
@@ -60,13 +84,10 @@ Example: [ge_pass_index.zip](https://github.com/UPBGE/blender/files/2284431/ge_p
 
 
 # Bug Fixes
-- Fix capsule shape dimensions. (see [87836bc](https://github.com/UPBGE/upbge/commit/87836bc))
 - Fix conversion of realtime maps. (see [1e764cb](https://github.com/UPBGE/upbge/commit/1e764cb))
-- Fix character collision detection. (see [af13cc3](https://github.com/UPBGE/upbge/commit/af13cc3))
 - Fix "value in inputs[x].[queue/values/status]". (see [6f82696](https://github.com/UPBGE/upbge/commit/6f82696))
 - Fix for Windows x86 UPBGE crashing at start. (see [c79a076](https://github.com/UPBGE/upbge/commit/c79a076))
 - Fix property and file name string size for components. (see [facaf72](https://github.com/UPBGE/upbge/commit/facaf72))
-- Fix bullet ghost constraint solver. (see [c876c51](https://github.com/UPBGE/upbge/commit/c876c51))
 - Fix object render settings for batching groups. (see [014bb4c](https://github.com/UPBGE/upbge/commit/014bb4c))
 - Fix mesh polygon count. (see [80827a5](https://github.com/UPBGE/upbge/commit/80827a5))
 - Fix UniformInfo < operator. (see [30ddd0c](https://github.com/UPBGE/upbge/commit/30ddd0c))
