@@ -12,6 +12,10 @@ Bullet library is ...
 
 See also: [XXXXXXX](https://github.com/UPBGE/blender/commit/XXXXXXX).
 
+## Add FXAA to the Antialiasing dropdown
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/fxaa.png|alt=]]
+With this new option MSAA and FXAA antialiasing methods are included by default
+
 ## Expose parallax component for material texture
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/parallax-component.png|alt=]]
 
@@ -80,3 +84,7 @@ Example: [ge_pass_index.zip](https://github.com/UPBGE/blender/files/2284431/ge_p
 - Fix python reference counting for KX_GameObject.collide(obj). (see [7176714](https://github.com/UPBGE/upbge/commit/7176714))
 - Fix camera frustum update. (see [2b27272](https://github.com/UPBGE/upbge/commit/2b27272))
 - Fix camera user viewport. (see [dce9571](https://github.com/UPBGE/upbge/commit/dce9571)) 
+- Repair backface culling. (see [50e70a0](https://github.com/UPBGE/upbge/commit/50e70a0))
+- Fix collision sensor drawing in debug builds. (see [32cb861](https://github.com/UPBGE/upbge/commit/32cb861))
+- Fix/tweak default theme. (see [23ef1fe](https://github.com/UPBGE/upbge/commit/23ef1fe))
+- Fix ImageRender modelview matrix. (see [5431ec7](https://github.com/UPBGE/upbge/commit/5431ec7))
