@@ -3,6 +3,7 @@
 # New Features
 
 ## Render Attachments
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/attachments.png|alt=]]
 
 In the purpose of complex filter, data from the rendering other than the final color or the depth could be needed in filter like space reflection or ambient occlusion. The obvious one is the view normal, but any kind of data could be interesting passing from the albedo or diffuse to a debug color for screen ray cast.
 
