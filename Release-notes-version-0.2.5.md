@@ -29,13 +29,9 @@ Example file:
 
 Press key 1 or 2 to select the albedo attachment or the custom attachment, the default one if view normals.
 
-## XXXXXXXX
-
 ## Revert Bullet multithreading
 
 Bullet library is ...
-
-See also: [XXXXXXX](https://github.com/UPBGE/blender/commit/XXXXXXX).
 
 ## Procedural textures added in node editor
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/procedural-textures.png|alt=]]
