@@ -12,6 +12,11 @@ Bullet library is ...
 
 See also: [XXXXXXX](https://github.com/UPBGE/blender/commit/XXXXXXX).
 
+## Procedural textures added in node editor
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/procedural-textures.png|alt=]]
+
+A new category called "Patters" was added in the node editor. Inside this category will be a lot procedural texture nodes.
+
 ## FXAA added to the Antialiasing menu
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/fxaa.png|alt=]]
 
