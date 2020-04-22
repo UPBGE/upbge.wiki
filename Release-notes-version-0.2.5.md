@@ -12,8 +12,9 @@ Bullet library is ...
 
 See also: [XXXXXXX](https://github.com/UPBGE/blender/commit/XXXXXXX).
 
-## Add FXAA to the Antialiasing dropdown
+## FXAA added to the Antialiasing menu
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/fxaa.png|alt=]]
+
 With this new option MSAA and FXAA antialiasing methods are included by default
 
 ## Expose parallax component for material texture
