@@ -12,7 +12,12 @@ Bullet library is ...
 
 See also: [XXXXXXX](https://github.com/UPBGE/blender/commit/XXXXXXX).
 
-## XXXXXXX 
+## Expose parallax component for material texture
+ Peviously parallax node was able to select an other texture component than alpha thanks to a enum option.
+This option is ported to material texture and so visible in material texture parallax panel.
+The value is defaulted to alpha for versioning and new textures.
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/parallax-component.png|alt=]]
+
 
 ## Various
 
