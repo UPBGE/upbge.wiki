@@ -2,25 +2,17 @@
 
 # New Features
 
-## Improved 
+## XXXXXXXX
 
-## Optimized 
-
+## XXXXXXXX
 
 ## Revert Bullet multithreading
 
-Bullet library is update to its latest release version (2.87) which provides a multithreading support over 4 units used for collisions and constraints. The user point of view doesn't change excepted for `KX_CharacterWrapper` which use a vector for member `gravity` instead of a float before.
-The multithreading is automatically enabled and decreases physics time by about 2.
+Bullet library is ...
 
-See also: [96148a6](https://github.com/UPBGE/blender/commit/96148a6).
+See also: [XXXXXXX](https://github.com/UPBGE/blender/commit/XXXXXXX).
 
-## Dynamic 
-
-## Light 
-
-## Color 
-
-## Libload fixes
+## XXXXXXX 
 
 ## Various
 
@@ -30,8 +22,6 @@ See also: [96148a6](https://github.com/UPBGE/blender/commit/96148a6).
 
 # Refactor and Clean ups
 - Make Python 3.7 by default in MacOSX. (see [7013837](https://github.com/UPBGE/blender/commit/7013837))
-
-- Cleanup mesh layers info. (see [39ae7f9](https://github.com/UPBGE/blender/commit/39ae7f9))
 
 
 # Bug Fixes
