@@ -29,19 +29,18 @@ Example file:
 
 Press key 1 or 2 to select the albedo attachment or the custom attachment, the default one if view normals.
 
-## Revert Bullet multithreading
-
-Bullet library is ...
 
 ## Procedural textures added in node editor
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/procedural-textures.png|alt=]]
 
 A new category called "Patters" was added in the node editor. Inside this category will be a lot procedural texture nodes.
 
+
 ## FXAA added to the Antialiasing menu
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/fxaa.png|alt=]]
 
 With this new option MSAA and FXAA antialiasing methods are included by default
+
 
 ## Expose parallax component for material texture
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/parallax-component.png|alt=]]
@@ -49,6 +48,7 @@ With this new option MSAA and FXAA antialiasing methods are included by default
 Previously parallax node was able to select an other texture component than alpha thanks to a enum option.
 This option is ported to material texture and so visible in material texture parallax panel.
 The value is defaulted to alpha for versioning and new textures.
+
 
 ## Restore Object info node
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/info-node.png|alt=]]
@@ -64,6 +64,12 @@ KX_BlenderMaterial.passIndex
 KX_GameObject.passIndex
 ```
 Example: [ge_pass_index.zip](https://github.com/UPBGE/blender/files/2284431/ge_pass_index.zip)
+
+
+## Revert Bullet multithreading
+
+Due to the unstable result of multithreaded bullet this change introduced in the previous version 0.2.4 has been reversed.
+
 
 ## Various
 
