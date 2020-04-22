@@ -73,7 +73,7 @@ Example: [ge_pass_index.zip](https://github.com/UPBGE/blender/files/2284431/ge_p
 - Fix shape replacement for character. (see [3129f59](https://github.com/UPBGE/upbge/commit/3129f59))
 - Fix KX_Mesh.transformUV with invalid UV layer. (see [732ba41](https://github.com/UPBGE/upbge/commit/732ba41))
 - Fix components of group instances. (see [1522a0f](https://github.com/UPBGE/upbge/commit/1522a0f))
-- Fix LIbFree of library created with LibNew. (see [b244e52](https://github.com/UPBGE/upbge/commit/b244e52))
+- Fix LibFree of library created with LibNew. (see [b244e52](https://github.com/UPBGE/upbge/commit/b244e52))
 - Fix keyboard sensor second modifier. (see [61d044b](https://github.com/UPBGE/upbge/commit/61d044b))
 - Make selected text symbols visible
 - Fix ReplacePhysicsShape default return value. (see [527624f](https://github.com/UPBGE/upbge/commit/527624f))
