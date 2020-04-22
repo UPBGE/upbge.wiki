@@ -38,10 +38,15 @@ Example: [ge_pass_index.zip](https://github.com/UPBGE/blender/files/2284431/ge_p
 
 - Allow KX_LibLoadStatus.onFinish to call python method. (see [0da4cda](https://github.com/UPBGE/blender/commit/0da4cda))
 - Support backtrace file writing for blenderplayer. (see [344493c](https://github.com/UPBGE/blender/commit/344493c))
+- Allow convex hull shape reinstancing. (see [7d33328](https://github.com/UPBGE/blender/commit/7d33328))
 
 
 # Refactor and Clean ups
 - Make Python 3.7 by default in MacOSX. (see [7013837](https://github.com/UPBGE/blender/commit/7013837))
+- Generalize override camera projection matrix. (see [a2de330](https://github.com/UPBGE/blender/commit/a2de330))
+- Simplify camera viewport. (see [5cf021d](https://github.com/UPBGE/blender/commit/5cf021d))
+- Manage per eye projection and modelview camera setting. (see [3da78e0](https://github.com/UPBGE/blender/commit/3da78e0))
+- Code refactor to work with opengl compatibility mode in MacOs. (see [be25fdd](https://github.com/UPBGE/blender/commit/be25fdd))
 
 
 # Bug Fixes
@@ -70,3 +75,8 @@ Example: [ge_pass_index.zip](https://github.com/UPBGE/blender/files/2284431/ge_p
 - Fix components of group instances. (see [1522a0f](https://github.com/UPBGE/upbge/commit/1522a0f))
 - Fix LIbFree of library created with LibNew. (see [b244e52](https://github.com/UPBGE/upbge/commit/b244e52))
 - Fix keyboard sensor second modifier. (see [61d044b](https://github.com/UPBGE/upbge/commit/61d044b))
+- Make selected text symbols visible
+- Fix ReplacePhysicsShape default return value. (see [527624f](https://github.com/UPBGE/upbge/commit/527624f))
+- Fix python reference counting for KX_GameObject.collide(obj). (see [7176714](https://github.com/UPBGE/upbge/commit/7176714))
+- Fix camera frustum update. (see [2b27272](https://github.com/UPBGE/upbge/commit/2b27272))
+- Fix camera user viewport. (see [dce9571](https://github.com/UPBGE/upbge/commit/dce9571)) 
