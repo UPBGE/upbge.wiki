@@ -42,11 +42,11 @@ See also: [XXXXXXX](https://github.com/UPBGE/blender/commit/XXXXXXX).
 - Fix duplication of navigation mesh objects. (see [9eff631](https://github.com/UPBGE/upbge/commit/9eff631))
 - Fix header for signal enum. (see [a31c9c0](https://github.com/UPBGE/upbge/commit/a31c9c0))
 - Fix MSVC build converting from LPVOID to LPCSTR. (see [df14276](https://github.com/UPBGE/upbge/commit/df14276))
-- Fix geometry instancing mesh sort. 
-- Fix ray cast mask compilation warning. 
-- Fix frame buffer copy shader. 
-- Fix shape replacement for character.  
-- Fix KX_Mesh.transformUV with invalid UV layer. 
-- Fix components of group instances. 
-- Fix LIbFree of library created with LibNew. 
-- Fix keyboard sensor second modifier. 
+- Fix geometry instancing mesh sort. (see [b56449c](https://github.com/UPBGE/upbge/commit/b56449c))
+- Fix ray cast mask compilation warning. (see [157077f](https://github.com/UPBGE/upbge/commit/157077f))
+- Fix frame buffer copy shader. (see [d491c4f](https://github.com/UPBGE/upbge/commit/d491c4f))
+- Fix shape replacement for character. (see [3129f59](https://github.com/UPBGE/upbge/commit/3129f59))
+- Fix KX_Mesh.transformUV with invalid UV layer. (see [732ba41](https://github.com/UPBGE/upbge/commit/732ba41))
+- Fix components of group instances. (see [1522a0f](https://github.com/UPBGE/upbge/commit/1522a0f))
+- Fix LIbFree of library created with LibNew. (see [b244e52](https://github.com/UPBGE/upbge/commit/b244e52))
+- Fix keyboard sensor second modifier. (see [61d044b](https://github.com/UPBGE/upbge/commit/61d044b))
