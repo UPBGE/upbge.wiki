@@ -7,7 +7,7 @@
 ## Optimized 
 
 
-## Bullet multithreading
+## Revert Bullet multithreading
 
 Bullet library is update to its latest release version (2.87) which provides a multithreading support over 4 units used for collisions and constraints. The user point of view doesn't change excepted for `KX_CharacterWrapper` which use a vector for member `gravity` instead of a float before.
 The multithreading is automatically enabled and decreases physics time by about 2.
@@ -22,14 +22,15 @@ See also: [96148a6](https://github.com/UPBGE/blender/commit/96148a6).
 
 ## Libload fixes
 
-## Compatibility issues
+## Various
+
+- Allow KX_LibLoadStatus.onFinish to call python method. (see [0da4cda](https://github.com/UPBGE/blender/commit/0da4cda))
+- Support backtrace file writing for blenderplayer. (see [344493c](https://github.com/UPBGE/blender/commit/344493c))
 
 
 # Refactor and Clean ups
-- Cleanup `KX_NavMeshObject.[h/cpp]`. (see [b2293e9](https://github.com/UPBGE/blender/commit/b2293e9))
-- Cleanup `KX_SteeringActuator.[h/cpp]`. (see [615cdb0](https://github.com/UPBGE/blender/commit/615cdb0))
-- Use `std::vector` for path instead of float array for nav mesh. (see [86cf416](https://github.com/UPBGE/blender/commit/86cf416))
-- Use slot to store information around display arrays in `RAS_Deformer`. (see [404070c](https://github.com/UPBGE/blender/commit/404070c))
+- Make Python 3.7 by default in MacOSX. (see [7013837](https://github.com/UPBGE/blender/commit/7013837))
+
 - Cleanup mesh layers info. (see [39ae7f9](https://github.com/UPBGE/blender/commit/39ae7f9))
 
 
@@ -51,3 +52,11 @@ See also: [96148a6](https://github.com/UPBGE/blender/commit/96148a6).
 - Fix duplication of navigation mesh objects. (see [9eff631](https://github.com/UPBGE/upbge/commit/9eff631))
 - Fix header for signal enum. (see [a31c9c0](https://github.com/UPBGE/upbge/commit/a31c9c0))
 - Fix MSVC build converting from LPVOID to LPCSTR. (see [df14276](https://github.com/UPBGE/upbge/commit/df14276))
+- Fix geometry instancing mesh sort. 
+- Fix ray cast mask compilation warning. 
+- Fix frame buffer copy shader. 
+- Fix shape replacement for character.  
+- Fix KX_Mesh.transformUV with invalid UV layer. 
+- Fix components of group instances. 
+- Fix LIbFree of library created with LibNew. 
+- Fix keyboard sensor second modifier. 
