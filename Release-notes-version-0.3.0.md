@@ -92,6 +92,26 @@ def increaseLightPower():
 The API changed a bit. Check this updated tutorial:
 [[https://audaspace.github.io/bindings/tutorials.html]]
 
+## Reloading numpy
+<pre><code>
+# file: numpy_wrapper.py
+
+import sys
+
+if 'numpy' not in sys.modules and hasattr(sys, '__numpy__'):
+    # restore module cache with backup ref
+    numpy = sys.modules['numpy'] = sys.__numpy__
+
+else:
+    import numpy
+    # store a backup ref
+    sys.__numpy__ = numpy
+</code></pre>
+And then to use it:
+<pre><code>
+from numpy_wrapper import numpy
+</code></pre>
+
 ## Using external python libraries
 
 <pre><code>
@@ -131,6 +151,7 @@ if bge.logic.getCurrentController().sensors['Always'].positive or bge.logic.getC
     handle = device.play(factory)
     handle.pitch =1.25
 </code></pre>
+
 
 ## Animated textures (Spreadsheets)
 The former feature to play animated textures was removed during the eevee refactor. Now it is possible to replicate the same functionality using nodes and object color. You can see an example here below (Thanks to Jacob Merrill (BluePrintRandom)):
