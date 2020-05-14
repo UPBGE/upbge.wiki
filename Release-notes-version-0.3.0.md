@@ -214,8 +214,12 @@ to read the speed add a "speed" property and read it.
 Demo .blend:
 https://drive.google.com/file/d/1_ij16K5lFQXfQhD40vGsYLLBpF0wTLnB/view?usp=sharing
 
-## Ambient occlusion HBAO
-![HBAO vs GTAO](https://user-images.githubusercontent.com/1015605/79004845-d8535d00-7b55-11ea-8a57-22e45bd0010e.png)
+## Volumetric Blending
+<a href="https://ibb.co/wNBt884"><img src="https://i.ibb.co/TBYyJJt/Capture.jpg" alt="Capture" border="0"></a>
+
+When we are working in viewport, volumetrics work fine for a static image, but at runtime, default eevee's code can cause volumes flickering. Volumes blending option was added by lordloki to fix this.
+
+Demo .blend: https://drive.google.com/file/d/1--lTR3rBM8Fwy7LlYjcIj2yrUBb0jaMe/view?usp=sharing
 
 # Clean up and refactors
 - Improve
