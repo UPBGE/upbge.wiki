@@ -11,7 +11,7 @@ https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Linux/Ubuntu/CMake
 ```sh
 mkdir ~/sources/
 cd ~/sources/
-git clone https://github.com/UPBGE/blender.git upbge
+git clone https://github.com/UPBGE/upbge.git
 cd upbge
 git submodule sync
 git submodule update --init --recursive --remote
