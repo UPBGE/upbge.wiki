@@ -8,7 +8,7 @@ https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Windows
 
 ```bat
 cd C:\blender-git
-git clone https://github.com/UPBGE/blender.git
+git clone https://github.com/UPBGE/upbge.git
 cd blender
 git submodule sync
 git submodule update --init --recursive --remote
