@@ -15,7 +15,7 @@ git submodule foreach git pull --rebase origin master
 ```
 ### Update the sources and libraries
 
-The procedure is similar to the exposed in Blender doc: https://wiki.blender.org/wiki/Building_Blender/Linux
+The rest of the procedure to get libraries or dependencies and to update the sources is similar to the exposed in Blender doc: https://wiki.blender.org/wiki/Building_Blender/Linux
 
 ### Troubleshooting
 
