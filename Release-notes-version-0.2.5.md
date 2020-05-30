@@ -1,20 +1,24 @@
-[[https://github.com/UPBGE/Images/blob/master/0.2.5/release.png|alt=]]
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/release1.png|alt=]]
 
 # New Features
 
 ## Basic-PBR shading
 A basic PBR system was introduced where 3 new shaders were included: Burley BSDF and Lambert Custom BSDF for diffuse and Optimized GGX BSDF for specular. Also, there is a new check under Shading panel for “energy conservation”.
+
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders1.png|alt=]]
 
 Additionally, 2 new sliders were included under texture influence panel (roughness and metallic). 
+
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders2.png|alt=]]
 
 And all this was also reflected under node editor in material shader.
+
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders3.jpg|alt=]]
 
 Lod mipmap for Reflection textures use TextureCubeLod now for better blurring.
 
 Here below you can see 2 examples from Bianca Mello (Thanks!!)
+
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders4.jpg|alt=]]
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders5.jpg|alt=]]
 
