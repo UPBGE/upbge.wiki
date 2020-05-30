@@ -1,4 +1,4 @@
-[[https://github.com/UPBGE/Images/blob/master/0.2.5/release.png|alt=]]
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/release_a.png|alt=]]
 
 # New Features
 
