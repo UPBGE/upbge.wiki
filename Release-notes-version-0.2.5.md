@@ -13,14 +13,14 @@ Additionally, 2 new sliders were included under texture influence panel (roughne
 
 And all this was also reflected under node editor in material shader.
 
-[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders3.jpeg|alt=]]
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders3.png|alt=]]
 
 Lod mipmap for Reflection textures use TextureCubeLod now for better blurring.
 
 Here below you can see 2 examples from Bianca Mello (Thanks!!)
 
-[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders4.jpeg|alt=]]
-[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders5.jpeg|alt=]]
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders4.png|alt=]]
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders5.png|alt=]]
 
 ## Render Attachments
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/attachments.png|alt=]]
