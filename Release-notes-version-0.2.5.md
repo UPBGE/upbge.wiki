@@ -2,6 +2,22 @@
 
 # New Features
 
+## Basic-PBR shading
+A basic PBR system was introduced where 3 new shaders were included: Burley BSDF and Lambert Custom BSDF for diffuse and Optimized GGX BSDF for specular. Also, there is a new check under Shading panel for “energy conservation”.
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders1.png|alt=]]
+
+Additionally, 2 new sliders were included under texture influence panel (roughness and metallic). 
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders2.png|alt=]]
+
+And all this was also reflected under node editor in material shader.
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders3.jpg|alt=]]
+
+Lod mipmap for Reflection textures use TextureCubeLod now for better blurring.
+
+Here below you can see 2 examples from Bianca Mello (Thanks!!)
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders4.jpg|alt=]]
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/shaders5.jpg|alt=]]
+
 ## Render Attachments
 [[https://github.com/UPBGE/Images/blob/master/0.2.5/attachments.png|alt=]]
 
@@ -70,6 +86,11 @@ Example: [ge_pass_index.zip](https://github.com/UPBGE/blender/files/2284431/ge_p
 
 Due to the unstable result of multithreaded bullet this change introduced in the previous version 0.2.4 has been reversed. We save the code to add it in future releases when it is more polished.
 
+## Implement color properties in python components.
+
+Previously the user was obligated to use a 4d vector to simulate a color, now using mahtutils.Color will automatically define a color property in UI.
+
+The type CPROP_TYPE_COL3 and CPROP_TYPE_COL4 are used to define component properties targeting 3 and 4 channels mathutils.Color. mathutils.Color can now optionally support the alpha channel by passing a four elements tuple to its python constructor or passing the size to the Color_CreatePyObject* functions.
 
 ## Various
 
@@ -87,6 +108,10 @@ Due to the unstable result of multithreaded bullet this change introduced in the
 
 
 # Bug Fixes
+- Fix to avoid to spawn sound actuator when no sound is loaded. (see [3ba7dcb](https://github.com/UPBGE/upbge/commit/3ba7dcb))
+- Fix for Mouse Actuator. (see [869c8ec](https://github.com/UPBGE/upbge/commit/869c8ec)) 
+- Fix for Depth transparency. (see [4ded0a6](https://github.com/UPBGE/upbge/commit/4ded0a6)) 
+- Fix for Vsync set-up. (see [9ec291e](https://github.com/UPBGE/upbge/commit/9ec291e))
 - Fix conversion of realtime maps. (see [1e764cb](https://github.com/UPBGE/upbge/commit/1e764cb))
 - Fix "value in inputs[x].[queue/values/status]". (see [6f82696](https://github.com/UPBGE/upbge/commit/6f82696))
 - Fix for Windows x86 UPBGE crashing at start. (see [c79a076](https://github.com/UPBGE/upbge/commit/c79a076))
