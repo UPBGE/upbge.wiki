@@ -170,6 +170,10 @@ Example archive: [fire_sprite.zip](https://github.com/UPBGE/upbge/files/4200519/
 
 The object color is in object property tab in render viewport display and you can change these values, and keyframe them.
 
+## How to record keyframes in game engine upbge blender 2.8?
+https://blenderartists.org/t/how-to-record-keyframes-in-game-engine-upbge-blender-2-8/1233170/5
+(copy and develop it)
+
 ## Artifacts
 
 Viewport denoising can cause some glitches/artifacts when camera is moving.
