@@ -225,6 +225,37 @@ When we are working in viewport, volumetrics work fine for a static image, but a
 
 Demo .blend: https://drive.google.com/file/d/1--lTR3rBM8Fwy7LlYjcIj2yrUBb0jaMe/view?usp=sharing
 
+## Update Physics Shape
+
+In 0.3, reinstancePhysicsMesh() and replacePhysicsShape() are not supported.
+A new method is added: kxob.updatePhysicsShape().
+
+<pre><code>
+import bge, bpy, mathutils
+
+own = bge.logic.getCurrentController().owner
+
+# 1) Modify blender vertices with bpy API (code from Jacob Merril)
+for vertex in own.blenderObject.data.vertices:
+    orig = own.worldTransform @ vertex.co
+    H = .1
+    lacunarity = .66
+    octaves = 16
+    offset = 0
+    noise = mathutils.noise.hetero_terrain(orig, H, lacunarity, octaves, offset, noise_basis='PERLIN_ORIGINAL')
+    noise *= 0.125
+    orig.z = noise
+    vertex.co = orig
+
+# 2) Update the physics shape of the modified mesh
+
+# a) If we want to update physics shape in the same frame, we need to validate changes with this:
+bpy.context.view_layer.update()
+
+# b) Call the new API to update the physics shape
+own.updatePhysicsShape()
+</code></pre>
+
 # Clean up and refactors
 - Improve
 - Use 
