@@ -237,15 +237,16 @@ own = bge.logic.getCurrentController().owner
 
 # 1) Modify blender vertices with bpy API (code from Jacob Merril)
 for vertex in own.blenderObject.data.vertices:
-    orig = own.worldTransform @ vertex.co
+    world = own.worldTransform @ vertex.co
     H = .1
     lacunarity = .66
     octaves = 16
     offset = 0
-    noise = mathutils.noise.hetero_terrain(orig, H, lacunarity, octaves, offset, noise_basis='PERLIN_ORIGINAL')
-    noise *= 0.125
-    orig.z = noise
-    vertex.co = orig
+    noise = mathutils.noise.hetero_terrain(world, H, lacunarity, octaves, offset, noise_basis='PERLIN_ORIGINAL')
+    noise *= .125
+    world.z = noise
+    local = own.worldTransform.inverted() @ world
+    vertex.co = local
 
 # 2) Update the physics shape of the modified mesh
 
