@@ -257,27 +257,19 @@ bpy.context.view_layer.update()
 own.updatePhysicsShape()
 </code></pre>
 
-##
+## New option to override logic transform with depsgraph transform
 
-UPBGE: Add an option to override logic transform with depsgraph trans
+As the depsgraph does many things automatically, there are some cases where the user wants to use depsgraph object transform instead of logic transform.
 
-As the depsgraph does many things automatically, there are some cases
-where the user (donatello) wants to use depsgraph object transform
-instead of logic transform.
-
-Donatello shows a file with drivers where an object transform was
-driving another object transform:
+See a file with drivers where an object transform was driving another object transform (thanks to Donatello):
 https://pasteall.org/blend/aee620a478e84b2594ff6151e5c03a9a
 
-In this case (and surely other cases (blender constraints...), the user might
-want to be abled to use depsgraph transform instead of the scene graph
-transform (transformation with logic/physics/bge scripts/bge
-constraints...)
+In this case (and surely other cases (blender constraints...), the user might want to be abled to use depsgraph transform instead of the scene graph
+transform (transformation with logic/physics/bge scripts/bge constraints...)
 
-This is why we can add an option in object tab to let the user choose if
-he wants to let the depsgraph do the transformation instead of bge.
+This is why we can add an option in object tab to let the user choose if he wants to let the depsgraph do the transformation instead of bge.
 
-https://user-images.githubusercontent.com/10052509/91658577-a5d8db00-eac9-11ea-8c3e-05ba23cbb8bb.PNG
+[[https://user-images.githubusercontent.com/10052509/91658577-a5d8db00-eac9-11ea-8c3e-05ba23cbb8bb.PNG|alt=]]
 
 # Clean up and refactors
 - Improve
