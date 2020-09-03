@@ -4,7 +4,7 @@ The procedure is almost the same as for building blender:
 
 https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Windows   
 
-### Getting the Sources
+### Getting the Sources for UPBGE 0.3 Alpha
 
 ```bat
 cd C:\blender-git
