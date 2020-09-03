@@ -9,7 +9,7 @@ https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Windows
 ```bat
 cd C:\blender-git
 git clone https://github.com/UPBGE/upbge.git
-cd blender
+cd upbge
 git submodule sync
 git submodule update --init --recursive --remote
 git submodule foreach git checkout master
@@ -23,7 +23,7 @@ For Windows 64 bits:
 ```bat
 cd lib\windows_vc15  
 svn update  
-cd ..\\..\blender  
+cd ..\\..\upbge  
 git pull --rebase
 git submodule update --recursive --remote
 git submodule foreach git pull --rebase origin master  
