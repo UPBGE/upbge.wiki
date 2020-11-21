@@ -239,6 +239,17 @@ This is why we can add an option in object tab to let the user choose if he want
 
 [[https://user-images.githubusercontent.com/10052509/91658577-a5d8db00-eac9-11ea-8c3e-05ba23cbb8bb.PNG|alt=]]
 
+## Features not yet supported in "Viewport render" mode
+
+For now, there are several things which are not supported in "viewport render" mode. I don't know if i can be exhaustive...
+
+- Game and Scene actuators in "embedded player" should not work correctly (to start another scene or another .blend file) (would need work to have it working in this mode)
+- 2D filters are not implemented when we are in "viewport render" mode (it would be possible to add it) (but there will surely be realtime compositing in next blender versions)
+- ImageRender doesn't work (it would be possible to add it maybe) (We can use blender offscreens instead)
+- Overlay collections are not supported in viewport render mode (it would be possible to have it working maybe skipping a SwapBuffer in blender render code but it can cause other issues too)
+- BGE post_draw callbacks are not supported (we have to use bpy draw handlers instead)
+- Custom BGE viewport should not work properly probably.
+
 # Clean up and refactors
 - Improve
 - Use 
