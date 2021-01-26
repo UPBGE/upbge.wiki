@@ -156,6 +156,7 @@ if bge.logic.getCurrentController().sensors['Always'].positive or bge.logic.getC
 ## Animated textures (Spreadsheets)
 The former feature to play animated textures was removed during the eevee refactor. Now there is at least 2 ways to replicate the same functionality:
 - Using the new Sprites Animation node that you can find at shader editor (Add->UPBGE->Sprites Animation)
+Below, if you click on the image, you can see a video tutorial on how to implement it:
 [![Spreadsheet video](https://user-images.githubusercontent.com/1015605/105819619-b037cc00-5fb8-11eb-893f-5b9d0daac5ad.png)](https://user-images.githubusercontent.com/1015605/105893516-7b0c9780-6013-11eb-9812-4e463be910b9.mp4)
 For best results unwrap with cube projection and enable scale to bounds.
 
