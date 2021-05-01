@@ -1,4 +1,36 @@
-[[https://github.com/UPBGE/Images/blob/master/0.2.5/release_a.png|alt=]]
+[[https://github.com/UPBGE/Images/blob/master/0.2.5/release_b.png|alt=]]
+
+# Changes in update 0.2.5b
+## New 2D filter "Outline"
+A new 2D filter to highlight the siluette of the object is included. Here you have a test blend to check it: [Tutorial_Outline_shader_Upbgeupdated.zip](https://github.com/UPBGE/upbge/files/6410351/Tutorial_Outline_shader_Upbgeupdated.zip)
+## Use the up-to-date dshow format instead of death vfwcap format for camera capture
+Now the camera capture uses dshow up-to-date format
+## Allow changing anti aliasing in game
+The new python functions getAntiAliasing and setAntiAliasing are implemented they both permit to read and set the anti aliasing level.
+Warning: Setting the level implies recreating the off screen which can be slow.
+## New getGraphicsCardVendor python function
+Very useful to activate filters or other things depending on whether the game user have a graphic card or another.
+## Add a dispose method called when component is destroyed
+This method is optional
+
+## bugfixes
+- Recover pingpong actuator behaviour
+- Fix BL_Texture set bindcode not working 
+- Fix Child position for slow parent
+- Fix for normals were not updating with shape key animations
+- Fix continuos activation for mouse actuator
+- Fix last toblock error in blenderplayer 
+- Restore GLSL material settings at ge exit
+- Fix for python hitMaterial attribute 
+- Fix occluder for invisible objects 
+- Fix spawn navmesh via addObject from another layer
+- Fix wrong projection matrix used by texture renderers when main
+- Fix for ATI/AMD graphic cards hidden "Out of Memory" issues. 
+- Fix parsing of KX_PythonComponent names
+- Fix for update animation in KX_WorldIpoController
+- Fix for mouse sensor "movement" 
+- Fix for setting worldTransform and localTransform
+- Fix for crash when we use Log toggle without any text output
 
 # New Features
 
