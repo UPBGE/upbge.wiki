@@ -2,7 +2,7 @@
 
 # Changes in update 0.2.5b
 ## New 2D filter "Outline"
-A new 2D filter to highlight the siluette of the object is included. Here you have a test blend to check it: [Tutorial_Outline_shader_Upbgeupdated.zip](https://github.com/UPBGE/upbge/files/6410351/Tutorial_Outline_shader_Upbgeupdated.zip)
+The new 2D filter highlights the silhouette of an object which is stated with render attachments and material nodes. Here is a test blend to check it out: [Tutorial_Outline_shader_Upbgeupdated.zip](https://github.com/UPBGE/upbge/files/6410351/Tutorial_Outline_shader_Upbgeupdated.zip)
 ## Use the up-to-date dshow format instead of death vfwcap format for camera capture
 Now the camera capture uses dshow up-to-date format
 ## Allow changing anti aliasing in game
@@ -13,7 +13,7 @@ Very useful to activate filters or other things depending on whether the game us
 ## Add a dispose method called when component is destroyed
 This method is optional
 
-## bugfixes
+## Bugfixes
 - Recover pingpong actuator behaviour
 - Fix BL_Texture set bindcode not working 
 - Fix Child position for slow parent
