@@ -1,4 +1,4 @@
-# Draft version yet. Currently we recover information about all changes done until now.
+# Note: This wiki is still a draft. Currently we list all commit changes and updates completed up till now.
 
 [[https://github.com/UPBGE/upbge/blob/master/release/datafiles/splash.png|alt=]]
 
