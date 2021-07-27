@@ -56,6 +56,34 @@ https://user-images.githubusercontent.com/10052509/73925644-a9f3a000-48ce-11ea-9
 
 # New Tips
 
+## Layers replaced with Collections
+
+As layers disappeared in 2.8, Objects in the Scene are now organized with Collections.
+
+During conversion, 2 gameobjects lists are created:
+
+- list of gameobjects considered as active (scene.objects in python)
+- list of gameobjects considered as inactive (scene.objectsInactive in python)
+
+To know in which list an object must go, the EYE beside the object in outliner has to be used:
+
+If the eye is checked, Objects will be converted as active gameobjects.
+If the eye is not checked, Objects will be converted as inactive gameobjects (which can be spawned during runtime).
+
+The following rules have to be applied:
+
+- ALL children MUST have the same eye state than the parent.
+- ONLY THE EYE should be used to say which gameobjects will be considered as active or inactive (logic/physics/visibility at game start).
+- Viewport visibility flag must NOT be used.
+
+Additional note:
+
+- The button to Disable Visibility But Keep Physics which was in physics tab previously has been removed (this was maybe not a good idea to remove it...). Anyway, you can use the camera button ("hide render") in outliner to have the same behaviour than previously (For example, some users were using it for collision boxes).
+
+Additional tip:
+
+- You can organize your objects in several collections. If you have a collection with only inactive objects, you can toogle eye state using right click on collection > Visibility > Show All Inside/Hide All Inside. 
+
 ## Using bpy library
 
 Now it is possible to use bpy in embedded and player!!!!
