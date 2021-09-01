@@ -88,17 +88,12 @@ Additional tip:
 
 Now it is possible to use bpy in embedded and player!!!!
 
-Actually, I strongly recommend to use Python Tooltips in User Preferences > Interface:
+Actually, we strongly recommend to use Python Tooltips in User Preferences > Interface:
 
 [[https://user-images.githubusercontent.com/10052509/74312824-b8303900-4d72-11ea-81e8-cdc40ce042ea.jpg|alt=]]
 
-If you do changes only with bpy, but that nothing is moving in the scene, you need to validate the changes with:
-
 #IMPORTANT
-bge.logic.getCurrentScene().resetTaaSamples = True #to call each time you do something with bpy only
-
-#IMPORTANT TOO
-In 2.8 bge, KX_GameObject is just a "container for a Blender Object.
+In 2.8 bge, KX_GameObject is just a "container" for a Blender Object.
 You can access this Object like that:
 <pre><code>
 kxscene = bge.logic.getCurrentScene()
@@ -112,13 +107,40 @@ kxLight = bge.logic.getCurrentScene().objects["Point"]
 obLight = kxLight.blenderObject.data
 def increaseLightPower():
     obLight.energy += 0.1
-    kxscene.resetTaaSamples = True
 </code></pre>
 
 ## Using audaspace python library
 
 The API changed a bit. Check this updated tutorial:
 [[https://audaspace.github.io/bindings/tutorials.html]]
+
+## 2D filters adaptation from 0.2 to 0.3
+
+As OpenGL version changed, 2D filters code was adapted.
+Concretely, there are only 2 minor changes:
+
+<pre><code>
+uniform sampler2D bgl_RenderedTexture;
+
+in vec4 bgl_TexCoord; // It needs to be declared at the beginning of the 2D filter
+out vec4 fragColor;   // It needs to be declared at the beginning of the 2D filter
+
+void main()
+{
+    vec4 sceneColor = texture(bgl_RenderedTexture, bgl_TexCoord.xy);
+    fragColor = sceneColor * vec4(0.0, 0.0, 0.8, 1.0); // makes the scene blueish
+}
+</code></pre>
+
+gl_FragColor and gl_TexCoord[0].st are replaced as shown above.
+
+The predefined uniforms are the same than previously:
+
+- bgl_RenderedTexture
+- bgl_DepthTexture
+- bgl_RenderedTextureWidth
+- bgl_RenderedTextureHeight
+- bgl_TextureCoordinateOffset
 
 ## Reloading numpy
 <pre><code>
