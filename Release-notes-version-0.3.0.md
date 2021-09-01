@@ -202,6 +202,43 @@ Additional notes:
 - In a shader node_tree, Image Texture node "interpolation mode" may need to be set to "closest" to have ImageRender working properly.
 - You need to use evaluated scene in pre_draw callbacks for performance reasons (See code above).
 
+## Libload replaced with 2 steps
+
+As libload caused too much issues in previous bge versions, a new system is implemented to import data in bge during runtime.
+
+- First step is to load a bpy.types.Object (a blender Object) in blender using bpy:
+
+It can be done in several ways but the most common is to use Append, as when you append an object from another .blend:
+
+<pre><code>
+filepath = "C:\\Users\\Me\\Desktop\\cube.blend"
+bpy.ops.wm.append(directory=filepath+"/Object/", filepath="cube.blend", filename="Cube")
+</code></pre>
+
+This step can't be asynchronous when you are using Append. Only Alembic files have an option to import data asynchronously (as far we know). See Blender API for that.
+
+- Second step is to convert the Object into a KX_GameObject:
+
+<pre><code>
+kxob = kxscene.convertBlenderObject(bpy.data.objects["Cube"]) #considering that we just appended the cube to the scene
+</code></pre>
+
+When you append/import several Objects at the same time, you can convert all objects asynchronously:
+
+https://upbge.org/api/bge.types.KX_Scene.html?highlight=convertblendercollection#KX_Scene.convertBlenderCollection
+
+https://upbge.org/api/bge.types.KX_Scene.html?highlight=convertblenderobjectslist#KX_Scene.convertBlenderObjectsList
+
+When you are using these methods, you might want, after conversion, to find bge.types.KX_GameObject (s) from bpy.types.Object (s):
+
+<pre><code>
+# example if we want to get gameobjects after we called convertBlenderCollection
+gameobjList = []
+for ob in collection.objects:
+    kxob = kxscene.getGameObjectFromObject(ob)
+    gameobjList.append(kxob)
+</code></pre>
+
 ## Reloading numpy
 <pre><code>
 # file: numpy_wrapper.py
