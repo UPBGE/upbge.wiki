@@ -239,6 +239,37 @@ for ob in collection.objects:
     gameobjList.append(kxob)
 </code></pre>
 
+## Spawn gameobjects
+
+As in 0.2, the normal way to add gameobjects in kxscene is to use kxscene.addObject method.
+
+Notes:
+
+1. Default behaviour:
+
+- First, only gameobjects in kxscene.objectsInactive can be spawned. Please read https://github.com/UPBGE/upbge/wiki/Release-notes-version-0.3.0#layers-replaced-with-collections .
+
+- When you are using addObject method with default options, a gameobject instance sharing the same mesh and materials is spawned.
+
+2. Full Duplication:
+
+- If you need to have a full copy of the gameobject (which doesn't share mesh/materials), you need to use an optional argument:
+<pre><code>
+kxscene.addObject("Cube", empty, 0, True) # addObject(object, reference, time=0, dupli=0)
+</code></pre>
+
+This "full duplication" option is also available in add object actuator (edit object actuator) UI.
+
+- When you are using "full duplication", only the object is spawned and not its children (because we can't know if you also want a full duplication of the children or not)
+
+3. Custom duplication:
+
+- If you need to have more control on duplication options, you need to use bpy first to duplicate only what you want, then use kxscene.convertBlenderObject method to create a new KX_GameObject from the newly created duplicated Object.
+
+4. Instance Collections:
+
+- In 2.8+, Groups have been replaced with Instance Collections. Instance Collections can be spawned too. It is used to spawn several gameobjects at the same time and recreate the relationships (rigid body constraints, actuator relationships) between these gameobjects.
+
 ## Reloading numpy
 <pre><code>
 # file: numpy_wrapper.py
