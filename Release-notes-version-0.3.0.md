@@ -142,6 +142,64 @@ The predefined uniforms are the same than previously:
 - bgl_RenderedTextureHeight
 - bgl_TextureCoordinateOffset
 
+## ImageRender changes
+
+We tried to adapt ImageRender code for 2.8 viewport.
+A part of the python API is not relevant anymore.
+
+As render is done with eevee: alpha, horizon, zenith, background... are deprecated.
+Before refreshing texture, you can use a pre_draw callback to enable background transparency, modify background, disable some eevee's builtin post-processing effects like that:
+
+<pre><code>
+import bpy, bge
+from bge import texture
+
+cont = bge.logic.getCurrentController() # on main camera
+scene = bge.logic.getCurrentScene()
+rendercam = scene.objects["rendercam"]
+renderplane = scene.objects["renderplane"]
+
+bge.overlayTex = texture.Texture(renderplane, 0, 0)
+bge.overlayTex.source = texture.ImageRender(scene, rendercam)
+bge.overlayTex.source.capsize = [512, 512]
+
+filter = scene.filterManager.addFilter(0, bge.logic.RAS_2DFILTER_CUSTOMFILTER, cont.actuators["overlay"].shaderText)
+
+def preDraw():
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    scene_eval = bpy.context.scene.evaluated_get(depsgraph)
+
+    # Make background transparent before rendering overlay texture
+    scene_eval.render.film_transparent = True
+
+    # Disable not wanted effects before rendering overlay texture
+    scene_eval.eevee.bloom_intensity = 0
+
+def renderOverlay():
+
+    # Append preDraw to bge.overlayTex.source pre-draw callbacks
+    bge.overlayTex.source.pre_draw.append(preDraw)
+
+    # Render Overlay Camera to renderplane texture
+    bge.overlayTex.refresh(True)
+
+def sendUniformsTo2DFilters():
+
+    # Render overlay texture
+    renderOverlay()
+
+    # send uniforms to 2D filter to do the compositing between main render and overlay
+    if filter is not None:
+       filter.setTexture(0, bge.overlayTex.bindId, "overlayTex")
+
+</code></pre>
+
+Additional notes:
+
+- In a shader node_tree, Image Texture node "interpolation mode" may need to be set to "closest" to have ImageRender working properly.
+- You need to use evaluated scene in pre_draw callbacks for performance reasons (See code above).
+
 ## Reloading numpy
 <pre><code>
 # file: numpy_wrapper.py
