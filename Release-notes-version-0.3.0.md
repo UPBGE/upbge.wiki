@@ -276,7 +276,7 @@ As in 0.2, replaceMesh can be done only for rendered mesh, both for rendered and
 
 However, there is a limitation concerning physics mesh:
 
-When using Replace Mesh actuator or replaceMesh python API, the physics shape can only be recreated from RAS_MeshObject registered at the moment of conversion (when bge starts), which is a non evaluated shape.
+When using Replace Mesh actuator or replaceMesh python API, the physics shape can only be recreated from RAS_MeshObject registered at the moment of conversion (when bge starts).
 
 ## Reinstance Physics Mesh
 
@@ -309,7 +309,7 @@ suzanne = kxscene.objects["Suzanne"]
 cube.reinstancePhysicsMesh(meshObject=suzanne.meshes[0])
 </code></pre>
 
-In this case, physics will be recreated from Suzanne RAS_MeshObject registered at the moment of conversion (when bge starts), which is a non evaluated shape.
+In this case, physics will be recreated from Suzanne RAS_MeshObject registered at the moment of conversion (when bge starts).
 
 ## Reloading numpy
 <pre><code>
