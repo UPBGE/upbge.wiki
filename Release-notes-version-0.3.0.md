@@ -270,6 +270,47 @@ This "full duplication" option is also available in add object actuator (edit ob
 
 - In 2.8+, Groups have been replaced with Instance Collections. Instance Collections can be spawned too. It is used to spawn several gameobjects at the same time and recreate the relationships (rigid body constraints, actuator relationships) between these gameobjects.
 
+## Replace Mesh
+
+As in 0.2, replaceMesh can be done only for rendered mesh, both for rendered and physics mesh, or only for physics mesh.
+
+However, there is a limitation concerning physics mesh:
+
+When using Replace Mesh actuator or replaceMesh python API, the physics shape can only be recreated from RAS_MeshObject/Mesh as it was at the moment of conversion (when bge starts).
+
+## Reinstance Physics Mesh
+
+A new optional argument is added to reinstancePhysicsMesh from "evaluated Object" (Object with modifier applied).
+
+Evaluated Object corresponds to the last available rendered gameobj/Object shape.
+
+If the Object has modifiers, physics can be reinstanced/recreated from this evaluated Object:
+
+1. Reinstance physics from current evaluated gameobj/Object:
+<pre><code>
+kxob.reinstancePhysicsMesh(evaluated=True)
+</code></pre>
+
+2. Reinstance physics from another evaluated gameobj/Object:
+<pre><code>
+cube = kxscene.objects["Cube"]
+suzanne = kxscene.objects["Suzanne"]
+cube.reinstancePhysicsMesh(gameObject=suzanne, evaluated=True)
+</code></pre>
+
+Warning: In this case, Suzanne evaluated shape (suzanne with modifiers applied) must be available. Suzanne evaluated shape is normally available if Suzanne is in scene.objects (active objects) but not if Suzanne is in scene.objectsInactive (inactive objects) because the depsgraph avoids to compute evaluated shapes for inactive objects.
+
+When the evaluated shape is not available, the non evaluated mesh is used instead (Mesh without modifiers applied) to recreate the physics shape.
+
+3. Reinstance physics from a RAS_MeshObject:
+<pre><code>
+cube = kxscene.objects["Cube"]
+suzanne = kxscene.objects["Suzanne"]
+cube.reinstancePhysicsMesh(meshObject=suzanne.meshes[0])
+</code></pre>
+
+In this case, the shape used to reinstance physics will be Suzanne RAS_MeshObject/Mesh as it was at the moment of conversion (when bge starts).
+
 ## Reloading numpy
 <pre><code>
 # file: numpy_wrapper.py
