@@ -309,6 +309,8 @@ suzanne = kxscene.objects["Suzanne"]
 cube.reinstancePhysicsMesh(meshObject=suzanne.meshes[0])
 </code></pre>
 
+In this case, physics will be recreated from Suzanne RAS_MeshObject registered at the moment of conversion (when bge starts).
+
 4. Reinstance physics from a non evaluated gameobj/Object:
 <pre><code>
 cube = kxscene.objects["Cube"]
@@ -317,8 +319,6 @@ cube.reinstancePhysicsMesh(gameObject=suzanne) # evaluated=False by default
 </code></pre>
 
 Physics shape will be recreated from Suzanne wihout modifiers applied.
-
-In this case, physics will be recreated from Suzanne RAS_MeshObject registered at the moment of conversion (when bge starts).
 
 ## Reloading numpy
 <pre><code>
