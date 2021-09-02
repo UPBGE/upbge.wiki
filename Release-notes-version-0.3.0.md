@@ -320,26 +320,6 @@ cube.reinstancePhysicsMesh(gameObject=suzanne) # evaluated=False by default
 
 Physics shape will be recreated from Suzanne wihout modifiers applied.
 
-## Reloading numpy
-<pre><code>
-# file: numpy_wrapper.py
-
-import sys
-
-if 'numpy' not in sys.modules and hasattr(sys, '__numpy__'):
-    # restore module cache with backup ref
-    numpy = sys.modules['numpy'] = sys.__numpy__
-
-else:
-    import numpy
-    # store a backup ref
-    sys.__numpy__ = numpy
-</code></pre>
-And then to use it:
-<pre><code>
-from numpy_wrapper import numpy
-</code></pre>
-
 ## Using external python libraries
 
 <pre><code>
