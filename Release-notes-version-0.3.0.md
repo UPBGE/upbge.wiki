@@ -116,6 +116,57 @@ def increaseLightPower():
 The API changed a bit. Check this updated tutorial:
 [[https://audaspace.github.io/bindings/tutorials.html]]
 
+## Actions
+
+The options to play actions in 0.3 are globally the same than in 0.2. However, there were some internal changes to have it working in 0.3.
+
+1. Remaining IPO controllers:
+
+- Transform actions (actions related to location, rotation, and scale).
+- Camera actions (camera lens, clip start, clip end). It corresponds to elements of camera projection matrix which can be animated.
+- Light actions (light energy, color, distance). The code has been adapted to have these values animatable in 2.8+ upbge.
+- Object color actions. The code has been adapted for 2.8+.
+
+2. Removed/unused IPO controllers:
+
+- Material IPO controllers (replaced with nodetrees system)
+- World IPO controllers (replaced with nodetrees system)
+
+3. Armatures actions:
+
+- We can still use action actuator or kxob.playAction to play armatures actions, but due to 2.8+ adaptation, the internal code called to play armatures actions is default Blender viewport animations system. For now, armature actions (and more globally deform modifiers actions) are slower than in old bge. Performances related to deform tasks work globally better on linux than on windows OS.
+
+- Part of logic bricks related to armatures (armature actuator and armature sensor) has not been adapted yet. Python scripts using bpy API can be used to handle missing logic (bone contraints...).
+
+4. Shapekeys actions:
+
+- Code has been updated to play shapekeys actions with action actuator or kxob.playAction bge API. However, blendin for shapekeys has not been adapted yet.
+
+5. NodeTree actions:
+
+- Action actuator or kxob.playAction can be used to play any kind of node tree actions (World and Material shaders, Geometry Nodes...).
+
+6. Modifiers actions:
+
+- Normally, all Deform modifiers actions are supported.
+
+7. Grease Pencil modifier actions:
+
+- Several action types for grease pencil modifier are supported. See: https://github.com/UPBGE/upbge/pull/1440 .
+
+8. Constraints actions:
+
+- Animatable transform constraints actions are supported (follow path action).
+
+9. Custom properties actions:
+
+- A Custom property or IDProperty can be animated and used in a shader nodetree for example with "Attribute" node. The Custom property action can be played with action actuator or kxob.playAction.
+
+
+Additional note:
+
+- A single keyframe action can be used to refresh a Geometry nodetree during bge runtime (In viewport, geometry nodes sometimes need the timeline to be played to be refreshed. The same can be done using a single keyframe action (a value keyframed anywhere in Geometry nodetree and played with an action actuator)).
+
 ## 2D filters adaptation from 0.2 to 0.3
 
 As OpenGL version changed, 2D filters code was adapted.
