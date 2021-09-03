@@ -522,6 +522,7 @@ For now, there are several things which are not supported in "viewport render" m
 - Overlay collections are not supported in viewport render mode (it would be possible to have it working maybe skipping a SwapBuffer in blender render code but it can cause other issues too)
 - BGE post_draw callbacks are not supported (we have to use bpy draw handlers instead)
 - Custom BGE viewport should not work properly probably.
+- LOD physics update won't work in "viewport render" mode.
 
 # Clean up and refactors
 - Improve
