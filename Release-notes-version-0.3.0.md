@@ -371,6 +371,14 @@ cube.reinstancePhysicsMesh(gameObject=suzanne) # evaluated=False by default
 
 Physics shape will be recreated from Suzanne wihout modifiers applied.
 
+## Levels of Detail
+
+- 2.8+ adaptation of LOD has not anymore a distinction between Mesh and Materials. When you change of LOD, both mesh and materials are changed.
+
+- A new option named "Physics Update" has been added in LOD panel to update physics shape when a LOD changes.
+
+- The "Physics Update" option won't work if you are using "viewport render" mode.
+
 ## Using external python libraries
 
 <pre><code>
