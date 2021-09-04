@@ -541,6 +541,7 @@ a. Benefits:
 - You can use all render engines included in Blender (wireframe, workbench, eevee, grease pencil, cycles and possibly other external render engines).
 - You can choose to draw overlays or not (outlines, relationship lines, bones, floor grid...).
 - You can use Stereoscopy rendering options.
+- You can use VR features.
 
 b. Inconvenients:
 
