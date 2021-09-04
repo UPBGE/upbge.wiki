@@ -567,6 +567,21 @@ Several things are not supported in "viewport render" mode.
 - BGE post_draw callbacks are not supported (we have to use bpy draw handlers instead)
 - Custom BGE viewport should not work properly probably.
 - LOD physics update option won't work in "viewport render" mode.
+- Samples per frame option is not available.
+
+## Samples per frame
+
+When using EEVEE:
+
+- If nothing nothing is moving/changing in the Scene, an accumulation of several render passes is done. The number of viewport render passes which will be done for a "static scene" is set according to Viewport Samples number (in render tab > Sampling > Viewport Samples). Between each render pass, some settings are changed (for example, view is being slightly jittered) to improve anti-aliasing and to smooth shadows (Soft Shadows), volumetrics...
+
+- As soon as something changes in the 3D view, only 1 sample is rendered for performance reasons, then global image quality decrease (Less efficient anti-aliasing, no Soft Shadows...).
+
+- upbge based on 2.8+ adds an option "Samples per frame" in render tab to allow to accumulate several viewport samples per rendered frame, which improves a lot quality in some scenes but has a big performances cost.
+
+- The number of samples per frame is clamped between 1 and Viewport Samples number.
+
+- This option is only available for default render mode (not available in "Viewport Render" mode)
 
 # Clean up and refactors
 - Improve
