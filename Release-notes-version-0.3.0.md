@@ -512,9 +512,52 @@ This is why we can add an option in object tab to let the user choose if he want
 
 [[https://user-images.githubusercontent.com/10052509/91658577-a5d8db00-eac9-11ea-8c3e-05ba23cbb8bb.PNG|alt=]]
 
-## Features not yet supported in "Viewport render" mode
+## Use Viewport Render or not?
 
-For now, there are several things which are not supported in "viewport render" mode. I don't know if i can be exhaustive...
+2.8+ upbge has 2 rendering modes:
+
+A. The first (default one) has been implemented to handle most of old bge rendering features.
+
+As in 0.2 (based on blender 2.7), this mode allows you to use:
+
+- VideoTexture module (ImageRender...).
+- Custom viewports.
+- 2D filters.
+- Overlay Collections (which replaces Overlay Scenes).
+- BGE pre and post_draw callbacks.
+
+Canvas/Viewport sizes are handled in the same way than in old bge.
+
+Only KX_Camera "area" is drawn, and we did as best as possible to have this mode working in the same way than in old bge.
+
+This mode works only with eevee (material preview and rendered) and grease pencil rendering engines.
+
+B. The second one can be use checking "Use Viewport Render" in render tab.
+
+It is using directly Blender viewport normal rendering pipeline.
+
+a. Benefits:
+
+- You can use all render engines included in Blender (wireframe, workbench, eevee, grease pencil, cycles and possibly other external render engines).
+- You can choose to draw overlays or not (outlines, relationship lines, bones, floor grid...).
+- You can use Stereoscopy rendering options.
+
+b. Inconvenients:
+
+- Specific bge rendering features won't work.
+- It can be slightly slower than default mode.
+- It has not been tested with all bge features (some features might not work as expected).
+
+Notes:
+
+When using "Viewport Render" mode:
+
+- You can do pre and post draw callbacks but using bpy draw handlers (bpy.types.SpaceView3D.draw_handler_add/remove).
+- You might be abled to use OffScreen Rendering to replace Video Texture module features.
+
+## Features not supported in "Viewport render" mode
+
+Several things are not supported in "viewport render" mode.
 
 - Game and Scene actuators in "embedded player" should not work correctly (to start another scene or another .blend file) (would need work to have it working in this mode)
 - 2D filters are not implemented when we are in "viewport render" mode (it would be possible to add it) (but there will surely be realtime compositing in next blender versions)
@@ -522,7 +565,7 @@ For now, there are several things which are not supported in "viewport render" m
 - Overlay collections are not supported in viewport render mode (it would be possible to have it working maybe skipping a SwapBuffer in blender render code but it can cause other issues too)
 - BGE post_draw callbacks are not supported (we have to use bpy draw handlers instead)
 - Custom BGE viewport should not work properly probably.
-- LOD physics update won't work in "viewport render" mode.
+- LOD physics update option won't work in "viewport render" mode.
 
 # Clean up and refactors
 - Improve
