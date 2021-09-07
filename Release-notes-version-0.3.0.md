@@ -585,6 +585,12 @@ When using EEVEE:
 
 - This option is only available for default render mode (not available in "Viewport Render" mode)
 
+## Soft Bodies
+
+Soft Bodies code has been adapted for 2.8+.
+
+- We changed the default behaviour for collisions between a SoftBody and a Rigid Body enabling "Cluster Collisions" > "Rigid to SoftBody" option. Depending on physics shapes, it can work better but sometimes, it is causing weird behaviours, then you can disable it.
+
 # Clean up and refactors
 - Improve
 - Use 
