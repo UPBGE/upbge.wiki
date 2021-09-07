@@ -252,6 +252,8 @@ Additional notes:
 
 - In a shader node_tree, Image Texture node "interpolation mode" may need to be set to "closest" to have ImageRender working properly.
 - You need to use evaluated scene in pre_draw callbacks for performance reasons (See code above).
+- In ImageRender and ImageMirror, the "samples" optional argument which was used to set MSAA is now used to set ImageRender number of "Samples per frame" done (similar to this: https://github.com/UPBGE/upbge/wiki/Release-notes-version-0.3.0#samples-per-frame option).
+- An interesting use of ImageRender is to use v3d.shading.render_pass ( https://docs.blender.org/api/master/bpy.types.View3DShading.html?highlight=render_pass#bpy.types.View3DShading.render_pass ) to do compositing in a 2D filter.
 
 ## Libload replaced with 2 steps
 
