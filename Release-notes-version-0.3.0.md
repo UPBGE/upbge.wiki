@@ -562,12 +562,11 @@ When using "Viewport Render" mode:
 
 Several things are not supported in "viewport render" mode.
 
-- Game and Scene actuators in "embedded player" should not work correctly (to start another scene or another .blend file) (would need work to have it working in this mode)
-- 2D filters are not implemented when we are in "viewport render" mode (it would be possible to add it) (but there will surely be realtime compositing in next blender versions)
-- ImageRender doesn't work (it would be possible to add it maybe) (We can use blender offscreens instead)
-- Overlay collections are not supported in viewport render mode (it would be possible to have it working maybe skipping a SwapBuffer in blender render code but it can cause other issues too)
-- BGE post_draw callbacks are not supported (we have to use bpy draw handlers instead)
-- Custom BGE viewport should not work properly probably.
+- 2D filters are not implemented when we are in "viewport render" mode (but there will surely be realtime compositing in next blender versions).
+- ImageRender doesn't work (We can use blender offscreens instead).
+- Overlay collections are not supported in viewport render mode.
+- BGE post_draw callbacks are not supported (we have to use bpy draw handlers instead).
+- Custom BGE viewport should not work.
 - LOD physics update option won't work in "viewport render" mode.
 - Samples per frame option is not available.
 
