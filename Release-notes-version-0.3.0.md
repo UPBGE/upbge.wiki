@@ -106,7 +106,7 @@ def increaseLightPower():
 The API changed a bit. Check this updated tutorial:
 [[https://audaspace.github.io/bindings/tutorials.html]]
 
-## Actions
+## Actions (Action actuator and playAction API)
 
 The options to play actions in 0.3 are globally the same than in 0.2. However, there were some internal changes to have it working in 0.3.
 
