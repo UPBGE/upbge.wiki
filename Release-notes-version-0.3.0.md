@@ -68,10 +68,6 @@ The following rules have to be applied:
 - ONLY THE EYE should be used to say which gameobjects will be considered as active or inactive (logic/physics/visibility at game start).
 - Viewport visibility flag must NOT be used.
 
-Additional note:
-
-- The button to Disable Visibility But Keep Physics which was in physics tab previously has been removed (this was maybe not a good idea to remove it...). Anyway, you can use the camera button ("hide render") in outliner to have the same behaviour than previously (For example, some users were using it for collision boxes).
-
 Additional tip:
 
 - You can organize your objects in several collections. If you have a collection with only inactive objects, you can toogle eye state using right click on collection > Visibility > Show All Inside/Hide All Inside. 
