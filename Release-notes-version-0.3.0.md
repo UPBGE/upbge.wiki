@@ -106,9 +106,9 @@ ob = kxob.blenderObject
 From there you can extrapolate:
 <pre><code>
 kxLight = bge.logic.getCurrentScene().objects["Point"]
-obLight = kxLight.blenderObject.data
+obLightData = kxLight.blenderObject.data
 def increaseLightPower():
-    obLight.energy += 0.1
+    obLightData.energy += 0.1
 </code></pre>
 
 ## Using audaspace python library
