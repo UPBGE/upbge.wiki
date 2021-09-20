@@ -587,6 +587,20 @@ Notes:
 - upbge 2.8+ is using current bullet library bundled with blender.
 - We changed default "ERP for contact constraints (erp2)" value to have same behaviour than with previous versions of Bullet. The new default was set to 0.2. We changed it to 0.8 (old bullet versions default value) to avoid an issue handling collisions between a dynamic and a static object when dynamic object position is edited using applyMovement (worldPosition) (instead using force or velocity (normal way to move a dynamic object)).
 
+## New Object physics settings
+
+An option is added to use "Continuous Collision Detection", and 2 new bullet settings are exposed:
+
+- Default bullet mode is "Discrete Collision Detection". Continous collision detection can improve collision detection for fast moving objects and avoid "tunneling effect".
+
+General articles on the topic:
+
+- https://digitalrune.github.io/DigitalRune-Documentation/html/138fc8fe-c536-40e0-af6b-0fb7e8eb9623.htm
+
+- https://digitalrune.github.io/DigitalRune-Documentation/html/b52c86be-d31e-4c6f-9892-331af87a0703.htm
+
+
+
 # Clean up and refactors
 - Improve
 - Use 
