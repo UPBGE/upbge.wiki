@@ -576,6 +576,17 @@ Soft Bodies code has been adapted for 2.8+.
 
 - We changed the default behaviour for collisions between a SoftBody and a Rigid Body enabling "Cluster Collisions" > "Rigid to SoftBody" option. Depending on physics shapes, it can work better but sometimes, it is causing weird behaviours, then you can disable it.
 
+## New Scene physics settings
+
+Under label "Physics Joint Error Reduction" in Scene tab > Game Physics settings, new bullet settings are exposed:
+
+- See: https://www.ode.org/ode-latest-userguide.html#sec_3_7_0
+
+Notes:
+
+- upbge 2.8+ is using current bullet library bundled with blender.
+- We changed default "ERP for contact constraints (erp2)" value to have same behaviour than with previous versions of Bullet. The new default was set to 0.2. We changed it to 0.8 (old bullet versions default value) to avoid an issue handling collisions between a dynamic and a static object when dynamic object position is edited using applyMovement (worldPosition) (instead using force or velocity (normal way to move a dynamic object)).
+
 # Clean up and refactors
 - Improve
 - Use 
