@@ -142,8 +142,7 @@ The options to play actions in 0.3 are globally the same than in 0.2. However, t
 
 Example file: [all_modifiers.zip](https://github.com/UPBGE/upbge/files/6174614/all_modifiers.zip)
 
-[![image](https://user-images.githubusercontent.com/1015605/134287453-0fb0e1f2-6b1a-4c2e-988b-2bfd33fe49fd.png)]
-(https://user-images.githubusercontent.com/1015605/111854006-741c4a00-891d-11eb-99ae-7a3886374e57.mp4)
+[![image](https://user-images.githubusercontent.com/1015605/134287453-0fb0e1f2-6b1a-4c2e-988b-2bfd33fe49fd.png)](https://user-images.githubusercontent.com/1015605/111854006-741c4a00-891d-11eb-99ae-7a3886374e57.mp4)
 
 8. Constraints actions:
 
