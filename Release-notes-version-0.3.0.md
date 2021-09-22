@@ -44,7 +44,7 @@ Basic tutos:
 
 - https://user-images.githubusercontent.com/10052509/73925644-a9f3a000-48ce-11ea-9613-b6321571e8a1.gif
 
-- https://www.youtube.com/watch?v=pG-nfn5xe5U
+- [![image](https://user-images.githubusercontent.com/1015605/134288127-32cf20fa-d111-4326-acc4-174f706b609f.png)](https://www.youtube.com/watch?v=pG-nfn5xe5U)
 
 # New Tips
 
