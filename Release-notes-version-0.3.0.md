@@ -46,6 +46,14 @@ Basic tutos:
 
   [![image](https://user-images.githubusercontent.com/1015605/134288127-32cf20fa-d111-4326-acc4-174f706b609f.png)](https://www.youtube.com/watch?v=pG-nfn5xe5U)
 
+Overlay Camera Options:
+
+In Camera tab > Game Camera Settings, you have several options related to overlay render pass:
+
+- Game Overlay Mouse Control: When enabled and if you are using logic bricks, the mouse events for Mouse Over Sensor and Mouse Over Any Sensor will be computed in the Overlay Camera space. It means that you will be abled to activate these sensors for objects in overlay collection. If you don't use logic bricks (python) you can still change kxscene.active_camera to choose in which "camera space" the mouse events will be handled.
+
+- Overlay Pass Render Settings: You can choose to disable scene post processing effects (Bloom, AO, SSR, World Volumetrics) in overlay pass only. Like that the main render pass can have bloom but the overlay pass can be rendered without bloom for example. Same for other mentionned post processing effects.
+
 # New Tips
 
 ## Layers replaced with Collections
