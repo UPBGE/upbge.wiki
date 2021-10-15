@@ -78,7 +78,17 @@ The following rules have to be applied:
 
 Additional tip:
 
-- You can organize your objects in several collections. If you have a collection with only inactive objects, you can toogle eye state using right click on collection > Visibility > Show All Inside/Hide All Inside. 
+- You can organize your objects in several collections. If you have a collection with only inactive objects, you can toogle eye state using right click on collection > Visibility > Show All Inside/Hide All Inside.
+
+## Texts
+
+- In old bge or upbge based on Blender 2.7, viewport texts were not displayed. In 2.8, as we are using directly eevee to render, viewport Texts are rendered and replace old bge Freetype Texts.
+
+- Viewport Texts can be edited in the same way than in old bge with game properties.
+
+- For more options about texts you can use bpy API: https://upbge.org/api/bge.types.KX_FontObject.html for example. You can also enable python tooltips in user preferences and get the all the API related to fonts via user interface.
+
+- You can still use Freetype Texts in post processing using blf and bgl modules.
 
 ## Using bpy library
 
