@@ -82,7 +82,7 @@ Additional tip:
 
 ## Texts
 
-- In old bge or upbge based on Blender 2.7, viewport texts were not displayed. In 2.8, as we are using directly eevee to render, viewport Texts are rendered and replace old bge Freetype Texts.
+- In old bge or upbge based on Blender 2.7, viewport texts were not displayed. In 2.8+, as we are using directly eevee to render, viewport Texts are rendered and replace old bge Freetype Texts.
 
 - Viewport Texts can be edited in the same way than in old bge with game properties.
 
