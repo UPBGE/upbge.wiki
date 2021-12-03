@@ -1,6 +1,5 @@
-# Note: This wiki is still a draft. Currently we list all commit changes and updates completed up till now.
 
-[[https://github.com/UPBGE/upbge/blob/master/release/datafiles/splash.png|alt=]]
+[[https://github.com/UPBGE/upbge/blob/upbge-v0.3-release/release/datafiles/splash.png|alt=]]
 
 # New Features
 
@@ -622,13 +621,4 @@ General articles on the topic:
 - https://digitalrune.github.io/DigitalRune-Documentation/html/b52c86be-d31e-4c6f-9892-331af87a0703.htm
 
 
-
-# Clean up and refactors
-- Improve
-- Use 
-
-
-# Bugs fixed
-- Fix 
-- Fix 
 
