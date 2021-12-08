@@ -620,5 +620,10 @@ General articles on the topic:
 
 - https://digitalrune.github.io/DigitalRune-Documentation/html/b52c86be-d31e-4c6f-9892-331af87a0703.htm
 
+## Faster normal map node
 
+Currently, normal map node is a bit slow for realtime. An addon is included to replace normal map nodes and make them faster
+![image](https://user-images.githubusercontent.com/1015605/145223484-7aa70fec-13f7-487e-925e-77afcf2433c1.png)
+
+https://user-images.githubusercontent.com/1015605/145223536-dba8d3a2-dd86-4454-a51e-1cfe22a7fc3d.mp4
 
