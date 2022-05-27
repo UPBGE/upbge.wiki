@@ -4,10 +4,7 @@
 # New Features
 
 ## Blender viewport integration (Eevee, Grease pencil or Workbench (only in viewport render mode))
-```
-ajslñdjsalñkd
-añsdjaskdjaskld
-```
+
 The new and famous Blender viewport engine is now used by UPBGE. Additionally, we can use the other engines availables, as grease pencil or workbench.
 
 Moreover, there is an option to reproduce the viewport exactly as blender one (including the icons, etc)
