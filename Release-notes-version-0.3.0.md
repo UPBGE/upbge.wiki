@@ -1,4 +1,3 @@
-
 [[https://github.com/UPBGE/upbge/blob/upbge-v0.3-release/release/datafiles/splash.png|alt=]]
 
 # New Features
@@ -41,7 +40,7 @@ Notes:
 
 Basic tutos:
 
-- https://user-images.githubusercontent.com/10052509/73925644-a9f3a000-48ce-11ea-9613-b6321571e8a1.gif
+<img src="https://user-images.githubusercontent.com/10052509/73925644-a9f3a000-48ce-11ea-9613-b6321571e8a1.gif" />
 
   [![image](https://user-images.githubusercontent.com/1015605/134288127-32cf20fa-d111-4326-acc4-174f706b609f.png)](https://www.youtube.com/watch?v=pG-nfn5xe5U)
 
@@ -85,7 +84,7 @@ Additional tip:
 
 - Viewport Texts can be edited in the same way than in old bge with game properties.
 
-- For more options about texts you can use bpy API: https://upbge.org/api/bge.types.KX_FontObject.html for example. You can also enable python tooltips in user preferences and get the all the API related to fonts via user interface.
+- For more options about texts you can use bpy API: https://upbge.org/#/documentation/docs/latest/api/bge.types.KX_FontObject.html for example. You can also enable python tooltips in user preferences and get the all the API related to fonts via user interface.
 
 - You can still use Freetype Texts in post processing using blf and bgl modules.
 
@@ -285,9 +284,9 @@ kxob = kxscene.convertBlenderObject(bpy.data.objects["Cube"]) #considering that 
 
 When you append/import several Objects at the same time, you can convert all objects asynchronously:
 
-https://upbge.org/api/bge.types.KX_Scene.html?highlight=convertblendercollection#KX_Scene.convertBlenderCollection
+https://upbge.org/#/documentation/docs/latest/api/bge.types.KX_Scene.html#bge.types.KX_Scene.convertBlenderCollection
 
-https://upbge.org/api/bge.types.KX_Scene.html?highlight=convertblenderobjectslist#KX_Scene.convertBlenderObjectsList
+https://upbge.org/#/documentation/docs/latest/api/bge.types.KX_Scene.html#bge.types.KX_Scene.convertBlenderObjectsList
 
 When you are using these methods, you might want, after conversion, to find bge.types.KX_GameObject (s) from bpy.types.Object (s):
 
@@ -511,8 +510,8 @@ Demo .blend: https://drive.google.com/file/d/1--lTR3rBM8Fwy7LlYjcIj2yrUBb0jaMe/v
 
 As the depsgraph does many things automatically, there are some cases where the user wants to use depsgraph object transform instead of logic transform.
 
-See a file with drivers where an object transform was driving another object transform (thanks to Donatello):
-https://pasteall.org/blend/aee620a478e84b2594ff6151e5c03a9a
+<!--See a file with drivers where an object transform was driving another object transform (thanks to Donatello):
+https://pasteall.org/blend/aee620a478e84b2594ff6151e5c03a9a-->
 
 In this case (and surely other cases (blender constraints...), the user might want to be abled to use depsgraph transform instead of the scene graph
 transform (transformation with logic/physics/bge scripts/bge constraints...)
@@ -627,4 +626,3 @@ Currently, normal map node is a bit slow for realtime. An addon is included to r
 ![image](https://user-images.githubusercontent.com/1015605/145223484-7aa70fec-13f7-487e-925e-77afcf2433c1.png)
 
 https://user-images.githubusercontent.com/1015605/145223536-dba8d3a2-dd86-4454-a51e-1cfe22a7fc3d.mp4
-
