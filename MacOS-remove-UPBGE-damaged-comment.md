@@ -16,5 +16,6 @@ If you have the build downloaded in Download folder, do the following:
 The explanation for this is that, basically, when you download an app that it is not officially signed and notarized then MacOS system adds a tag, in the app, pointing that is in quarantine. Then with the command we remove that tag. 
 
 You can see the process in the following image:
+
 ![mac1](https://user-images.githubusercontent.com/1015605/175810082-8b165cde-fa39-41f5-af3b-340d92b84863.png)
 
