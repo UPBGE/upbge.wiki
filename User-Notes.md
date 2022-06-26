@@ -17,4 +17,4 @@
 
 [Mouse look script notes](https://github.com/UPBGE/blender/wiki/Mouse-look-scripts)
 
-[How to eliminate in MacOS the comment: `UPBGE is damaged and can’t be opened`](https://github.com/UPBGE/blender/wiki/MacOS-remove-damage-comment)
+[How to eliminate in MacOS the comment: `UPBGE is damaged and can’t be opened`](https://github.com/UPBGE/upbge/wiki/MacOS-remove-UPBGE-damaged-comment)
