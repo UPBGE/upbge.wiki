@@ -17,10 +17,11 @@ git submodule foreach git pull --rebase origin master
 For Intel and AMD Linux systems, we recommend using precompiled libraries. These are the quickest way to get a feature complete Blender build and can be downloaded as follows.
 
 These libraries are built on CentOS 7 for compatibility, but they work fine on other Linux distributions.
-
+```sh
 mkdir ~/sources/lib
 cd ~/sources/lib
 svn checkout https://svn.blender.org/svnroot/bf-blender/trunk/lib/linux_centos7_x86_64
+```
 
 ### Update the sources and libraries
 
