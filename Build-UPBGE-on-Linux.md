@@ -23,18 +23,6 @@ cd ~/sources/lib
 svn checkout https://svn.blender.org/svnroot/bf-blender/trunk/lib/linux_centos7_x86_64
 ```
 
-### Update the sources and libraries
+### Update the sources, libraries and compiling
 
-The rest of the procedure to get libraries or dependencies and to update the sources is similar to the exposed in Blender doc: https://wiki.blender.org/wiki/Building_Blender/Linux
-
-### Troubleshooting
-
-When running install_deps script, some issues were already reported related to Open Image IO and Open Shading Language.
-
-To skip installation of these librairies run install_deps with options:
-
-```sh
-./install_deps.sh --skip-osl --skip-oiio
-```
-
-To know what options can be skipped, open install_deps script with a text editor. All the options are listed.
+The rest of the procedure to get libraries or dependencies and to update the sources and compiling is similar to the exposed in Blender doc: https://wiki.blender.org/wiki/Building_Blender/Linux
