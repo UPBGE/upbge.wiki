@@ -1,5 +1,5 @@
-## Version 0.2.6
-[Release notes version 0.2.6](https://github.com/UPBGE/upbge/wiki/Release-notes-version-0.2.6)
+## Version 0.2.6 +
+[About more versions like 0.2.6](https://github.com/UPBGE/upbge/wiki/Release-notes-version-0.2.6)
 
 ## Version 0.2.5
 [Release notes version 0.2.5](https://github.com/UPBGE/blender/wiki/Release-notes-version-0.2.5)
