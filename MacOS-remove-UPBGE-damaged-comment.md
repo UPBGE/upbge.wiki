@@ -13,6 +13,8 @@ If you have the build downloaded in Download folder, do the following:
   NOTE: In the command before you will have to replace `UPBGE-0.30-macOS-arm64.dmg` with the exact name of the build that you downloaded.
 * Then open the app normally
 
+On Apple M1 Ventura you may have to restart the system after the above command.
+
 The explanation for this is that, basically, when you download an app that it is not officially signed and notarized then MacOS system adds a tag, in the app, pointing that is in quarantine. Then with the command we remove that tag. 
 
 You can see the process in the following image:
