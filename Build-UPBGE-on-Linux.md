@@ -20,9 +20,19 @@ These libraries are built on CentOS 7 for compatibility, but they work fine on o
 ```sh
 mkdir ~/sources/lib
 cd ~/sources/lib
-svn checkout https://svn.blender.org/svnroot/bf-blender/trunk/lib/linux_centos7_x86_64
+svn checkout https://svn.blender.org/svnroot/bf-blender/trunk/lib/linux_x86_64_glibc_228
 ```
 
 ### Update the sources, libraries and compiling
 
 The rest of the procedure to get libraries or dependencies and to update the sources and compiling is similar to the exposed in Blender doc: https://wiki.blender.org/wiki/Building_Blender/Linux
+
+### EDIT: If you encounter any troubles in building process, try to follow Blender official guide instead:
+
+https://wiki.blender.org/wiki/Building_Blender/Linux
+
+except that instead of cloning blender sources, you'll need to clone upbge sources:
+
+git clone https://github.com/UPBGE/upbge.git
+
+For addons, ask help on discord.
