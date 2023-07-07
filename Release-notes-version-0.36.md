@@ -1,3 +1,4 @@
+[[https://github.com/UPBGE/upbge/blob/upbge-v0.36-release/release/datafiles/splash.png|alt=]]
 # New Features
 ## Most of new features comes from Blender development itself.
 
