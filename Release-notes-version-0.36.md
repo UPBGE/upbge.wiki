@@ -16,9 +16,12 @@ But in some case, it can be interesting to convert several objects at the the ti
 
 Then convertBlenderObject was adapted to support Instance Collections conversion.
 
+
 ## Enable support of SoftBody volumes when we uncheck Shape Match
 
+
 ## Add the ability to play NLA tracks with Action actuator
+
 
 ## Add the possibility to convert actions at runtime
 
@@ -30,9 +33,12 @@ This patch does 2 things:
 A counterpart is added to unregister the Action from the logic manager. It doesn't free the Action itself but you need to unregister the action from the logic manager before freeing it with bpy.data.actions.remove(Action, do_unlink=True).
 parenthesis: convertBlenderObject and derived methods counterpart is endObject. libLoad had a libFree counterpart which was unregistring loaded actions. So we added this counterpart for Actions only.
 
+
 ## Remove hardcoded limit for objects linked in logic bricks editor
 
+
 ## Allow antialiasing for ImageRender if nothing is moving
+
 
 ## Allow full rendered passes in ImageRender (high perf cost) It allows for example to composite the main render pass with a full soft shadows pass.
 
@@ -42,8 +48,10 @@ If we set samples to 16 for example, the scene (COMBINED pass or other passes li
 
 See render_passes (v3d.shading.render_pass) documentation in API.
 
+
 ## Add number of render passes per frame option
 (was only available for ImageRender previously)
+
 
 ## Add an option for AddObject to duplicate object data
 
@@ -59,42 +67,56 @@ Limitation:
 [AddSoftBody.zip](https://github.com/UPBGE/upbge/files/6565456/AddSoftBody.zip)
 [dup_mat.zip](https://github.com/UPBGE/upbge/files/6565457/dup_mat.zip)
 
+
 ## Add an option to update LOD physics
 
 Update LOD physics shape in the same time than render shape
 
+
 ## Allow hidden lodlevels to be evaluated by depsgraph
+
 
 ## Add experimental support for openXR
 
+
 ## Allow activity culling for all object types (except cam)
+
 
 ## Add realtime compositor in viewport
 
+
 ## Option for Show Profile and Debug Properties in bigger size for High Dpi Screens
+
 
 ## Remove specific SMAA antialiasing option as it was added SMAA in realtime compositor
 
+
 ## Recovered angular servo control motion logic brick
+
 
 ## Add geometry nodes action animation 
 
 Additionally, refactor world & material code. Now, the 3 nodetrees are evaluated under the NodeTree code.
 
+
 ## Add a "Soft Shadow Override" per light switch
+
 
 ## 4 extra buttons added for Mouse 
 Current gaming mouses use to have 4 or even 6 buttons normally. Now, we add to support for these buttons.
 Support is added for logic bricks and python. Buttons 6 & 7 can need external configuration as they are positions for programmable buttons.
 
+
 ## Support for Grease Pencil modifiers animation added 
 The grease pencil action animation can be done animating timeoffset modifier frame parameter.
+
 
 ## Use the up-to-date dshow format instead of death vfwcap format for camera capture
 
 This way we can capture high resolutions from Camera under Windows.
 
 Additionally a fallback format is introduced. With this change whether the format introduced is not compatible with the camera specs then UPBGE captures in the default camera format avoiding black screens.
+
 
 ## New video play and video capture component template
 
