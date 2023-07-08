@@ -83,7 +83,7 @@ It is possible to use the VR inspection addon to enter into the VR mode in the g
 
 There are a very good non-free templates to reduce the difficulty of entry that VR may have. They are here: https://www.patreon.com/upbge_vr
 
-[![VIDEO](![image](https://github.com/UPBGE/upbge/assets/1015605/4e7710d7-44cd-485c-9a3a-fc469ba8ce00))](https://www.youtube.com/watch?v=8pz7Pkxqvog)
+[![VIDEO](![image](https://img.youtube.com/vi/8pz7Pkxqvog/0.jpg))](https://www.youtube.com/watch?v=8pz7Pkxqvog)
 
 ## Allow activity culling for all object types (except cam)
 
