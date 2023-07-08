@@ -71,6 +71,7 @@ Limitation:
 
 Update LOD physics shape in the same time than render shape
 
+![image](https://github.com/UPBGE/upbge/assets/1015605/adbc07cd-fa3d-41a3-b45d-1338f1302833)
 
 ## Allow hidden lodlevels to be evaluated by depsgraph
 
@@ -83,7 +84,7 @@ It is possible to use the VR inspection addon to enter into the VR mode in the g
 
 There are a very good non-free templates to reduce the difficulty of entry that VR may have. They are here: https://www.patreon.com/upbge_vr
 
-[![VIDEO](![image](https://img.youtube.com/vi/8pz7Pkxqvog/0.jpg))](https://www.youtube.com/watch?v=8pz7Pkxqvog)
+![image](https://github.com/UPBGE/upbge/assets/1015605/9eabdcbf-0303-4643-9a51-9f8bd33a8148)
 
 ## Allow activity culling for all object types (except cam)
 
