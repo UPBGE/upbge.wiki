@@ -16,12 +16,9 @@ But in some case, it can be interesting to convert several objects at the the ti
 
 Then convertBlenderObject was adapted to support Instance Collections conversion.
 
-
 ## Enable support of SoftBody volumes when we uncheck Shape Match
 
-
 ## Added the ability to play NLA tracks with Action actuator
-
 
 ## Added the possibility to convert actions at runtime
 
@@ -33,12 +30,9 @@ This patch does 2 things:
 A counterpart is added to unregister the Action from the logic manager. It doesn't free the Action itself but you need to unregister the action from the logic manager before freeing it with bpy.data.actions.remove(Action, do_unlink=True).
 parenthesis: convertBlenderObject and derived methods counterpart is endObject. libLoad had a libFree counterpart which was unregistring loaded actions. So we added this counterpart for Actions only.
 
-
 ## Remove hardcoded limit for objects linked in logic bricks editor
 
-
 ## Allow antialiasing for ImageRender if nothing is moving
-
 
 ## Allow full rendered passes in ImageRender (high perf cost) 
 It allows for example to composite the main render pass with a full soft shadows pass or to display each frame a fully antialiased render.
@@ -46,7 +40,6 @@ It allows for example to composite the main render pass with a full soft shadows
 If we set samples to 16 for example, the scene (COMBINED pass or other passes like SHADOWS, MIST, AO...) will be rendered 16 times in 1 frame (just for ImageRender) so the performances cost is very high.
 
 See render_passes (v3d.shading.render_pass) documentation in API.
-
 
 ## Added number of render passes per frame option
 
@@ -68,7 +61,6 @@ Limitation:
 [AddSoftBody.zip](https://github.com/UPBGE/upbge/files/6565456/AddSoftBody.zip)
 [dup_mat.zip](https://github.com/UPBGE/upbge/files/6565457/dup_mat.zip)
 
-
 ## Added an option to update LOD physics
 
 Update LOD physics shape in the same time than render shape
@@ -76,7 +68,6 @@ Update LOD physics shape in the same time than render shape
 ![image](https://github.com/UPBGE/upbge/assets/1015605/adbc07cd-fa3d-41a3-b45d-1338f1302833)
 
 ## Allow hidden lodlevels to be evaluated by depsgraph
-
 
 ## Added experimental support for openXR
 
@@ -90,35 +81,32 @@ Disclaimer: The template's author is not associated to UPBGE Team in any form. W
 
 ## Allow activity culling for all object types (except cam)
 
-
 ## Blender realtime compositor in viewport works in game engine now
 
+Now it is possible to use almost every compositor nodes in the game engine. You have to activate it this way:
+
+![image](https://github.com/UPBGE/upbge/assets/1015605/b471a13b-9f0e-44fd-a7c1-6840cbf616c9)
+
+To note that the specific SMAA antialiasing option was removed as it was added SMAA in realtime compositor
 
 ## Option for Show Profile and Debug Properties in bigger size for High Dpi Screens
 
-
-## Removed specific SMAA antialiasing option as it was added SMAA in realtime compositor
-
-
-## Recovered angular servo control motion logic brick
-
+![image](https://github.com/UPBGE/upbge/assets/1015605/fd93beac-5df2-426b-be49-dedbba34ce2e)
 
 ## Added geometry nodes action animation 
 
 Additionally, refactor world & material code. Now, the 3 nodetrees are evaluated under the NodeTree code.
 
-
 ## Added a "Soft Shadow Override" per light switch
 
+![image](https://github.com/UPBGE/upbge/assets/1015605/ed2ff5c6-3707-4e0d-b6b7-b8bbe0b492d8)
 
 ## 4 extra buttons added for Mouse 
 Current gaming mouses use to have 4 or even 6 buttons normally. Now, we add to support for these buttons.
 Support is added for logic bricks and python. Buttons 6 & 7 can need external configuration as they are positions for programmable buttons.
 
-
 ## Support for Grease Pencil modifiers animation added 
 The grease pencil action animation can be done animating timeoffset modifier frame parameter.
-
 
 ## Use the up-to-date dshow format instead of death vfwcap format for camera capture
 
@@ -126,9 +114,9 @@ This way we can capture high resolutions from Camera under Windows.
 
 Additionally a fallback format is introduced. With this change whether the format introduced is not compatible with the camera specs then UPBGE captures in the default camera format avoiding black screens.
 
-
 ## New video play and video capture component template
 
+![image](https://github.com/UPBGE/upbge/assets/1015605/47fe160e-52e6-40bb-a884-665c4da9b48b)
 
 # New Python API features
 ## Added KX_GameObject API to get/set friction at runtime
