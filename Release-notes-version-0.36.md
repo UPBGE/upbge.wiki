@@ -40,9 +40,8 @@ parenthesis: convertBlenderObject and derived methods counterpart is endObject. 
 ## Allow antialiasing for ImageRender if nothing is moving
 
 
-## Allow full rendered passes in ImageRender (high perf cost) It allows for example to composite the main render pass with a full soft shadows pass.
-
-Or to display each frame a fully antialiased render.
+## Allow full rendered passes in ImageRender (high perf cost) 
+It allows for example to composite the main render pass with a full soft shadows pass or to display each frame a fully antialiased render.
 
 If we set samples to 16 for example, the scene (COMBINED pass or other passes like SHADOWS, MIST, AO...) will be rendered 16 times in 1 frame (just for ImageRender) so the performances cost is very high.
 
