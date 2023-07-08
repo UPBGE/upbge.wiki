@@ -1,5 +1,5 @@
 [[https://github.com/UPBGE/upbge/blob/upbge-v0.36-release/release/datafiles/splash.png|alt=]]
-# New Features
+# General New Features
 ## Most of new features comes from Blender development itself.
 
 You can see what Blender developers did in blender release notes:
@@ -117,6 +117,9 @@ Additionally a fallback format is introduced. With this change whether the forma
 ## New video play and video capture component template
 
 ![image](https://github.com/UPBGE/upbge/assets/1015605/47fe160e-52e6-40bb-a884-665c4da9b48b)
+
+# Logic Nodes addon new features
+To be completed
 
 # New Python API features
 ## Added KX_GameObject API to get/set friction at runtime
