@@ -20,10 +20,10 @@ Then convertBlenderObject was adapted to support Instance Collections conversion
 ## Enable support of SoftBody volumes when we uncheck Shape Match
 
 
-## Add the ability to play NLA tracks with Action actuator
+## Added the ability to play NLA tracks with Action actuator
 
 
-## Add the possibility to convert actions at runtime
+## Added the possibility to convert actions at runtime
 
 This patch does 2 things:
 
@@ -48,11 +48,11 @@ If we set samples to 16 for example, the scene (COMBINED pass or other passes li
 See render_passes (v3d.shading.render_pass) documentation in API.
 
 
-## Add number of render passes per frame option
+## Added number of render passes per frame option
 (was only available for ImageRender previously)
 
 
-## Add an option for AddObject to duplicate object data
+## Added an option for AddObject to duplicate object data
 
 This adds code to duplicate completely a gameobject with its data.
 
@@ -67,7 +67,7 @@ Limitation:
 [dup_mat.zip](https://github.com/UPBGE/upbge/files/6565457/dup_mat.zip)
 
 
-## Add an option to update LOD physics
+## Added an option to update LOD physics
 
 Update LOD physics shape in the same time than render shape
 
@@ -75,30 +75,30 @@ Update LOD physics shape in the same time than render shape
 ## Allow hidden lodlevels to be evaluated by depsgraph
 
 
-## Add experimental support for openXR
+## Added experimental support for openXR
 
 
 ## Allow activity culling for all object types (except cam)
 
 
-## Add realtime compositor in viewport
+## Blender realtime compositor in viewport works in game engine now
 
 
 ## Option for Show Profile and Debug Properties in bigger size for High Dpi Screens
 
 
-## Remove specific SMAA antialiasing option as it was added SMAA in realtime compositor
+## Removed specific SMAA antialiasing option as it was added SMAA in realtime compositor
 
 
 ## Recovered angular servo control motion logic brick
 
 
-## Add geometry nodes action animation 
+## Added geometry nodes action animation 
 
 Additionally, refactor world & material code. Now, the 3 nodetrees are evaluated under the NodeTree code.
 
 
-## Add a "Soft Shadow Override" per light switch
+## Added a "Soft Shadow Override" per light switch
 
 
 ## 4 extra buttons added for Mouse 
@@ -121,15 +121,15 @@ Additionally a fallback format is introduced. With this change whether the forma
 
 
 # New Python API features
-## Add KX_GameObject API to get/set friction at runtime
+## Added KX_GameObject API to get/set friction at runtime
 
 The object must have a physics controller for the friction to be applied, otherwise the friction value will be returned as 0.0.
 
-## Add code to convert appended actions during runtime
+## Added code to convert appended actions during runtime
 
 Using convertBlenderAction(bpy.types.Action)
 
-## Add a conterpart to convertBlenderAction
+## Added a conterpart to convertBlenderAction
 
 libLoad had an option to load actions. When libFree was called, the actions loaded were unregistered from logic manager.
 
@@ -137,7 +137,7 @@ Then an API to unregister actions from logic manager is added.
 
 It doesn't free the Action itself. To totally delete the action, bpy.data.actions.remove(Action, do_unlink=True) has to be called after the action has been unregistered from the logic manager.
 
-## ImageRender pre/post_draw callbacks 
+## Added ImageRender pre/post_draw callbacks 
 
 With recent custom bge loop refactor, it was not possible anymore to set evaluated scene render options before ImageRender pass.
 
@@ -152,7 +152,7 @@ Side note:
 
 ImageRender often requires to hide some objects before the ImageRender pass. I think that for performances, it would be better to use ob_eval.hide_viewport = True than to use kxob.visible = False because KX_GameObject::SetVisible is using depsgraph which can be a bit slow. Furthermore, there if ob_eval visibility state is changed, it is just during ImageRender pass, there should be no need to restore visibility after bge.tex.refresh() contrarly to if we use kxob.visible
 
-## Add joystick vibration API to SCA_PythonJoystick
+## Added joystick vibration API to SCA_PythonJoystick
 Additionally, little improvements to Vibration actuator and vibration
 actuator API.
 
