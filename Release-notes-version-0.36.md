@@ -25,6 +25,12 @@ These are 3 examples that work perfectly: https://github.com/UPBGE/upbge/files/8
 
 ![image](https://user-images.githubusercontent.com/1015605/168440856-e52d198a-e46a-45de-b1fc-4d50e026e705.png)
 
+## Easy Online addon included
+
+![image](https://github.com/UPBGE/upbge/assets/1015605/75fb886e-1c16-4284-a894-af8eb69feec8)
+
+You can see a video about how to use it here: https://www.youtube.com/watch?v=5Asubrvm6Z0 and here: https://www.youtube.com/watch?v=RnAEyy0DtGQ
+
 ## Enable support of SoftBody volumes when we uncheck Shape Match
 
 ## Added the ability to play NLA tracks with Action actuator
