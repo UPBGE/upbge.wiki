@@ -27,6 +27,8 @@ These are 3 examples that work perfectly: https://github.com/UPBGE/upbge/files/8
 
 ## Easy Online addon included
 
+Now you can do multiplayer games easier!!
+
 ![image](https://github.com/UPBGE/upbge/assets/1015605/75fb886e-1c16-4284-a894-af8eb69feec8)
 
 You can see a video about how to use it here: https://www.youtube.com/watch?v=5Asubrvm6Z0 and here: https://www.youtube.com/watch?v=RnAEyy0DtGQ
