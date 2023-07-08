@@ -49,8 +49,10 @@ See render_passes (v3d.shading.render_pass) documentation in API.
 
 
 ## Added number of render passes per frame option
-(was only available for ImageRender previously)
 
+It was only available for ImageRender previously.
+
+![image](https://github.com/UPBGE/upbge/assets/1015605/e6e38f56-880f-4c33-a3c4-e430fdfc086f)
 
 ## Added an option for AddObject to duplicate object data
 
@@ -84,7 +86,7 @@ It is possible to use the VR inspection addon to enter into the VR mode in the g
 
 There are a very good non-free templates to reduce the difficulty of entry that VR may have. They are here: https://www.patreon.com/upbge_vr
 
-![image](https://github.com/UPBGE/upbge/assets/1015605/9eabdcbf-0303-4643-9a51-9f8bd33a8148)
+Disclaimer: The template's author is not associated to UPBGE Team in any form. We point to his template because they are really good.
 
 ## Allow activity culling for all object types (except cam)
 
