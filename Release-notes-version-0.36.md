@@ -121,10 +121,6 @@ Additionally a fallback format is introduced. With this change whether the forma
 
 
 # New Python API features
-## Add an API to get Material from KX_BlenderMaterial
-
-It is because rayCast API can return a poly, we can get the KX_BlenderMaterial, but now we want to deal with bpy materials
-
 ## Add KX_GameObject API to get/set friction at runtime
 
 The object must have a physics controller for the friction to be applied, otherwise the friction value will be returned as 0.0.
