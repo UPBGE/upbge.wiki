@@ -23,7 +23,7 @@ We included the BGUI module in the modules folder similar to other specific modu
 
 These are 3 examples that work perfectly: https://github.com/UPBGE/upbge/files/8693534/examples.zip
 
-https://user-images.githubusercontent.com/1015605/168440856-e52d198a-e46a-45de-b1fc-4d50e026e705.png
+![image](https://user-images.githubusercontent.com/1015605/168440856-e52d198a-e46a-45de-b1fc-4d50e026e705.png)
 
 ## Enable support of SoftBody volumes when we uncheck Shape Match
 
