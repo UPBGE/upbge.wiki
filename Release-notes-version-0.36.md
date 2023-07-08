@@ -16,6 +16,15 @@ But in some case, it can be interesting to convert several objects at the the ti
 
 Then convertBlenderObject was adapted to support Instance Collections conversion.
 
+## BGUI library added to python modules folder
+The BGUI library has been reworked to be OpenGL agnostic. Now it is totally based in blf, gpu, bge and bpy modules.
+If you want to see the modifications done from original BGUI library check this repository: https://github.com/lordloki/bgui
+We included the BGUI module in the modules folder similar to other specific modules as 'gpu_extras', etc. Only to remark that the video widget because we didn't find a way to refactor it yet.
+
+These are 3 examples that work perfectly: https://github.com/UPBGE/upbge/files/8693534/examples.zip
+
+https://user-images.githubusercontent.com/1015605/168440856-e52d198a-e46a-45de-b1fc-4d50e026e705.png
+
 ## Enable support of SoftBody volumes when we uncheck Shape Match
 
 ## Added the ability to play NLA tracks with Action actuator
