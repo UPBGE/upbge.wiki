@@ -136,7 +136,29 @@ Additionally a fallback format is introduced. With this change whether the forma
 ![image](https://github.com/UPBGE/upbge/assets/1015605/47fe160e-52e6-40bb-a884-665c4da9b48b)
 
 # Logic Nodes addon new features
-To be completed
+Logic Trees are now applied as Python Components, not as Logic Bricks anymore. If you encounter any issues with different behavior, try removing and re-applying your trees.
+They also use an external python module now which can be installed/updated in the addon preferences.
+
+## VR Input Nodes
+Added nodes to retrieve data about the current VR/XR Session like Headset Position, Orientation or Controller Position, Buttons and Aim.
+
+## UI Nodes
+A new system was written from scratch to build UI systems using nodes. This system supports various Widget types like different Layouts, Buttons, Labels, Images etc.
+
+## Networking Nodes
+A set of simple Nodes has been added to build local network systems and send/receive data from one client to another. There's an option to serialize and rebuild data.
+
+## Spawn Pool Node
+A simple node to manage object spawning within specific parameters. There are some predefined behaviors now: Static, Simple Bullet and Physical Bullet. More behaviors will be added in the future.
+
+## Content Loader Nodes
+These nodes allow loading of file data like shaders, meshes and textures from an empty scene. This makes it possible to easily implement loading bars and even display what is currently being loaded before switching to the main scene without the application freezing.
+
+## Additional Features:
+- Simple GLSL Filter Nodes
+- Custom Attribute access via Property nodes
+- On-Screen Message printing
+- Access to every Logic Nodes feature through python
 
 # New Python API features
 ## Added KX_GameObject API to get/set friction at runtime
@@ -190,3 +212,82 @@ for joy in joysticks:
 ```
    
 ### Character maximum slope python functions recovered
+
+## uplogic Module
+The uplogic module is the groundwork for logic nodes. It is designed to be used via python as well, so everything that works in nodes is also doable with just python.
+This module also contains various convenience-functions and wrappers. Some of the more interesting features are:
+
+### Easy Sound management
+```python
+from uplogic.audio import Sound3D
+
+Sound3D(speaker=game_obj, filepath='path/to/file.mp3', volume=1.5, occlusion=True)
+```
+for example will play a sound at the position of `game_obj` and will have occluding behavior (sound will be dampened by objects)
+
+### Easy Networking support
+To establish a connection between two computers, just execute this code on the corresponding machines:
+```python
+from uplogic.network import Server
+
+server = Server(ip='192.169.0.10')
+```
+```python
+from uplogic.network import Client
+
+client = Client(server='192.169.0.10')
+client.connect()
+```
+From there you can communicate with the `send` callback: `client.send(msg)`
+To handle messages as a recepient, you can overwrite the `on_msg` callback on a client or server:
+```python
+def on_msg(server, msg):
+    print(msg)
+
+server.on_msg = on_msg
+```
+
+### Easy Animation management
+Similar to Sound, there's a way to easily define an Action and modify its attributes while it's running:
+```python
+from uplogic.animation import Action
+
+action = Action(game_object=game_obj, action_name='idle', start_frame=0, end_frame=50)
+
+if action.frame > 25:
+    action.speed = 0.2
+else:
+    action.speed = 1.0
+```
+Currently this system does not support layer priorities, so it is strongly encouraged to use layers and the layer weight attribute.
+
+### UI module
+Uplogic has its own UI module which is quite heavily inspired by the python kiwy project.
+To create a UI, simply instantiate your widgets and add them to a canvas or another widget:
+```python
+from uplogic.ui import Canvas, Button
+
+def on_press(button, widget):
+    print('Button has been pressed')
+
+canvas = Canvas()
+button = Button(bg_color=(0, 0, 0, 0.5), hover_color=(1, 1, 1, 0.5), text='ButtonText')
+button.on_press = on_press
+```
+
+### Property and Attribute access decorators
+When defining a Python Component or Object Extention, you can use these decorators to work with properties defined on the game object instead of attributes on the python object:
+```python
+import bge
+from collections import OrderedDict
+from uplogic.decorators import game_props
+
+
+@game_props('health', 'timer')
+class Component(bge.types.KX_PythonComponent):
+    args = OrderedDict([])
+
+    def start(self, args):
+        print(self.health)  # This will print the same as self.object['health']
+        self.health = 0  # This will set self.object['health'] to 0
+```
