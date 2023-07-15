@@ -7,11 +7,13 @@
 mkdir ~/sources/
 cd ~/sources/
 git clone https://github.com/UPBGE/upbge.git
-cd upbge
+cd upbge/scripts
+git clone https://github.com/UPBGE/blender-addons.git addons
 git submodule sync
 git submodule update --init --recursive --remote
 git submodule foreach git checkout master
 git submodule foreach git pull --rebase origin master
+git clone https://projects.blender.org/blender/blender-addons-contrib.git addons_contrib
 ```
 ### Download Libraries
 For Intel and AMD Linux systems, we recommend using precompiled libraries. These are the quickest way to get a feature complete Blender build and can be downloaded as follows.
