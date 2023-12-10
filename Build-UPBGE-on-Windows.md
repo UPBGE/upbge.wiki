@@ -21,7 +21,7 @@ git submodule foreach git pull --rebase origin master
 For Windows 64 bits:  
 
 ```bat
-cd lib\windows_vc15  
+cd lib\win64_vc15  
 svn update  
 cd ..\\..\upbge  
 git pull --rebase
