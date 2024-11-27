@@ -2,7 +2,13 @@
 
 The procedure is almost the same as for building blender:
 
-https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Windows   
+https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Windows
+
+You just need to replace blender url with upbge url: https://github.com/UPBGE/upbge.git
+
+For upbge specific addons, you can download it from https://github.com/UPBGE/blender-addons and manually add it in addons_core
+
+DEPRECATED:
 
 ### Getting the Sources for UPBGE 0.3 Alpha
 
