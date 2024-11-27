@@ -1,3 +1,15 @@
+### Building
+
+The procedure is almost the same as for building blender:
+
+https://wiki.blender.org/wiki/Building_Blender/Linux
+
+You just need to replace blender url with upbge url: https://github.com/UPBGE/upbge.git
+
+For upbge specific addons, you can download it from https://github.com/UPBGE/blender-addons and manually add it in addons_core
+
+DEPRECATED:
+
 ### Get the sources
 
 > **Note**: If you are having troubles with the repository and submodules, just delete the folder and start fresh again.  
