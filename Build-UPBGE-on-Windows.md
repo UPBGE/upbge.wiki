@@ -2,7 +2,7 @@
 
 The procedure is almost the same as for building blender:
 
-https://wiki.blender.org/index.php/Dev:Doc/Building_Blender/Windows
+https://developer.blender.org/docs/handbook/building_blender/windows
 
 You just need to replace blender url with upbge url: https://github.com/UPBGE/upbge.git
 
