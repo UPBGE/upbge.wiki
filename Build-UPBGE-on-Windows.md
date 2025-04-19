@@ -35,6 +35,11 @@ git submodule update --recursive --remote
 git submodule foreach git pull --rebase origin master  
 ```
 
+```bat
+GIT_LFS_SKIP_SMUDGE=1 git submodule update --init --progress windows_x64
+git -C windows_x64 lfs pull
+```
+
 These commands can be automated in a .bat (executable) file.
 
 ### Building
