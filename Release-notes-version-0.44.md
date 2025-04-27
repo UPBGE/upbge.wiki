@@ -14,14 +14,13 @@ This backend offers:
 
 ### Metal Backend on macOS
 
-Blender has introduced an experimental **Metal backend** for macOS, complementing the Vulkan backend on other platforms.  
+Blender has introduced an **Metal backend** for macOS, complementing the Vulkan backend on other platforms.  
 In UPBGE 0.44, this backend can be enabled on Apple Silicon or Intel-based Macs.
 
 **Key benefits:**
 
 - Improved performance and smoother viewport interaction.
 - Better memory management and integration with macOS graphics APIs.
-- Foundation for future native Metal features like `RAS_MetalRasterizer`.
 
 **Current limitations:**
 
