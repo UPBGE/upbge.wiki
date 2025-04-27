@@ -1,3 +1,4 @@
+[[https://github.com/UPBGE/upbge/blob/upbge-v0.44-release/release/datafiles/splash.png|alt=]]
 ## 🔧 Core Engine Updates
 
 ### Vulkan Backend (Experimental)
