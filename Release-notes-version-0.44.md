@@ -8,7 +8,6 @@ This backend offers:
 
 - Up to 5× faster cold startup times and 2× faster warm startups compared to OpenGL.
 - Support for older GPUs, including NVIDIA GTX 900 and AMD Radeon 400 series.
-- Viewport display of Cycles-rendered outputs.
 
 *Note: Vulkan remains experimental and lacks support for features like OpenXR and OpenSubdiv.*
 
