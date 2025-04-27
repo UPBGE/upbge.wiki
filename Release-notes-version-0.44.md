@@ -11,7 +11,7 @@ This backend offers:
 
 *Note: Vulkan remains experimental and lacks support for features like OpenXR and OpenSubdiv.*
 
-## 🍎 Metal Backend on macOS
+### 🍎 Metal Backend on macOS
 
 Blender has introduced an experimental **Metal backend** for macOS, complementing the Vulkan backend on other platforms.  
 In UPBGE 0.44, this backend can be enabled on Apple Silicon or Intel-based Macs.
