@@ -37,6 +37,31 @@ EEVEE has undergone a significant overhaul in Blender 4.2, now referred to as EE
 These enhancements bring real-time rendering closer to path-traced quality, benefiting game visuals.
 
 ---
+## 🧠 Logic Nodes & Uplogic Updates (Feb 2024 – May 2025)
+
+### 🔄 General Improvements
+
+- **Dynamic Label Fixes**: Resolved issues with dynamic labels in Logic Nodes to ensure accurate and real-time updates during gameplay and development.
+
+- **Version Compatibility**: Adjusted internals to maintain full compatibility with Blender 4.5, preserving functionality across recent UPBGE builds.
+
+### 🧰 Node Enhancements
+
+- **Raycast Node Update**: Added a `caster` input to the Raycast node, allowing precise control over which object performs the raycast, improving accuracy in interaction and detection systems.
+
+- **Group Instances Fix**: Fixed bugs related to the `groupInstances` property in collections, ensuring that object instancing behaves consistently within grouped assets.
+
+### 🎮 Action and Animation
+
+- **Action Frame Range Restart**: Implemented logic to restart actions when setting a new frame range. This change ensures that animations behave consistently even when dynamically modified.
+
+### 🖥️ Video & Buffering
+
+- **Video Playback Fix**: Solved an issue where videos would stop playing if no audio track was present, ensuring uninterrupted playback in all cases.
+
+- **Buffer Management Optimization**: Removed unnecessary buffer freeing in video playback code, reducing the risk of lags or visual artifacts during runtime.
+
+---
 
 ## 🎮 Animation & Rigging Enhancements
 
