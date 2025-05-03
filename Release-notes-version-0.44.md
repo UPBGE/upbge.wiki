@@ -37,7 +37,7 @@ EEVEE has undergone a significant overhaul in Blender 4.2, now referred to as EE
 These enhancements bring real-time rendering closer to path-traced quality, benefiting game visuals.
 
 ---
-## 🧠 Logic Nodes & Uplogic Updates (Feb 2024 – May 2025)
+## 🧠 Logic Nodes & uplogic Updates
 
 ### 🔄 General Improvements
 
