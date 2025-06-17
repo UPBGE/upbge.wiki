@@ -23,7 +23,7 @@ In UPBGE 0.44, this backend can be enabled on Apple Silicon or Intel-based Macs.
 
 **Current limitations:**
 
-- Some viewport features may be unsupported or unstable.
+- Some features may be unsupported or unstable.
 
 ### EEVEE Next Integration
 
