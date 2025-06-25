@@ -8,18 +8,21 @@ Since Blender is using git lfs, there are some slight changes.
 
 ### First time:
 
-`git lfs install --force`
-`GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/UPBGE/upbge.git`
-`cd upbge`
-`make update`
-`make -j16`
+```
+git lfs install --force
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/UPBGE/upbge.git
+cd upbge
+make update
+make -j16
+```
 
 ### Update your local upbge git repo:
-
-`cd upbge`
-`GIT_LFS_SKIP_SMUDGE=1 git pull --rebase`
-`make update`
-`make -j16`
+```
+cd upbge
+GIT_LFS_SKIP_SMUDGE=1 git pull --rebase
+make update
+make -j16
+```
 
 
 
