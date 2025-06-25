@@ -4,11 +4,28 @@ The procedure is almost the same as for building blender:
 
 https://developer.blender.org/docs/handbook/building_blender/windows
 
-You just need to replace blender url with upbge url: https://github.com/UPBGE/upbge.git
+Since Blender is using git lfs, there are some slight changes.
 
-For upbge specific addons, you can download it from https://github.com/UPBGE/blender-addons and manually add it in addons_core
+### First time:
 
-DEPRECATED:
+`git lfs install --force`
+`GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/UPBGE/upbge.git`
+`cd upbge`
+`make update`
+`make -j16`
+
+### Update your local upbge git repo:
+
+`cd upbge`
+`GIT_LFS_SKIP_SMUDGE=1 git pull --rebase`
+`make update`
+`make -j16`
+
+
+
+
+
+### DEPRECATED:
 
 ### Getting the Sources for UPBGE 0.3 Alpha
 
