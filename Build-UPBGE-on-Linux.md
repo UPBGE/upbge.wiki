@@ -2,7 +2,7 @@
 
 The procedure is almost the same as for building blender:
 
-https://developer.blender.org/docs/handbook/building_blender/windows
+https://developer.blender.org/docs/handbook/building_blender/linux/
 
 Since Blender is using git lfs, there are some slight changes.
 
