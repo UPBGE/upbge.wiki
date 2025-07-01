@@ -25,6 +25,24 @@ git lfs fetch lfs-fallback
 make -j16
 ```
 
+### Troubleshooting
+To know if your git local repo is clean:
+```
+git status
+```
+
+If it is not clean:
+
+To reset all changes in your local git repo (WARNING: it will delete all your local changes):
+```
+GIT_LFS_SKIP_SMUDGE=1 git reset --hard
+```
+If the above command fails to clean all folders, enter the folder then run the above command:
+```
+cd folderName
+GIT_LFS_SKIP_SMUDGE=1 git reset --hard
+```
+
 
 
 
