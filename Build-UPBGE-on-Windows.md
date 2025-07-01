@@ -26,6 +26,9 @@ make -j16
 ```
 
 ### Troubleshooting
+
+1. Ensure you have a clean git repository:
+
 To know if your git local repo is clean:
 ```
 git status
@@ -43,6 +46,14 @@ cd folderName
 GIT_LFS_SKIP_SMUDGE=1 git reset --hard
 ```
 
+2. If the build fails:
+
+If you have a clean git repository and that all is up to date (libraries, submodules, master), run:
+
+```
+make clean
+make -j16
+```
 
 
 
