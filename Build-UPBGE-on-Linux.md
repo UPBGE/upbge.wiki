@@ -21,6 +21,7 @@ make -j16
 cd upbge
 GIT_LFS_SKIP_SMUDGE=1 git pull --rebase
 make update
+git lfs fetch lfs-fallback
 make -j16
 ```
 
