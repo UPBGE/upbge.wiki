@@ -28,6 +28,21 @@ cd ~/sources/
 git clone https://github.com/UPBGE/upbge.git
 cd upbge
 make update
+cd scripts/addons_core
+GIT_LFS_SKIP_SMUDGE=1 git submodule update --init --recursive --remote .
+cd bge_netlogic
+GIT_LFS_SKIP_SMUDGE=1 git checkout master
+GIT_LFS_SKIP_SMUDGE=1 git pull --rebase origin master
+cd ../bge_bricknodes
+GIT_LFS_SKIP_SMUDGE=1 git checkout master
+GIT_LFS_SKIP_SMUDGE=1 git pull --rebase origin master
+cd ../bge_easyonline
+GIT_LFS_SKIP_SMUDGE=1 git checkout master
+GIT_LFS_SKIP_SMUDGE=1 git pull --rebase origin master
+cd ../bge_thelightmapper
+GIT_LFS_SKIP_SMUDGE=1 git checkout master
+GIT_LFS_SKIP_SMUDGE=1 git pull --rebase origin master
+cd ../../../
 ```
 
 ### Building
