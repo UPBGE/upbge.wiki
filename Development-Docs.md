@@ -28,3 +28,5 @@
 [GPL license block](https://github.com/UPBGE/blender/wiki/GPL-license-block)
 
 [Free software and money relashionship](https://github.com/UPBGE/blender/wiki/Free-software-and-money-relashionship)
+
+[UPBGE Release Check list](https://GitHub.com/UPBGE/blender/wiki/UPBGE-Release-Check-list)
