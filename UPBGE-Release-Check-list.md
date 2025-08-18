@@ -1,9 +1,9 @@
-# ✅ UPBGE Release Checklist
+# UPBGE Release Checklist
 
-## 🔧 Build Checks
+## Build Checks
 - [ ] Ensure **CUDA kernels** are included in the build  
 
-## 🧪 Feature Tests
+## Feature Tests
 - [ ] Verify **Logic Nodes** and **UPLogic**  
   - [ ] Test on **Linux**  
   - [ ] Test on **Windows**  
@@ -14,7 +14,7 @@
   - [ ] Export on **Windows**  
   - [ ] Export on **macOS**  
 
-## 🚀 Release Tasks
+## Release Tasks
 - [ ] Upload the updated **UPBGE version** to repository / releases  
 - [ ] Update the **splash screen** with the new version  
 
