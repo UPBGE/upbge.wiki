@@ -17,6 +17,8 @@ B) Implementation technique and limitations:
   Here, we are getting positions and normals VBO (vertex buffer objects) from the render cache and deforming those with compute shaders.
 - Tangents VBO (when you have a normal map in the shader mainly), are not updated during GPU skinning for now. In practice, it can lead 
   to small differences with CPU pipeline.
+- When adding new armature + child during bge runtime, each copy will have its own mesh (then its own deformation). GPU skinning
+  implementation doesn't work when "UPBGE dupli base" option is checked.
 
 This initial implementation was only integrated in bge pipeline and doesn't work when playing timeline in viewport (bge runtime only)
 
@@ -36,6 +38,8 @@ will refer to this same Object base. These "copies" are not integrated with the 
 (and fast) bge SceneGraph, they are added to a kindof dupli_list which will directly be passed to the render pipeline.
 It has the advantage of being very fast (similar speed than in old bge), but these "lightweight" copies have less "unique properties/data"
 than real Object copies.
+
+Warning: Always take care to have a consistent state (same options checked) for Parent and all children (both in outliner and Object tab)
 
 TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
 and maybe other things.
