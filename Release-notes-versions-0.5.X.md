@@ -79,3 +79,39 @@ As it is packed into an ubo, you can access it like that:
 - g_data.coo_offset[i] (vec4 - Note: the real offsets are in g_data.coo_offset[i].xy; it has been packed into a vec4 for ubo struct padding reasons)
 
 The reason why these builtin uniforms have been packed into an ubo is that push_constant (uniform) size in bytes is limited to 128 bytes. To leave more room (space in bytes) for custom uniforms, these uniforms have been passed to the shader with an ubo.
+
+***VideoTexture***
+
+VideoTexture module (bge.texture) was disabled in 0.44 version because it contained OpenGL code which was not compatible with multiple backed (OpenGL + Vulkan).
+
+It has been adapted to work both on OpenGL and Vulkan but has not been fully restored.
+
+bge.texture modules contains a lot of (not well known) code to work with a CPU buffer containing an array of pixels. But to get this CPU buffer, it was needing to do a copy of GPU result to have the result available on GPU. As it has a performances cost, as this code was almost not used and not well known, and as the integration with bpy offer similar possibilities, this copy from GPU to CPU is not done anymore in 0.5.0 version. It makes a lot of code deprecated (documentation has not been updated yet). For example, FilterBlueScreen() to apply some filtering options to the CPU buffer and send it back to the GPU won't work anymore.
+
+In the same time, you can now access color texture from chosen source as a bpy.types.GPUTexture:
+
+For example:
+```
+import bge
+from bge import texture
+
+scene = bge.logic.getCurrentScene()
+rcam = scene.objects["render_camera"]
+rplane = scene.objects["render_plane"]
+matID = 0
+texId = 0
+bge.tex = texture.Texture(rplane, matId, TexId)
+bge.tex.source = texture.ImageRender(scene, rcam)
+WIDTH = 512
+HEIGHT = 512
+bge.tex.source.capsize = [WIDTH, HEIGHT]
+
+def refresh_and_get_color_buffer_and_save_as_image():
+  bge.tex.refresh(True)
+  colortex = bge.tex.gpuTexture #bpy.types.GPUTexture
+  cpu_color_buf = colortex.read() #buffer with the value of all pixels
+  newImage = bpy.data.images.new("myImage", WIDTH, HEIGHT, alpha=True)
+  newImage.pixels = ...TODO
+  mypath = '/Users/me/Desktop/image.png'
+  newImage.filepath = mypath
+  newImage.save()
