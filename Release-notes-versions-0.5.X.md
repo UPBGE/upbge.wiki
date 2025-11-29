@@ -94,6 +94,7 @@ For example:
 ```
 import bge
 from bge import texture
+import numpy as np
 
 scene = bge.logic.getCurrentScene()
 rcam = scene.objects["render_camera"]
@@ -109,9 +110,10 @@ bge.tex.source.capsize = [WIDTH, HEIGHT]
 def refresh_and_get_color_buffer_and_save_as_image():
   bge.tex.refresh(True)
   colortex = bge.tex.gpuTexture #bpy.types.GPUTexture
-  cpu_color_buf = colortex.read() #buffer with the value of all pixels
+  cpu_color_buf = np.array(colortex.read(), dtype = 'float32' ).flatten(order='F')
   newImage = bpy.data.images.new("myImage", WIDTH, HEIGHT, alpha=True)
-  newImage.pixels = ...TODO
+  newImage.pixels.foreach_set(cpu_color_buf)
   mypath = '/Users/me/Desktop/image.png'
   newImage.filepath = mypath
   newImage.save()
+```
