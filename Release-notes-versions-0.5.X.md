@@ -124,8 +124,6 @@ bge.tex.source.capsize = [WIDTH, HEIGHT]
 def refresh_and_get_color_buffer():
   bge.tex.refresh(True)
   colortex = bge.tex.gpuTexture #bpy.types.GPUTexture
-  cpu_color_buf = np.array(colortex.read(), dtype = 'float32' ).flatten(order='F')
-  print([val for val in cpu_color_buf for i in range(16)]
 ```
 
 TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
