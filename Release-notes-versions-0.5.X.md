@@ -141,7 +141,7 @@ SoftBodies code has been reworked a bit to fix few transform issues and provide 
 
 RAS_MeshObject is using tris for RAS_Polygons (Code was updated to not use anymore old tesselation model,
 and to fit last Blender practices).
-In practice, it should not change much on user side (Actually it just brings back 0.2.5 behaviour regarding "polygons management".
+In practice, it should not change much on user side (Actually it just brings back 0.2.5 behaviour regarding "polygons management").
 
 
 TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
