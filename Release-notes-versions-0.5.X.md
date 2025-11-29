@@ -108,10 +108,10 @@ For example:
 ```
 import bge, bpy
 from bge import texture
-import numpy as np
+from array import array
 
 scene = bge.logic.getCurrentScene()
-rcam = scene.objects["render_camera"]
+rcam = scene.objects["render_cam"]
 rplane = scene.objects["render_plane"]
 matId = 0
 texId = 0
@@ -121,9 +121,18 @@ WIDTH = 512
 HEIGHT = 512
 bge.tex.source.capsize = [WIDTH, HEIGHT]
 
+def floats_from_buffer(buf):
+    mv = memoryview(buf)
+    a = array('f')
+    a.frombytes(mv.tobytes())
+    return a  # array('f')
+
 def refresh():
   bge.tex.refresh(True)
   colortex = bge.tex.gpuTexture #bpy.types.GPUTexture
+  if colortex is not None:
+    cpu_color_buf = floats_from_buffer(colortex.read())
+    print(cpu_color_buf.tolist())
 ```
 
 TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
