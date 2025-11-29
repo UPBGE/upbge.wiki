@@ -1,20 +1,21 @@
-***GPU skinning:***
+# *****GPU skinning:*****
 
 There is an experimental implementation of GPU skinning.
 
-A) Deformation limitations:
+### **A) Deformation limitations:**
 
 - In 0.5.0 it will only support 1 Armature with 1 child mesh.
+
 - Deformation may differ a bit from CPU skinning version:
 
-a) Preserve Volume option is not bundled in 0.5.0.
+ > a) Preserve Volume option is not bundled in 0.5.0.
 
-b) Bone envelope is not supported in 0.5.0.
+ > b) Bone envelope is not supported in 0.5.0.
 
-c) Influences (weights) are limited to 4 per vertex (CPU version has not weights limit):
-   In practice it is not noticeable in most cases.
+ > c) Influences (weights) are limited to 4 per vertex (CPU version has not weights limit):
+      In practice it is not noticeable in most cases.
 
-B) Implementation technique and limitations:
+### **B) Implementation technique and limitations:**
 
 - The GPU skinning implementation was done with the help of AI. In most engines, GPU skinning is using vertex shaders.
   Here, we are getting positions and normals VBO (vertex buffer objects) from the render cache and deforming those with compute shaders.
@@ -25,7 +26,7 @@ B) Implementation technique and limitations:
 
 This initial implementation was only integrated in bge pipeline and doesn't work when playing timeline in viewport (bge runtime only)
 
-***Fast AddObject***
+# *****Fast AddObject*****
 
 A new option is added in Object properties tab named (in UI): UPBGE dupli base.
 
@@ -44,26 +45,23 @@ than real Object copies.
 
 Warning: Always take care to have a consistent state (same options checked) for Parent and all children (both in outliner and Object tab)
 
-TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
-and maybe other things.
-
-***2D filters changes***
+# *****2D filters changes*****
 
 To be abled to run 2D filters both in OpenGL and Vulkan backends, 2D filtyers code has been adapted to follow blender ShaderCreateInfo system.
 
-Builtin variables:
+**Builtin variables:**
 - uniform sampler2D bgl_RenderedTexture
 - uniform sampler2D bgl_DepthTexture
 
 These varibles don't need anymore to be "Declared" at the beginning of the 2D filter code (you don't need to write anymore uniform sampler2D bgl_RenderedTexture; for example, but you can use it directly in the shader code)
 
-Builtin attributes:
+**Builtin attributes:**
 - in vec4 bgl_TexCoord
 - out vec4 fragColor
 
 These attributes don't need anymore to be "Declared" at the beginning of the 2D filter code and can be used directly in shader code.
 
-Builtin Data packed in an Uniform Buffer Object:
+**Builtin Data packed in an Uniform Buffer Object:**
 
 Following data has been packed into an ubo ("Uniform Buffer Object"):
 - float bgl_RenderedTextureWidth
@@ -95,7 +93,7 @@ void main()
 ```
 
 
-***VideoTexture***
+# *****VideoTexture*****
 
 VideoTexture module (bge.texture) was disabled in 0.44 version because it contained OpenGL code which was not compatible with multiple backed (OpenGL + Vulkan).
 
@@ -132,3 +130,6 @@ def refresh_and_get_color_buffer_and_save_as_image():
   newImage.filepath = mypath
   newImage.save()
 ```
+
+TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
+and maybe other things.
