@@ -121,7 +121,7 @@ WIDTH = 512
 HEIGHT = 512
 bge.tex.source.capsize = [WIDTH, HEIGHT]
 
-def refresh_and_get_color_buffer():
+def refresh():
   bge.tex.refresh(True)
   colortex = bge.tex.gpuTexture #bpy.types.GPUTexture
 ```
