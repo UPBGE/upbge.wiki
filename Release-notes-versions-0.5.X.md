@@ -121,15 +121,11 @@ WIDTH = 512
 HEIGHT = 512
 bge.tex.source.capsize = [WIDTH, HEIGHT]
 
-def refresh_and_get_color_buffer_and_save_as_image():
+def refresh_and_get_color_buffer():
   bge.tex.refresh(True)
   colortex = bge.tex.gpuTexture #bpy.types.GPUTexture
   cpu_color_buf = np.array(colortex.read(), dtype = 'float32' ).flatten(order='F')
-  newImage = bpy.data.images.new("myImage", WIDTH, HEIGHT, alpha=True)
-  newImage.pixels.foreach_set(cpu_color_buf)
-  mypath = 'c:/Users/me/Desktop/image.png'
-  newImage.filepath = mypath
-  newImage.save()
+  print([val for val in cpu_color_buf for i in range(16)]
 ```
 
 TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
