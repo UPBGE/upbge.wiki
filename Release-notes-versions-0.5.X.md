@@ -80,6 +80,21 @@ As it is packed into an ubo, you can access it like that:
 
 The reason why these builtin uniforms have been packed into an ubo is that push_constant (uniform) size in bytes is limited to 128 bytes. To leave more room (space in bytes) for custom uniforms, these uniforms have been passed to the shader with an ubo.
 
+The 2D filters GLSL parser has normally been adapted to support old syntax.
+
+Simple 2D filters example with new syntax:
+
+```
+//myFilter.glsl
+
+void main()
+{
+  vec4 blue = vec4(0.0, 0.0, 1.0, 1.0);
+  fragColor = texture(bgl_RenderedTexture, bgl_TexCoord.xy) * blue;
+}
+```
+
+
 ***VideoTexture***
 
 VideoTexture module (bge.texture) was disabled in 0.44 version because it contained OpenGL code which was not compatible with multiple backed (OpenGL + Vulkan).
@@ -92,16 +107,16 @@ In the same time, you can now access color texture from chosen source as a bpy.t
 
 For example:
 ```
-import bge
+import bge, bpy
 from bge import texture
 import numpy as np
 
 scene = bge.logic.getCurrentScene()
 rcam = scene.objects["render_camera"]
 rplane = scene.objects["render_plane"]
-matID = 0
+matId = 0
 texId = 0
-bge.tex = texture.Texture(rplane, matId, TexId)
+bge.tex = texture.Texture(rplane, matId, texId)
 bge.tex.source = texture.ImageRender(scene, rcam)
 WIDTH = 512
 HEIGHT = 512
@@ -113,7 +128,7 @@ def refresh_and_get_color_buffer_and_save_as_image():
   cpu_color_buf = np.array(colortex.read(), dtype = 'float32' ).flatten(order='F')
   newImage = bpy.data.images.new("myImage", WIDTH, HEIGHT, alpha=True)
   newImage.pixels.foreach_set(cpu_color_buf)
-  mypath = '/Users/me/Desktop/image.png'
+  mypath = 'c:/Users/me/Desktop/image.png'
   newImage.filepath = mypath
   newImage.save()
 ```
