@@ -143,6 +143,10 @@ RAS_MeshObject is using tris for RAS_Polygons (Code was updated to not use anymo
 and to fit last Blender practices).
 In practice, it should not change much on user side (Actually it just brings back 0.2.5 behaviour regarding "polygons management").
 
+BGE Fh spring (bge force fields != blender force fields) code has been reworked a bit to apply force along normal when possible.
+If you have a Plane with a TriangleMesh shape (needed to know normal direction) with Fh nor option enabled, the force applied
+to the objects (with bge force fields enabled) falling on this Plane will take into account Plane normal.
+
 
 TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
 and maybe other things.
