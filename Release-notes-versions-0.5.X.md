@@ -6,8 +6,11 @@ A) Deformation limitations:
 
 - In 0.5.0 it will only support 1 Armature with 1 child mesh.
 - Deformation may differ a bit from CPU skinning version:
+
 a) Preserve Volume option is not bundled in 0.5.0.
+
 b) Bone envelope is not supported in 0.5.0.
+
 c) Influences (weights) are limited to 4 per vertex (CPU version has not weights limit):
    In practice it is not noticeable in most cases.
 
@@ -43,3 +46,36 @@ Warning: Always take care to have a consistent state (same options checked) for 
 
 TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
 and maybe other things.
+
+***2D filters changes***
+
+To be abled to run 2D filters both in OpenGL and Vulkan backends, 2D filtyers code has been adapted to follow blender ShaderCreateInfo system.
+
+Builtin variables:
+- uniform sampler2D bgl_RenderedTexture
+- uniform sampler2D bgl_DepthTexture
+
+These varibles don't need anymore to be "Declared" at the beginning of the 2D filter code (you don't need to write anymore uniform sampler2D bgl_RenderedTexture; for example, but you can use it directly in the shader code)
+
+Builtin attributes:
+- in vec4 bgl_TexCoord
+- out vec4 fragColor
+
+These attributes don't need anymore to be "Declared" at the beginning of the 2D filter code and can be used directly in shader code.
+
+Builtin Data packed in an Uniform Buffer Object:
+
+Following data has been packed into an ubo ("Uniform Buffer Object"):
+- float bgl_RenderedTextureWidth
+- float bgl_RenderedTextureHeight
+- vec2 bgl_TextureCoordinateOffset[9]
+
+It doesn't need anymore to be "Declared" at the beginning of the 2D filter code and can be used directly in shader code.
+
+As it is packed into an ubo, you can access it like that:
+
+- g_data.width (float)
+- g_data.height (float)
+- g_data.coo_offset[i] (vec4 - Note: the real offsets are in g_data.coo_offset[i].xy; it has been packed into a vec4 for ubo struct padding reasons)
+
+The reason why these builtin uniforms have been packed into an ubo is that push_constant (uniform) size in bytes is limited to 128 bytes. To leave more room (space in bytes) for custom uniforms, these uniforms have been passed to the shader with an ubo.
