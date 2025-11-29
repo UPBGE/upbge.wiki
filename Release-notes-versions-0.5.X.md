@@ -35,11 +35,12 @@ It is a mechanism inspired from Blender DupliObject mechanism. It has been imple
 Until now (in 0.3+ versions), all KX_GameObject had a single Object, and when you were adding a KX_GameObject (using logic nodes,
 kx_scene.addObject(...) or edit object actuator, a partial copy of the Object was done, and fully integrated with Blender depsgraph.
 It had the advantage to provide some unique properties/data to each replica, but it was a bit slow and was possibly causing stutters
-when adding the new Object. Also, the more you have Objects in the scene, the more dependencies calculations were heavy.
+when adding the new Object. Also, the more you had Objects in the scene, the more dependencies calculations were heavy (Many real Objects
+in the Scene can slow down bge runtime).
 
-When you mark an Object as an "UPBGE dupli base" (you need to hide it with the eye in outliner), all "copies" made from this Object
-will refer to this same Object base. These "copies" are not integrated with the depsgraph. The "copies" directly inherit their transformation from old
-(and fast) bge SceneGraph, they are added to a kindof dupli_list which will directly be passed to the render pipeline.
+When you mark an Object as an "UPBGE dupli base" (you need to hide it with the eye in outliner), all "copies/duplis" made from this Object
+will refer to this same Object base. These "copies/duplis" are not integrated with the depsgraph. The "copies/duplis" directly inherit
+their transformation from old (and fast) bge SceneGraph, they are added to a kindof dupli_list which will directly be passed to the render pipeline.
 It has the advantage of being very fast (similar speed than in old bge), but these "lightweight" copies have less "unique properties/data"
 than real Object copies.
 
