@@ -1,3 +1,5 @@
+[[https://github.com/UPBGE/upbge/blob/upbge-v0.44-release/release/datafiles/splash.png|alt=]]
+
 # *****GPU skinning:*****
 
 There is an experimental implementation of GPU skinning.
