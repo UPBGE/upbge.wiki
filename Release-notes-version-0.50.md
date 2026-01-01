@@ -85,7 +85,7 @@ The 2D filters GLSL parser has normally been adapted to support old syntax.
 
 Simple 2D filters example with new syntax:
 
-```
+```python
 //myFilter.glsl
 
 void main()
@@ -107,7 +107,7 @@ bge.texture modules contains a lot of (not well known) code to work with a CPU b
 In the same time, you can now access color texture from chosen source as a bpy.types.GPUTexture:
 
 For example:
-```
+```python
 import bge, bpy
 from bge import texture
 from array import array
