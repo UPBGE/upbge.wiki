@@ -170,12 +170,22 @@ play (off by default). It improves playing with repetitive small/medium sound fi
 
 # *****Logic Nodes and uplogic python module*****
 
-A Project Management Tab was added.
+- added Project Management tab.
+This tab allows you to quickly create a folder structure with infrastructure to create a new game.
 
-New nodes were added as the Move Widget node:
+<img width="225" alt="image" src="https://github.com/user-attachments/assets/c3a9dd0a-864d-4502-8a0e-014bd43876e0" />
 
-<img alt="image" src="https://github.com/user-attachments/assets/06d41211-da83-49fc-acc6-cf84454f0953" />
 
-The Raycast node was re-implemented .
+- added Move Widget node:
 
-Additionally, several fixes were done over the Curve Interpolation and Tween nodes, Sound nodes, Shader nodes and Console input issue.
+<img width="225" alt="image" src="https://github.com/user-attachments/assets/06d41211-da83-49fc-acc6-cf84454f0953" />
+
+- added Toggle Tree Property node:
+
+<img width="225" height="170" alt="image" src="https://github.com/user-attachments/assets/80711cbc-a7a3-413d-bfc1-0b8df1829914" />
+
+- Raycast node was re-implemented. It is now found under "Logic -> Raycast"
+- Fixed Curve Interpolation node
+- Fixed Tween Value node
+- Fixed 2D Filters for nodes
+- Fixed an issue in the console that resulted in an error at runtime (`'ConsoleLayout' object has no attribute 'input'`)
