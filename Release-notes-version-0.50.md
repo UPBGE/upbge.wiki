@@ -149,6 +149,11 @@ BGE Fh spring (bge force fields != blender force fields) code has been reworked 
 If you have a Plane with a TriangleMesh shape (needed to know normal direction) with Fh nor option enabled, the force applied
 to the objects (with bge force fields enabled) falling on this Plane will take into account Plane normal.
 
+# *****Steering Pathfollowing*****
+
+Added path direction smoothing with lerp blending for steering act. It has been implemented smooth transitions between path changes using SLERP
+interpolation with configurable blend time for steering actuator (path following behaviour). 0.15 secons by default, 0 seconds is the old
+behaviour.
 
 TODO: NavMesh/Sound changes from lordloki, logic nodes changes if IzaZed wants to do his release notes here,
 and maybe other things.
