@@ -8,13 +8,13 @@ There is an experimental implementation of GPU skinning.
 
 ### **A) Deformation limitations:**
 
-- In 0.5.0 it will only support 1 Armature with 1 child mesh.
+- In 0.50 it will only support 1 Armature with 1 child mesh.
 
 - Deformation may differ a bit from CPU skinning version:
 
- > a) Preserve Volume option is not bundled in 0.5.0.
+ > a) Preserve Volume option is not bundled in 0.50.
 
- > b) Bone envelope is not supported in 0.5.0.
+ > b) Bone envelope is not supported in 0.50.
 
  > c) Influences (weights) are limited to 4 per vertex (CPU version has not weights limit):
       In practice it is not noticeable in most cases.
