@@ -2,7 +2,7 @@
 
 # *****GPU skinning:*****
 
-<img width="1918" height="848" alt="image" src="https://github.com/user-attachments/assets/3d58bd91-fde1-4e73-bd75-d2e8606caa07" />
+<img alt="image" src="https://github.com/user-attachments/assets/3d58bd91-fde1-4e73-bd75-d2e8606caa07" />
 
 There is an experimental implementation of GPU skinning.
 
