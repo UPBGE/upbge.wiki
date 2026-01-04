@@ -153,11 +153,15 @@ to the objects (with bge force fields enabled) falling on this Plane will take i
 
 # *****Steering Pathfollowing Actuator*****
 
+<img width="376" height="336" alt="image" src="https://github.com/user-attachments/assets/bd6cd6aa-03de-4380-b3e3-ac042142b29e" />
+
 Added path direction smoothing with lerp blending for steering act. It has been implemented smooth transitions between path changes using SLERP
 interpolation with configurable blend time for steering actuator (path following behaviour). 0.15 seconds by default, 0 seconds is the old
 behaviour.
 
 # *****Sound Actuator*****
+
+<img width="350" height="265" alt="image" src="https://github.com/user-attachments/assets/e79a6eca-b142-4e39-9ec1-18ccf0048d7e" />
 
 Added sound buffer option to Logic Bricks Sound Actuator. It basically adds an optional preload with RAM caching to avoid repeated decoding on
 play (off by default). It improves playing with repetitive small/medium sound files and it ensures replicas rebuffer correctly, proper freeing, and Python attribute to toggle preload behavior.
