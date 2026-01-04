@@ -1,6 +1,6 @@
 [[https://github.com/UPBGE/upbge/blob/upbge-v0.50-release/release/datafiles/splash.png|alt=]]
 
-# *****GPU skinning:*****
+# *****GPU skinning*****
 
 <img alt="image" src="https://github.com/user-attachments/assets/3d58bd91-fde1-4e73-bd75-d2e8606caa07" />
 
