@@ -30,6 +30,8 @@ This initial implementation was only integrated in bge pipeline and doesn't work
 
 # *****Fast AddObject*****
 
+<img width="343" height="249" alt="image" src="https://github.com/user-attachments/assets/f0b31826-80f3-42e0-adb2-8896aac74638" />
+
 A new option is added in Object properties tab named (in UI): UPBGE dupli base.
 
 It is a mechanism inspired from Blender DupliObject mechanism. It has been implemented with the help of AI.
