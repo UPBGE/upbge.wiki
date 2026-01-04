@@ -168,5 +168,14 @@ behaviour.
 Added sound buffer option to Logic Bricks Sound Actuator. It basically adds an optional preload with RAM caching to avoid repeated decoding on
 play (off by default). It improves playing with repetitive small/medium sound files and it ensures replicas rebuffer correctly, proper freeing, and Python attribute to toggle preload behavior.
 
-TODO: logic nodes changes if IzaZed wants to do his release notes here,
-and maybe other things.
+# *****Logic Nodes and uplogic python module*****
+
+A Project Management Tab was added.
+
+New nodes were added as the Move Widget node:
+
+<img alt="image" src="https://github.com/user-attachments/assets/06d41211-da83-49fc-acc6-cf84454f0953" />
+
+The Raycast node was re-implemented .
+
+Additionally, several fixes were done over the Curve Interpolation and Tween nodes, Sound nodes, Shader nodes and Console input issue.
