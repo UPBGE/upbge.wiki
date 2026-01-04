@@ -192,6 +192,6 @@ This tab allows you to quickly create a folder structure with infrastructure to 
 
 # *****And much more ....*****
 
-Besides all these UPBGE 0.50 specific features, there are also the features introduced in Blender between Blender 4.4.1 and Blender 5.0.1.
+Besides all these UPBGE 0.50 specific features, there are also the features introduced in Blender between Blender 4.4.1 and Blender 5.0.1. Check here: https://www.blender.org/download/releases/
 
 Enjoy it!!
