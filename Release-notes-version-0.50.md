@@ -189,3 +189,9 @@ This tab allows you to quickly create a folder structure with infrastructure to 
 - Fixed Tween Value node
 - Fixed 2D Filters for nodes
 - Fixed an issue in the console that resulted in an error at runtime (`'ConsoleLayout' object has no attribute 'input'`)
+
+# *****And much more ....*****
+
+Besides all these UPBGE 0.50 specific features, there are also the features introduced in Blender between Blender 4.4.1 and Blender 5.0.1.
+
+Enjoy it!!
