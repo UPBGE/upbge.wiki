@@ -10,7 +10,8 @@ Since Blender is using git lfs, there are some slight changes.
 
 ```
 git lfs install --force
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/UPBGE/upbge.git
+set GIT_LFS_SKIP_SMUDGE=1 
+git clone https://github.com/UPBGE/upbge.git
 cd upbge
 make update
 cd scripts/addons_core
@@ -25,7 +26,8 @@ make -j16
 ### Update your local upbge git repo:
 ```
 cd upbge
-GIT_LFS_SKIP_SMUDGE=1 git pull --rebase
+set GIT_LFS_SKIP_SMUDGE=1
+git pull --rebase
 make update
 git lfs fetch lfs-fallback
 cd scripts/addons_core
@@ -50,12 +52,14 @@ If it is not clean:
 
 To reset all changes in your local git repo (WARNING: it will delete all your local changes):
 ```
-GIT_LFS_SKIP_SMUDGE=1 git reset --hard
+set GIT_LFS_SKIP_SMUDGE=1
+git reset --hard
 ```
 If the above command fails to clean all folders, enter the folder then run the above command:
 ```
 cd folderName
-GIT_LFS_SKIP_SMUDGE=1 git reset --hard
+set GIT_LFS_SKIP_SMUDGE=1
+git reset --hard
 ```
 
 2. If the build fails:
@@ -98,7 +102,8 @@ git submodule foreach git pull --rebase origin master
 ```
 
 ```bat
-GIT_LFS_SKIP_SMUDGE=1 git submodule update --init --progress windows_x64
+set GIT_LFS_SKIP_SMUDGE=1
+git submodule update --init --progress windows_x64
 git -C windows_x64 lfs pull
 ```
 
