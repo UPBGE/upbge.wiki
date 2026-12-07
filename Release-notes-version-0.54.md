@@ -341,7 +341,8 @@ https://github.com/user-attachments/assets/306471ec-d336-4af9-a8a3-f8f9cf084db6
 
 *Explosion made of flipbook fire and smoke, sparks and dust, with soft particles against the ground.*
 
-<img width="1573" height="887" alt="03_campfire" src="https://github.com/user-attachments/assets/79aa1449-c72b-458c-9c34-fdfed116dc0d" />
+<img height="240" alt="03_campfire" src="https://github.com/user-attachments/assets/79aa1449-c72b-458c-9c34-fdfed116dc0d" />
+
 *Campfire: flipbook flames, rising smoke and embers lit by the scene.*
 
 <img height="240" alt="04_fire_showcase" src="https://github.com/user-attachments/assets/dfff8af9-e54a-42d1-be6f-56f6f31c94b9" />
