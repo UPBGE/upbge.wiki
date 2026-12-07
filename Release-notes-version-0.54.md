@@ -261,8 +261,14 @@ The branch is built on top of EEVEE-Game (up to motion blur and light probes) an
 
 *Two million GPU particles in four emitters, driven by game logic, at 2.7 ms per frame (profiler overlay of the player).*
 
-Videos: 
+### Videos
+
+**Two million GPU particles**
+
 https://github.com/user-attachments/assets/0a1694a7-4a2b-4753-96ab-f4aacac2fe15
+
+**Explosion**
+
 https://github.com/user-attachments/assets/306471ec-d336-4af9-a8a3-f8f9cf084db6
 
 ---
@@ -318,11 +324,11 @@ https://github.com/user-attachments/assets/306471ec-d336-4af9-a8a3-f8f9cf084db6
 <table>
 <tr>
 <td width="50%" valign="top">
-<img height="240" alt="05_emission_shapes" src="https://github.com/user-attachments/assets/9d5fc97c-c93c-4bc9-889a-d9b30332c6f9" /><br>
+<img width="100%" alt="05_emission_shapes" src="https://github.com/user-attachments/assets/9d5fc97c-c93c-4bc9-889a-d9b30332c6f9" /><br>
 <em>Cone, sphere shell, ring (GPU) and box shell (CPU) emitters.</em>
 </td>
 <td width="50%" valign="top">
-<img height="240" alt="09_prewarm_local_space_rate_over_distance" src="https://github.com/user-attachments/assets/7b72b59c-3f0a-4ede-a45f-e8fbe42bbaea" /><br>
+<img width="100%" alt="09_prewarm_local_space_rate_over_distance" src="https://github.com/user-attachments/assets/7b72b59c-3f0a-4ede-a45f-e8fbe42bbaea" /><br>
 <em>A prewarmed fountain that is already full on the first frame, a local-space ring that follows its moving emitter, and a comet with rate over distance that leaves no gaps at speed.</em>
 </td>
 </tr>
@@ -337,17 +343,26 @@ https://github.com/user-attachments/assets/306471ec-d336-4af9-a8a3-f8f9cf084db6
 - **Spherical normals**: billboard normals are bent into a dome so scene lights wrap around smoke and explosion sprites.
 - **Half Resolution Particles** (scene option, off by default): transparent particles are drawn at half resolution and composited back with a depth-aware upsample. 1080p benchmark scene (~950k particles): 12.2–13.0 ms → 8.6–10.3 ms.
 
-<img height="240" alt="02_explosion" src="https://github.com/user-attachments/assets/8a7c90d3-4bac-4fc7-b137-5dcdfc1fce4d" />
-
-*Explosion made of flipbook fire and smoke, sparks and dust, with soft particles against the ground.*
-
-<img height="240" alt="03_campfire" src="https://github.com/user-attachments/assets/79aa1449-c72b-458c-9c34-fdfed116dc0d" />
-
-*Campfire: flipbook flames, rising smoke and embers lit by the scene.*
-
-<img height="240" alt="04_fire_showcase" src="https://github.com/user-attachments/assets/dfff8af9-e54a-42d1-be6f-56f6f31c94b9" />
-
-*Three fire and smoke emitters with sparks.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="02_explosion" src="https://github.com/user-attachments/assets/8a7c90d3-4bac-4fc7-b137-5dcdfc1fce4d" /><br>
+<em>Explosion made of flipbook fire and smoke, sparks and dust, with soft particles against the ground.</em>
+</td>
+<td width="50%" valign="top">
+<img width="100%" alt="03_campfire" src="https://github.com/user-attachments/assets/79aa1449-c72b-458c-9c34-fdfed116dc0d" /><br>
+<em>Campfire: flipbook flames, rising smoke and embers lit by the scene.</em>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="04_fire_showcase" src="https://github.com/user-attachments/assets/dfff8af9-e54a-42d1-be6f-56f6f31c94b9" /><br>
+<em>Three fire and smoke emitters with sparks.</em>
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
+</table>
 
 ## Over-lifetime controls
 
@@ -355,9 +370,16 @@ https://github.com/user-attachments/assets/306471ec-d336-4af9-a8a3-f8f9cf084db6
 - **Size Curve** (Blender curve widget) and **Color / Alpha Ramp** (Blender color ramp) over the particle lifetime, baked into 64-sample lookup tables and rebaked only when the curve or ramp changes.
 - **Angular spin** with random variation.
 
-<img height="240" alt="06_size_curve_color_ramp" src="https://github.com/user-attachments/assets/419b44a7-42e1-438c-931c-041302b1728f" />
-
-*Three GPU emitters, each with its own size curve and color/alpha ramp over the lifetime.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="06_size_curve_color_ramp" src="https://github.com/user-attachments/assets/419b44a7-42e1-438c-931c-041302b1728f" /><br>
+<em>Three GPU emitters, each with its own size curve and color/alpha ramp over the lifetime.</em>
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
+</table>
 
 ## Forces and motion
 
@@ -367,13 +389,18 @@ https://github.com/user-attachments/assets/306471ec-d336-4af9-a8a3-f8f9cf084db6
 - **Mesh morphing / target attraction**: particles are pulled by a damped spring toward points spread over a target mesh (4096-point table that follows the target's transform), for mesh-to-mesh morphs, holograms or disintegration and reassembly effects.
 - Gravity, drag, damping and Brownian motion.
 
-<img height="240" alt="07_vector_fields" src="https://github.com/user-attachments/assets/2190a4c1-d23a-45ea-bbb5-76681af43944" />
-
-*Procedural vector fields: Tornado Vortex, Torus Flow and 3D Curl Noise.*
-
-<img height="240" alt="08_mesh_morph" src="https://github.com/user-attachments/assets/9c573e81-42aa-4a35-9aa9-f8306ecd66b6" />
-
-*32k GPU particles pulled toward the surface of a target mesh.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="07_vector_fields" src="https://github.com/user-attachments/assets/2190a4c1-d23a-45ea-bbb5-76681af43944" /><br>
+<em>Procedural vector fields: Tornado Vortex, Torus Flow and 3D Curl Noise.</em>
+</td>
+<td width="50%" valign="top">
+<img width="100%" alt="08_mesh_morph" src="https://github.com/user-attachments/assets/9c573e81-42aa-4a35-9aa9-f8306ecd66b6" /><br>
+<em>32k GPU particles pulled toward the surface of a target mesh.</em>
+</td>
+</tr>
+</table>
 
 ## Collisions
 
@@ -387,13 +414,18 @@ https://github.com/user-attachments/assets/306471ec-d336-4af9-a8a3-f8f9cf084db6
 
 Responses: **Bounce** (restitution and friction), **Stick** and **Kill**.
 
-<img height="240" alt="10_analytic_3d_colliders" src="https://github.com/user-attachments/assets/a8240274-e975-484b-878f-e1b2c47e0d8e" />
-
-*Particles bouncing off a tilted box, a sphere and a cylinder, with sparks spawned on collision by a sub-emitter.*
-
-<img height="240" alt="11_mesh_sdf_collisions" src="https://github.com/user-attachments/assets/33d3f216-13c8-4829-b863-d034366a1781" />
-
-*Particles colliding with a mesh through its baked signed distance field.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="10_analytic_3d_colliders" src="https://github.com/user-attachments/assets/a8240274-e975-484b-878f-e1b2c47e0d8e" /><br>
+<em>Particles bouncing off a tilted box, a sphere and a cylinder, with sparks spawned on collision by a sub-emitter.</em>
+</td>
+<td width="50%" valign="top">
+<img width="100%" alt="11_mesh_sdf_collisions" src="https://github.com/user-attachments/assets/33d3f216-13c8-4829-b863-d034366a1781" /><br>
+<em>Particles colliding with a mesh through its baked signed distance field.</em>
+</td>
+</tr>
+</table>
 
 ## Sub-emitters
 
@@ -401,9 +433,16 @@ Responses: **Bounce** (restitution and friction), **Stick** and **Kill**.
 - GPU → GPU sub-emitters run entirely on the GPU in the same frame (no readback); CPU and Mixed emitters work as well.
 - Collision events fire only on real impacts, not on particles resting on or stuck to a collider.
 
-<img height="240" alt="12_fireworks_trails_subemitters" src="https://github.com/user-attachments/assets/66f1455f-382e-4946-93ea-27682056b70d" />
-
-*Fireworks: each rocket spawns a burst when it dies, and every spark draws a ribbon trail.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="12_fireworks_trails_subemitters" src="https://github.com/user-attachments/assets/66f1455f-382e-4946-93ea-27682056b70d" /><br>
+<em>Fireworks: each rocket spawns a burst when it dies, and every spark draws a ribbon trail.</em>
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
+</table>
 
 ## Ribbon trails
 
@@ -411,9 +450,16 @@ Responses: **Bounce** (restitution and friction), **Stick** and **Kill**.
 - Trail UVs run head-to-tail and across the width, so any EEVEE-Game material can be used. Works with soft particles, sorting and shadows.
 - Stored in a ring buffer: one or two writes per particle per step. Zero cost when disabled.
 
-<img height="240" alt="13_ribbon_trails_lightsabers" src="https://github.com/user-attachments/assets/4ffbc211-ccc8-491c-916e-c9a9dd2556d0" />
-
-*Wide ribbon trails following two swinging blades.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="13_ribbon_trails_lightsabers" src="https://github.com/user-attachments/assets/4ffbc211-ccc8-491c-916e-c9a9dd2556d0" /><br>
+<em>Wide ribbon trails following two swinging blades.</em>
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
+</table>
 
 ## Flipbooks and optical flow
 
@@ -421,9 +467,16 @@ Responses: **Bounce** (restitution and friction), **Stick** and **Kill**.
 - **Setup Flipbook Material** operator: builds an HDR-aware material with frame blending, optional optical-flow warping, *Clamp Tile UV* and a tile margin.
 - **Bake Optical Flow** operator: computes motion vectors between flipbook frames (coarse-to-fine Horn–Schunck) for smooth, warped frame interpolation. Reads a 2048² atlas in about 0.01 s.
 
-<img height="240" alt="15_flipbook_optical_flow" src="https://github.com/user-attachments/assets/b72d3d0f-b407-4c62-95e7-2786dd69d4d4" />
-
-*Explosion from a 5×5 HDR flipbook, interpolated between frames with an optical-flow map.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="15_flipbook_optical_flow" src="https://github.com/user-attachments/assets/b72d3d0f-b407-4c62-95e7-2786dd69d4d4" /><br>
+<em>Explosion from a 5×5 HDR flipbook, interpolated between frames with an optical-flow map.</em>
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
+</table>
 
 ## Transparency sorting
 
@@ -431,9 +484,16 @@ Responses: **Bounce** (restitution and friction), **Stick** and **Kill**.
 - **GPU radix sort** (3 passes of 8 bits, only over the alive particles) and a parallel CPU radix sort.
 - **Global multi-emitter sorting**: when two or more sorted transparent emitters overlap, their particles are split into depth slices and interleaved correctly. The number of slices is set by *Global Sort Slices* (16 to 512, default 64), and it costs nothing with fewer than two sorted emitters.
 
-<img height="240" alt="14_global_sorting" src="https://github.com/user-attachments/assets/72fb525b-c6e5-4a68-9e86-f1657a5f6e55" />
-
-*Three overlapping sorted transparent emitters drawn in the right order across emitters.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="14_global_sorting" src="https://github.com/user-attachments/assets/72fb525b-c6e5-4a68-9e86-f1657a5f6e55" /><br>
+<em>Three overlapping sorted transparent emitters drawn in the right order across emitters.</em>
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
+</table>
 
 ## Shadows
 
@@ -441,9 +501,16 @@ Responses: **Bounce** (restitution and friction), **Stick** and **Kill**.
 - Billboards receive shadows at the particle centre, so overlapping sprites do not cut each other with hard shadow lines; mesh particles keep per-pixel shadows.
 - Only the sun cascades and light tiles that an emitter actually reaches are redrawn, using a bound computed from speed, lifetime, gravity, size and shape.
 
-<img height="240" alt="16_particle_shadows" src="https://github.com/user-attachments/assets/f70fdfa1-8c3f-4c80-a470-aabc1102ee1e" />
-
-*The explosion smoke casts shadows on the ground, while sparks collide with the depth buffer.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<img width="100%" alt="16_particle_shadows" src="https://github.com/user-attachments/assets/f70fdfa1-8c3f-4c80-a470-aabc1102ee1e" /><br>
+<em>The explosion smoke casts shadows on the ground, while sparks collide with the depth buffer.</em>
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
+</table>
 
 ## Python API
 
