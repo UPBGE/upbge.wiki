@@ -249,4 +249,231 @@ A mesh flagged as a decal (*Object Properties → Decal*) projects its first mat
 - Transparent (forward) surfaces always use 3×3 PCF, without soft shadows.
 - DDGI shows slight stair-stepping at floor/wall contacts.
 - Radiosity uploads the whole patch buffer on each update (~0.8 ms in the city scene).
-- GPU particles live on a separate branch (`eevee-game-particulas`).
+
+
+# EEVEE-Game Particles — Experimental
+
+The `eevee-game-particles` branch adds a **real-time particle system for the game engine** to UPBGE, rendered by EEVEE-Game. Particles are set up from Blender's usual particle system and simulated on the **CPU**, on the **GPU** (compute shaders, no readback) or in a **Mixed** mode where game logic spawns them and the GPU simulates them.
+
+The branch is built on top of EEVEE-Game (up to motion blur and light probes) and adds 73 particle commits.
+
+![Two million GPU particles](<img width="787" height="443" alt="01_two_million_gpu_particles" src="https://github.com/user-attachments/assets/f30cdee2-7731-402d-aee3-669cc95f4fa6" />)
+*Two million GPU particles in four emitters, driven by game logic, at 2.7 ms per frame (profiler overlay of the player).*
+
+Videos: [two million GPU particles](https://github.com/user-attachments/assets/0a1694a7-4a2b-4753-96ab-f4aacac2fe15) · [explosion](https://github.com/user-attachments/assets/306471ec-d336-4af9-a8a3-f8f9cf084db6)
+
+---
+
+## Contents
+
+- [Setup](#setup)
+- [Simulation backends](#simulation-backends)
+- [Emission](#emission)
+- [Rendering](#rendering)
+- [Over-lifetime controls](#over-lifetime-controls)
+- [Forces and motion](#forces-and-motion)
+- [Collisions](#collisions)
+- [Sub-emitters](#sub-emitters)
+- [Ribbon trails](#ribbon-trails)
+- [Flipbooks and optical flow](#flipbooks-and-optical-flow)
+- [Transparency sorting](#transparency-sorting)
+- [Shadows](#shadows)
+- [Python API](#python-api)
+- [Performance](#performance)
+- [Fixes](#fixes)
+- [Limitations](#limitations)
+
+---
+
+## Setup
+
+- New **Game Engine** panel in *Particle Properties*, shown when the render engine is EEVEE Game.
+- Settings are stored in `ParticleSettings.game` (`ParticleGameSettings`) with versioning, so existing files load with sensible defaults.
+- Main settings: simulation mode, emission mode, billboard alignment, capacity, seed and culling distance.
+- Capacity is capped at **4,194,304 particles per emitter** (2²²; the UI slider goes up to 2M). Older files or large counts are clamped with a warning.
+- The viewport and F12 show a static preview of GPU emitters that follows the object when it moves or is edited.
+
+## Simulation backends
+
+| Mode | Where particles are spawned | Where they are simulated | Typical use |
+|---|---|---|---|
+| **CPU** | CPU | CPU (SIMD: SSE / AVX2, multithreaded) | Gameplay particles, Bullet collisions |
+| **GPU** | GPU | GPU compute, indirect draw, zero readback | Large effects (hundreds of thousands to millions of particles) |
+| **Mixed** | Game logic / Python (`burst()` with explicit positions and velocities) | GPU compute | Logic-driven effects at GPU scale |
+
+- The GPU backend recycles dead particles through a dead list, double-buffers the alive lists and sizes the simulation dispatch on the GPU (indirect dispatch: idle emitters cost zero workgroups).
+- Behaviour matches between CPU and GPU (forces, colliders, Brownian motion, damping, emission shapes).
+- **Local Space** simulation: particles live in emitter space and follow the object, while gravity, force fields and colliders are still evaluated in world space.
+- **Prewarm**: one full cycle (or a custom time) is simulated at start, so fountains, smoke, fire or rain are already in a steady state on the first frame.
+
+## Emission
+
+- **Emission shapes**: Mesh (surface or volume, from baked tables), **Point, Sphere, Cone, Ring and Box**, with an option to emit from the shell only, inner radius, angle, length and box size.
+- **Rate over Distance**: particles per metre of emitter movement, interpolated along the motion segment so there are no gaps at high speed.
+- Owner velocity inheritance.
+
+![Emission shapes](<img width="1280" height="720" alt="05_emission_shapes" src="https://github.com/user-attachments/assets/9d5fc97c-c93c-4bc9-889a-d9b30332c6f9" />)
+*Cone, sphere shell, ring (GPU) and box shell (CPU) emitters.*
+
+![Prewarm, local space and rate over distance](images/09_prewarm_local_space_rate_over_distance.png)
+*A prewarmed fountain that is already full on the first frame, a local-space ring that follows its moving emitter, and a comet with rate over distance that leaves no gaps at speed.*
+
+## Rendering
+
+- **Billboards** aligned to the view, the velocity or the Z axis, drawn with GPU indirect instancing.
+- **Mesh instancing**: objects and collections (*Render As: Object / Collection*) in the deferred opaque passes and the forward transparent pass, with per-particle **motion vectors** (motion blur, TAA, FSR).
+- **Particle Info node** supported in EEVEE-Game materials: `Age`, `Lifetime`, `Random`, `Size`, `Location`, `Velocity`.
+- **Soft particles**: transparent particles fade against the opaque depth instead of clipping hard into the ground and walls.
+- **Spherical normals**: billboard normals are bent into a dome so scene lights wrap around smoke and explosion sprites.
+- **Half Resolution Particles** (scene option, off by default): transparent particles are drawn at half resolution and composited back with a depth-aware upsample. 1080p benchmark scene (~950k particles): 12.2–13.0 ms → 8.6–10.3 ms.
+
+![Explosion](<img width="1573" height="887" alt="02_explosion" src="https://github.com/user-attachments/assets/8a7c90d3-4bac-4fc7-b137-5dcdfc1fce4d" />)
+*Explosion made of flipbook fire and smoke, sparks and dust, with soft particles against the ground.*
+
+![Campfire](<img width="1573" height="887" alt="03_campfire" src="https://github.com/user-attachments/assets/79aa1449-c72b-458c-9c34-fdfed116dc0d" />)
+*Campfire: flipbook flames, rising smoke and embers lit by the scene.*
+
+![Fire showcase](<img width="787" height="443" alt="04_fire_showcase" src="https://github.com/user-attachments/assets/dfff8af9-e54a-42d1-be6f-56f6f31c94b9" />)
+*Three fire and smoke emitters with sparks.*
+
+## Over-lifetime controls
+
+- **Size over life** (start / end).
+- **Size Curve** (Blender curve widget) and **Color / Alpha Ramp** (Blender color ramp) over the particle lifetime, baked into 64-sample lookup tables and rebaked only when the curve or ramp changes.
+- **Angular spin** with random variation.
+
+![Size curve and color ramp](<img width="1280" height="720" alt="06_size_curve_color_ramp" src="https://github.com/user-attachments/assets/419b44a7-42e1-438c-931c-041302b1728f" />)
+*Three GPU emitters, each with its own size curve and color/alpha ramp over the lifetime.*
+
+## Forces and motion
+
+- **Scene force fields** in real time: **Wind, Force, Vortex, Turbulence and Drag** (up to 16 active fields), with falloff, min/max distance, effector collection and per-type effector weights.
+- **Emitter turbulence**: coherent 3D curl noise (strength and scale).
+- **3D vector fields**: procedural **Curl Noise, Tornado Vortex, Torus Flow and 3D Wave Lattice**, or loaded from an **`.fga` file**. Used as an additive force or as velocity relaxation (*Tightness*), with bounds and resolution settings.
+- **Mesh morphing / target attraction**: particles are pulled by a damped spring toward points spread over a target mesh (4096-point table that follows the target's transform), for mesh-to-mesh morphs, holograms or disintegration and reassembly effects.
+- Gravity, drag, damping and Brownian motion.
+
+![Vector fields](<img width="1280" height="720" alt="07_vector_fields" src="https://github.com/user-attachments/assets/2190a4c1-d23a-45ea-bbb5-76681af43944" />)
+*Procedural vector fields: Tornado Vortex, Torus Flow and 3D Curl Noise.*
+
+![Mesh morph](<img width="1280" height="720" alt="08_mesh_morph" src="https://github.com/user-attachments/assets/9c573e81-42aa-4a35-9aa9-f8306ecd66b6" />)
+*32k GPU particles pulled toward the surface of a target mesh.*
+
+## Collisions
+
+| Collision mode | Backends | Description |
+|---|---|---|
+| **Bullet** | CPU | Ray casts against the physics world with a per-frame ray budget and collision group filtering |
+| **Depth Buffer** | GPU / Mixed | Collides against the previous frame's depth with reconstructed normals, at no CPU cost |
+| **Scene 3D** | CPU / GPU / Mixed | Analytic colliders from objects with *Collision* physics: **box (OBB), sphere, plane and cylinder** (up to 32), also off-screen |
+| **Depth + 3D** | GPU / Mixed | Both of the above |
+| **Mesh SDF** | CPU / GPU / Mixed | A signed distance field baked from any static mesh (resolution 16–64), following the collider's transform; can be combined with the other modes |
+
+Responses: **Bounce** (restitution and friction), **Stick** and **Kill**.
+
+![Analytic 3D colliders](<img width="1280" height="720" alt="10_analytic_3d_colliders" src="https://github.com/user-attachments/assets/a8240274-e975-484b-878f-e1b2c47e0d8e" />)
+*Particles bouncing off a tilted box, a sphere and a cylinder, with sparks spawned on collision by a sub-emitter.*
+
+![Mesh SDF collisions](<img width="1280" height="720" alt="11_mesh_sdf_collisions" src="https://github.com/user-attachments/assets/33d3f216-13c8-4829-b863-d034366a1781" />)
+*Particles colliding with a mesh through its baked signed distance field.*
+
+## Sub-emitters
+
+- A particle can trigger a burst in another emitter **On Death**, **On Collision** or both, with a count (1–64) and optional velocity inheritance.
+- GPU → GPU sub-emitters run entirely on the GPU in the same frame (no readback); CPU and Mixed emitters work as well.
+- Collision events fire only on real impacts, not on particles resting on or stuck to a collider.
+
+![Fireworks with trails and sub-emitters](<img width="787" height="443" alt="12_fireworks_trails_subemitters" src="https://github.com/user-attachments/assets/66f1455f-382e-4946-93ea-27682056b70d" />)
+*Fireworks: each rocket spawns a burst when it dies, and every spark draws a ribbon trail.*
+
+## Ribbon trails
+
+- Continuous **camera-facing ribbon trails** of 2 to 32 segments per particle on CPU, GPU and Mixed emitters, with width, taper and minimum segment distance.
+- Trail UVs run head-to-tail and across the width, so any EEVEE-Game material can be used. Works with soft particles, sorting and shadows.
+- Stored in a ring buffer: one or two writes per particle per step. Zero cost when disabled.
+
+![Ribbon trails](<img width="1280" height="720" alt="13_ribbon_trails_lightsabers" src="https://github.com/user-attachments/assets/4ffbc211-ccc8-491c-916e-c9a9dd2556d0" />)
+*Wide ribbon trails following two swinging blades.*
+
+## Flipbooks and optical flow
+
+- Flipbook grid settings and frame blending for animated sprite sheets.
+- **Setup Flipbook Material** operator: builds an HDR-aware material with frame blending, optional optical-flow warping, *Clamp Tile UV* and a tile margin.
+- **Bake Optical Flow** operator: computes motion vectors between flipbook frames (coarse-to-fine Horn–Schunck) for smooth, warped frame interpolation. Reads a 2048² atlas in about 0.01 s.
+
+![Flipbook with optical flow](<img width="1573" height="887" alt="15_flipbook_optical_flow" src="https://github.com/user-attachments/assets/b72d3d0f-b407-4c62-95e7-2786dd69d4d4" />)
+*Explosion from a 5×5 HDR flipbook, interpolated between frames with an optical-flow map.*
+
+## Transparency sorting
+
+- Per-material **Particle Sort** option for back-to-front sorting of transparent particles.
+- **GPU radix sort** (3 passes of 8 bits, only over the alive particles) and a parallel CPU radix sort.
+- **Global multi-emitter sorting**: when two or more sorted transparent emitters overlap, their particles are split into depth slices and interleaved correctly. The number of slices is set by *Global Sort Slices* (16 to 512, default 64), and it costs nothing with fewer than two sorted emitters.
+
+![Global sorting](<img width="1280" height="720" alt="14_global_sorting" src="https://github.com/user-attachments/assets/72fb525b-c6e5-4a68-9e86-f1657a5f6e55" />)
+*Three overlapping sorted transparent emitters drawn in the right order across emitters.*
+
+## Shadows
+
+- Transparent billboard emitters with **Cast Shadow** project shadows from smoke and clouds onto the scene.
+- Billboards receive shadows at the particle centre, so overlapping sprites do not cut each other with hard shadow lines; mesh particles keep per-pixel shadows.
+- Only the sun cascades and light tiles that an emitter actually reaches are redrawn, using a bound computed from speed, lifetime, gravity, size and shape.
+
+![Particle shadows](<img width="1573" height="887" alt="16_particle_shadows" src="https://github.com/user-attachments/assets/f70fdfa1-8c3f-4c80-a470-aabc1102ee1e" />)
+*The explosion smoke casts shadows on the ground, while sparks collide with the depth buffer.*
+
+## Python API
+
+`KX_GameObject.particleEmitters` returns the emitters of an object:
+
+| Member | Description |
+|---|---|
+| `burst(count)` | Spawn a burst |
+| `burst(count, position, velocity)` | Spawn particles at explicit world-space positions and velocities (CPU, Mixed and GPU) |
+| `clear()` | Remove all live particles |
+| `active` | Enable or disable emission |
+| `rate` | Emission rate |
+| `mode` | Simulation mode, read-only: `"CPU"`, `"GPU"` or `"MIXED"` |
+| `count` | Number of live particles, read-only |
+
+Emitters work on objects added with `addObject()` (each copy gets its own emitters) and are detached safely when their object is removed.
+
+## Performance
+
+Measured with the branch's benchmark scenes (GTX 1660, 1280×720 unless noted):
+
+| Scenario | Before | After |
+|---|---|---|
+| CPU, ~96k particles, 4 force fields, turbulence, 8 colliders: particle step | 47.5 ms | **5.2 ms** |
+| Same scene, frame time | 51.7 ms | **9.5 ms** |
+| GPU, two sorted emitters of 375k capacity, frame time | 13.0 ms (bitonic sort) | **~7 ms** (radix sort; unsorted: 4.4 ms) |
+| GPU, ~950k transparent particles at 1920×1080 | 12.2–13.0 ms | **8.6–10.3 ms** (half resolution) |
+
+Other optimizations:
+- Force fields and colliders are preloaded into GPU shared memory, and a single collider buffer is shared by all emitters.
+- Workgroup-level atomics in the simulation, and barriers batched across emitters.
+- Vector fields and SDFs stored as RGBA16F 3D textures.
+- GPU prewarm runs in a single submit.
+- CPU emitters with dupli instances are simulated once per frame.
+
+## Fixes
+
+- Particle buffers no longer overwrite the draw manager's object matrices (wrong slot binding, also invalid on Vulkan), and the trail buffer stays within the SSBO limit of common GL drivers.
+- Local-space emitters use the right object matrix.
+- Emitters on objects copied with `addObject()` no longer double free or stay silent.
+- Owner velocity and rate over distance work in Mixed mode and after `burst()`.
+- GPU and Mixed emitters apply *Damping*; CPU Brownian motion matches the GPU backend and Blender.
+- CPU trails stay attached to their particles during prewarm.
+- Sorted local-space CPU particles are ordered in view space.
+- Sorted emitters refresh their shadows correctly.
+- Two particle systems sharing the same settings on one object are kept apart.
+- Each CPU particle keeps the same morph target point for its whole life.
+- The flipbook operators find the flipbook and flow images by node name.
+- GPU particle buffers reset when a new game session starts.
+- A one-time warning is printed when colliders (above 32) or sub-emitter events (above 256 per step) are dropped.
+
+## Limitations
+
+- Half-resolution particles are drawn after the other transparent objects, not sorted together with them.
+- Dupli-instance replicas share the runtime state of their source object.
+- Up to 16 scene force fields and 32 analytic colliders per scene.
