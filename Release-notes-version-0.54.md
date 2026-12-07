@@ -71,8 +71,14 @@ HWTAA and FSR offer the same quality levels (from *Native* to *Performance*).
 
 Support for **volume probes** (irradiance grids baked with *Bake Light Caches*, loaded into the same atlas with the same biases as EEVEE, with grid nesting and noise-free blending at the borders) and **sphere probes** for reflections.
 
-![Volume probe (left) and sphere probe with reflections (right)](images/01_light_probes_volume_sphere.png)
-*Volume probe (left) and sphere probe with reflections (right).*
+<table>
+<tr>
+<td valign="top">
+<img height="240" alt="01_light_probes_volume_sphere" src="https://github.com/user-attachments/assets/eb038d48-9200-4f64-9274-d6c8eec23cae" /><br>
+<em>Volume probe (left) and sphere probe with reflections (right).</em>
+</td>
+</tr>
+</table>
 
 ## Global illumination
 
@@ -89,7 +95,14 @@ New **Global Illumination** panel with a single method selector:
 
 The header checkbox turns all indirect diffuse lighting off (world and probe specular is kept).
 
-![Global Illumination panel](images/06_ui_global_illumination_panel.png)
+<table>
+<tr>
+<td valign="top">
+<img width="100%" alt="06_ui_global_illumination_panel" src="https://github.com/user-attachments/assets/c5b26faa-15dd-4809-9cee-19abbeb5415c" /><br>
+<em>The Global Illumination panel with the Radiosity + SSGI method.</em>
+</td>
+</tr>
+</table>
 
 ### Patch radiosity (recommended)
 
@@ -105,22 +118,40 @@ The header checkbox turns all indirect diffuse lighting off (world and probe spe
 - **3 cascades** (doubling spacing), staggered refresh of one cascade per frame and alternating visibility blending keep the cost down (~8 ms in the city scene, the same as before cascades).
 - F12 fully converges before writing the image.
 
-![DDGI before and after cascades](images/02_ddgi_cascades_before_after.png)
-*DDGI without cascades (left) and with cascades (right): the blotches on the ground are gone.*
-
-![DDGI vs Radiosity](images/03_gi_ddgi_vs_radiosity.png)
-*The same room with DDGI (left) and Radiosity (right).*
+<table>
+<tr>
+<td valign="top">
+<img height="240" alt="02_ddgi_cascades_before_after" src="https://github.com/user-attachments/assets/1fb7c615-8203-4bec-9435-d1a28104d3c1" /><br>
+<em>DDGI without cascades (left) and with cascades (right): the blotches on the ground are gone.</em>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img height="240" alt="03_gi_ddgi_vs_radiosity" src="https://github.com/user-attachments/assets/c78e06eb-706c-4c0c-9545-769a974cc4de" /><br>
+<em>The same room with DDGI (left) and Radiosity (right).</em>
+</td>
+</tr>
+</table>
 
 ### SSGI
 
 - Rewritten: rays that hit replace the world light they occlude, radiance is reprojected with the previous camera, misses fall back to the world, and fireflies are clamped.
 - **Temporal accumulation** at half resolution with depth-based rejection; the noise rotates every frame. F12 accumulates up to 64 samples.
 
-![SSGI without and with temporal accumulation](images/04_ssgi_temporal_accumulation.png)
-*SSGI without temporal accumulation (top) and with it (bottom).*
-
-![GI modes](images/05_gi_modes_comparison.png)
-*Radiosity + SSGI, Radiosity only, and GI disabled.*
+<table>
+<tr>
+<td valign="top">
+<img height="240" alt="04_ssgi_temporal_accumulation" src="https://github.com/user-attachments/assets/bc253361-2c04-4a7b-8d49-7b510a8dd75b" /><br>
+<em>SSGI without temporal accumulation (top) and with it (bottom).</em>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img width="100%" alt="05_gi_modes_comparison" src="https://github.com/user-attachments/assets/65817040-b219-4895-b19b-a09e51342d7f" /><br>
+<em>Radiosity + SSGI, Radiosity only, and GI disabled.</em>
+</td>
+</tr>
+</table>
 
 ## Reflections and ambient occlusion
 
@@ -137,9 +168,18 @@ The header checkbox turns all indirect diffuse lighting off (world and probe spe
 - **PCSS soft shadows** for the sun and local lights, with an exact perspective receiver plane and a 5×5 bilateral denoise.
 - **Contact shadows** (depth buffer march) for the sun and local lights.
 
-![PCF shadows](images/07_shadows_pcf_hard.png)
-![PCSS shadows with contact shadows](images/08_shadows_pcss_contact.png)
-*PCF (top) vs PCSS + contact shadows (bottom): the penumbra widens with the distance to the caster.*
+<table>
+<tr>
+<td valign="top">
+<img height="240" alt="07_shadows_pcf_hard" src="https://github.com/user-attachments/assets/927b3177-7753-4790-86cb-791762a9c97d" /><br>
+<em>PCF.</em>
+</td>
+<td valign="top">
+<img height="240" alt="08_shadows_pcss_contact" src="https://github.com/user-attachments/assets/ed660415-37a8-4c7d-a234-c0253951ab66" /><br>
+<em>PCSS + contact shadows: the penumbra widens with the distance to the caster.</em>
+</td>
+</tr>
+</table>
 
 ### Per-light filter
 
@@ -152,8 +192,14 @@ Each light (and the world sun) picks its own filter, quality (Low / Medium / Hig
 | **Variance (PCSS + EVSM)** | Mipmapped EVSM moments, noise-free; map size 1024 / 2048 / 4096; correct reads across cubemap face seams |
 | **Raytraced (PCSS + Raytrace)** | Rays only on penumbra pixels, against a software BVH |
 
-![Per-light shadow filters](images/09_shadow_filters_per_light.png)
-*A point light with the four filters: Hard, Sampled, Variance and Raytraced.*
+<table>
+<tr>
+<td valign="top">
+<img height="240" alt="09_shadow_filters_per_light" src="https://github.com/user-attachments/assets/4a4054bf-b94f-4fb2-b1ef-0b73d4f7936e" /><br>
+<em>A point light with the four filters: Hard, Sampled, Variance and Raytraced.</em>
+</td>
+</tr>
+</table>
 
 ### Ray traced shadows
 
@@ -161,14 +207,24 @@ Each light (and the world sun) picks its own filter, quality (Low / Medium / Hig
 - **Deforming and skinned meshes**: the BVH is refitted on the GPU every frame; with GPU skinning it reads the deformed positions straight from the batch cache.
 - Local light soft shadows run in their own compute pass (up to 8 shadowed lights per tile) with their own denoise.
 
-![Sun Sampled vs Raytraced](images/10_shadows_sun_sampled_vs_raytraced.png)
-*Sun with the Sampled filter (top) and Raytraced (bottom).*
-
-![Skinned mesh with ray traced shadows](images/11_shadows_raytraced_skinned_mesh.png)
-*An animated skinned mesh casting a ray traced shadow.*
-
-![Ray traced local lights](images/12_shadows_local_lights_raytraced.png)
-*Spot light (left) and area light (right) with ray traced shadows.*
+<table>
+<tr>
+<td valign="top">
+<img height="240" alt="10_shadows_sun_sampled_vs_raytraced" src="https://github.com/user-attachments/assets/84856de5-a667-4e21-811f-e6658822bbc6" /><br>
+<em>Sun with the Sampled filter (top) and Raytraced (bottom).</em>
+</td>
+<td valign="top">
+<img height="240" alt="11_shadows_raytraced_skinned_mesh" src="https://github.com/user-attachments/assets/1ac60287-429d-43b3-903b-e4848528ea5c" /><br>
+<em>An animated skinned mesh casting a ray traced shadow.</em>
+</td>
+</tr>
+<tr>
+<td valign="top" colspan="2">
+<img height="240" alt="12_shadows_local_lights_raytraced" src="https://github.com/user-attachments/assets/a2bf9ab7-1c29-4bd0-9404-1a1dc392b09c" /><br>
+<em>Spot light (left) and area light (right) with ray traced shadows.</em>
+</td>
+</tr>
+</table>
 
 ## Transparency, hair and materials
 
@@ -192,11 +248,20 @@ Each light (and the world sun) picks its own filter, quality (Low / Medium / Hig
 - Histogram metered after depth of field and before AA, targeting 18% middle grey, with `Min` / `Max` limits in stops and independent speed-up / speed-down rates.
 - Hybrid adaptation (linear far from the target, exponential near it) and a 0.5 s instant warm-up when the game starts.
 
-![Manual vs automatic exposure](images/13_auto_exposure_manual_vs_auto.png)
-*Lights ×0.05, ×1 and ×20: manual exposure (top) and automatic (bottom).*
-
-![Adaptation curve](images/14_auto_exposure_adaptation_chart.png)
-*Mean brightness in the player when lights are multiplied by 1000 and back: Manual (grey) vs Auto (blue).*
+<table>
+<tr>
+<td valign="top">
+<img height="240" alt="13_auto_exposure_manual_vs_auto" src="https://github.com/user-attachments/assets/fc9420e1-4140-403e-9ea5-48d43394c4c9" /><br>
+<em>Lights ×0.05, ×1 and ×20: manual exposure (top) and automatic (bottom).</em>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img height="240" alt="14_auto_exposure_adaptation_chart" src="https://github.com/user-attachments/assets/579b6c43-dff5-47fd-83a9-83211a838287" /><br>
+<em>Mean brightness in the player when lights are multiplied by 1000 and back: Manual (grey) vs Auto (blue).</em>
+</td>
+</tr>
+</table>
 
 ### Bokeh depth of field
 
@@ -205,11 +270,20 @@ Each light (and the world sun) picks its own filter, quality (Low / Medium / Hig
 - Energy-conserving: bright spots produce bokeh shapes at the correct brightness.
 - Cost: ~0.35 ms at 720p, ~0.8 ms at 1080p.
 
-![Bokeh DoF: EEVEE-Game vs EEVEE](images/15_dof_bokeh_vs_eevee.png)
-*EEVEE-Game (left) and EEVEE (right): circular, 6 blades at 15°, and anamorphic ratio 2.*
-
-![Hexagonal bokeh detail](images/16_dof_bokeh_hexagonal_detail.png)
-*6-blade bokeh detail: EEVEE-Game (left) and EEVEE (right).*
+<table>
+<tr>
+<td valign="top">
+<img height="240" alt="15_dof_bokeh_vs_eevee" src="https://github.com/user-attachments/assets/5baacc12-8afa-44a6-a850-a84ebb431e3b" /><br>
+<em>EEVEE-Game (left) and EEVEE (right): circular, 6 blades at 15°, and anamorphic ratio 2.</em>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img width="100%" alt="16_dof_bokeh_hexagonal_detail" src="https://github.com/user-attachments/assets/3deb04db-2594-44c0-b322-8578e5a586d5" /><br>
+<em>6-blade bokeh detail: EEVEE-Game (left) and EEVEE (right).</em>
+</td>
+</tr>
+</table>
 
 ### Other effects
 
@@ -225,10 +299,18 @@ A mesh flagged as a decal (*Object Properties → Decal*) projects its first mat
 - Settings: **Opacity**, **Max Angle**, **Depth Fade**, and what it affects: **Color, Normal, Roughness, Emission**.
 - Works with the camera inside the box. Decals cast no shadows.
 
-![Decals in game](images/17_decals_in_game.png)
-*Decals on the wall, the floor and a sphere in the player.*
-
-![Decal panel](images/18_ui_decal_panel.png)
+<table>
+<tr>
+<td valign="top">
+<img height="240" alt="17_decals_in_game" src="https://github.com/user-attachments/assets/a6069ecb-b354-48e2-9a5a-f1a0eae4cad9" /><br>
+<em>Decals on the wall, the floor and a sphere in the player.</em>
+</td>
+<td valign="top">
+<img height="240" alt="18_ui_decal_panel" src="https://github.com/user-attachments/assets/eaa9c5a4-5f09-48ad-a65f-a666b9e763d4" /><br>
+<em>The Decal panel in the object properties.</em>
+</td>
+</tr>
+</table>
 
 ## User interface
 
@@ -249,7 +331,6 @@ A mesh flagged as a decal (*Object Properties → Decal*) projects its first mat
 - Transparent (forward) surfaces always use 3×3 PCF, without soft shadows.
 - DDGI shows slight stair-stepping at floor/wall contacts.
 - Radiosity uploads the whole patch buffer on each update (~0.8 ms in the city scene).
-
 
 # EEVEE-Game Particles — Experimental
 
