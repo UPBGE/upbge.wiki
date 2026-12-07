@@ -315,11 +315,11 @@ Videos: [two million GPU particles](https://github.com/user-attachments/assets/0
 <table>
 <tr>
 <td width="50%" valign="top">
-<img width="320" alt="05_emission_shapes" src="https://github.com/user-attachments/assets/9d5fc97c-c93c-4bc9-889a-d9b30332c6f9" /><br>
+<img height="240" alt="05_emission_shapes" src="https://github.com/user-attachments/assets/9d5fc97c-c93c-4bc9-889a-d9b30332c6f9" /><br>
 <em>Cone, sphere shell, ring (GPU) and box shell (CPU) emitters.</em>
 </td>
 <td width="50%" valign="top">
-<img width="320" alt="09_prewarm_local_space_rate_over_distance" src="https://github.com/user-attachments/assets/7b72b59c-3f0a-4ede-a45f-e8fbe42bbaea" /><br>
+<img height="240" alt="09_prewarm_local_space_rate_over_distance" src="https://github.com/user-attachments/assets/7b72b59c-3f0a-4ede-a45f-e8fbe42bbaea" /><br>
 <em>A prewarmed fountain that is already full on the first frame, a local-space ring that follows its moving emitter, and a comet with rate over distance that leaves no gaps at speed.</em>
 </td>
 </tr>
